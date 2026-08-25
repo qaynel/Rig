@@ -12,6 +12,8 @@ const SUPPORTED_TRANSPORTS = {
   codewhale: ['stdio', 'http'],
   swival: ['stdio', 'http'],
   'vscode-codex': ['stdio', 'http'],
+  // rig: Antigravity config stays manual; stdio selection exists only to render the paste block.
+  antigravity: ['stdio'],
 };
 
 function representable(host, variant, support = SUPPORTED_TRANSPORTS) {

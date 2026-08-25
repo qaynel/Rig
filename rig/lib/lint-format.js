@@ -51,7 +51,7 @@ function walkDirs(root, target, out, depth = 0) {
   if (signals.length) out.push({ root: root || '.', ecosystem, signals });
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
-    if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.rig') continue;
     walkDirs(path.join(root, entry.name), target, out, depth + 1);
   }
 }

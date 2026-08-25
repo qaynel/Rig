@@ -208,6 +208,7 @@ function renderMcp(target, config) {
     noteHosts: [],
     credentialNames: [],
     tierC: [],
+    manualEntries: {},
     chainedBackup: Boolean(previous.chainedBackup),
   };
   const hosts = config.hosts && config.hosts.length ? config.hosts : SUPPORTED_HOSTS;
@@ -223,6 +224,11 @@ function renderMcp(target, config) {
       if (!existed || receipt.ownedFiles.includes(rendered.file)) recordOwned(receipt, rendered.file);
       else receipt.mergedEntries.push({ file: rendered.file, serverName: rendered.serverName });
       if (CREDENTIAL_SAFETY[`${host}:${variant.transport}`] === 'manual_note_required') record(receipt.noteHosts, host);
+      for (const name of variant.credentials) credentialNames.add(name);
+    }
+    if (hosts.includes('antigravity')) {
+      const variant = assignVariants(server, ['antigravity']).antigravity;
+      (receipt.manualEntries.antigravity ??= {})[server.name] = genericEntry(variant, '${%s}');
       for (const name of variant.credentials) credentialNames.add(name);
     }
   }
