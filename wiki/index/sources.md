@@ -22,6 +22,21 @@ and a source disagree, the source wins and the topic is what's wrong.
   Skill Wrapper, Live Hooks, Native MCP Config), dated 2026-07-24.
 - [`host-config-surfaces-verification.raw.md`](../sources/reference/host-config-surfaces-verification.raw.md)
   — per-host config surface verification, repo-scoped vs. user-global.
+- [`branch-by-abstraction-migration.raw.md`](../sources/reference/branch-by-abstraction-migration.raw.md)
+  — second outside analysis, 2026-08-25, answering the before-or-after-v5.0.0
+  question: ship v5.0.0 behind a ratchet, migrate the spine in v5.1 as
+  Branch by Abstraction / Parallel Change (Expand → Migrate → Contract), with
+  five pre-v5 conditions and one release-blocking exception. Assessed in
+  [`2026-08-25-prev5-classification-and-migration-pattern`](../reasoning/2026-08-25-prev5-classification-and-migration-pattern.md)
+  — accepted, with two implementation corrections; running its release-blocking
+  exception produced [[RIG-134]].
+- [`normalized-semantic-architecture.raw.md`](../sources/reference/normalized-semantic-architecture.raw.md)
+  — outside architectural analysis supplied by the intent owner, 2026-08-25, in
+  response to the structural-nondeterminism investigation: canonical semantic
+  model + generated projections + narrow waist + architectural fitness
+  functions. Assessed in
+  [`2026-08-25-semantic-model-assessment`](../reasoning/2026-08-25-semantic-model-assessment.md)
+  — four points accepted, two declined.
 - [`agent-harness-security-playbook.raw.md`](../sources/reference/agent-harness-security-playbook.raw.md)
   — agent-tech safety baseline research.
 - [`product-security-taxonomy.raw.md`](../sources/reference/product-security-taxonomy.raw.md)

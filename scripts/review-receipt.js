@@ -157,7 +157,7 @@ ${targetBytes.toString('utf8')}
 
 const reviewerCommand = reviewerDriver === 'codex' ? 'codex' : 'claude';
 const reviewerArgs = reviewerDriver === 'codex'
-  ? ['exec', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--disable', 'code_mode_host', '--enable', 'shell_tool', '--sandbox', 'read-only', '--cd', implementationRoot, '--model', model, '-']
+  ? ['exec', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--sandbox', 'read-only', '--cd', implementationRoot, '--model', model, '-']
   : ['-p', '--model', model, '--safe-mode', '--no-session-persistence', '--permission-mode', 'dontAsk', '--tools', 'Read,Grep,Glob,Bash'];
 const run = spawnSync(reviewerCommand, reviewerArgs, {
   input: prompt,

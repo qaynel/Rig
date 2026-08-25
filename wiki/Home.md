@@ -4,6 +4,7 @@ Everything this project knows about itself: what it is, why every part of it is
 shaped the way it is, and what is true right now.
 
 **Start here:** [status](status.md) if you are picking the work up cold ·
+[architecture](architecture.md) if you want to find where code lives without grepping ·
 [the MVP roadmap](specs/mvp-roadmap.md) if you are here to build ·
 [what Rig is](topics/what-rig-is.md) if you have never seen this project ·
 [the two gates](topics/the-two-gates.md) if you want to know how decisions get made ·
@@ -21,7 +22,7 @@ update it as part of your change — never as an afterthought.
 
 | Kind | Where | What it is |
 |---|---|---|
-| **Topics** | [`topics/`](topics/) | 27 hubs, one per subject. Each tells the whole story of one thing: what it is, why, what binds it, what was rejected. **Synthesis** — written here, citing the sources. |
+| **Topics** | [`topics/`](topics/) | 28 hubs, one per subject. Each tells the whole story of one thing: what it is, why, what binds it, what was rejected. **Synthesis** — written here, citing the sources. |
 | **Indexes** | [`index/`](index/) | Flat lookups across everything: every decision, every acceptance case, every rejected idea, every trap. |
 | **Authorities** | [`gate1/`](gate1/), [`gate2/`](gate2/) | The documents that actually decide things. Frozen or candidate. Nothing here is rewritten by the wiki. |
 | **Sources** | [`sources/`](sources/) | The record: decision logs, captured reference material, review receipts, superseded designs. Held as written — see the [sources index](index/sources.md) for a linked way in. |
@@ -29,9 +30,24 @@ update it as part of your change — never as an afterthought.
 Plus [`reasoning/`](reasoning/) — where new thinking lands, verbatim and dated, and
 [`specs/`](specs/) — subordinate scope and status documents.
 
+The **front-door pages** sit above those four kinds and route into them:
+[status](status.md) (what is true now), [architecture](architecture.md) (where
+code lives, mapped to the hubs that explain why), [glossary](glossary.md), and
+[timeline](index/timeline.md). `architecture.md` is the structural entry point —
+a navigational index from code to concept that duplicates none of the hubs'
+reasoning.
+
 **The rule that keeps this honest:** topics are rewritten freely; sources and
 reasoning traces are never edited. When they disagree, the source wins and the
 topic is wrong.
+
+**Start here if you are picking up the current work cold.** The 2026-08-25
+structural investigation changed the project's model of its own review loop —
+why every pass surfaces new issues, why a clean pass is not evidence, and what
+"done" now means. Its full arc, the owner's questions as asked, the three points
+where the analysis corrected itself, and the evidence with its output:
+[`reasoning/2026-08-25-structural-investigation-session-record`](reasoning/2026-08-25-structural-investigation-session-record.md).
+Read it before [status](status.md), then the five sub-traces it indexes.
 
 ---
 
@@ -57,6 +73,7 @@ topic is wrong.
 [policy-signer recovery](topics/policy-signer-recovery.md) ·
 [one-use approvals](topics/one-use-approvals.md) ·
 [the action evaluator](topics/action-evaluator.md) ·
+[enforcement and git-dispatch wiring](topics/enforcement-and-git-dispatch-wiring.md) ·
 [drift and secret controls](topics/drift-and-secret-controls.md)
 
 **Getting in and out of a repository**

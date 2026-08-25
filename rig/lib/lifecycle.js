@@ -57,7 +57,10 @@ function resumeInstall(target, opts) {
   const latest = latestOperations(existing.records);
   const byPath = new Map(latest.map((record) => [record.path, record]));
   let seq = latest.reduce((max, record) => Math.max(max, record.seq), 0);
-  appendRecord(target, { kind: 'install_state', complete: false });
+  // `emit_state: false` lets the shipping payload journal keep its own
+  // install_state records while still running this resume path per write.
+  const emitState = opts.emit_state !== false;
+  if (emitState) appendRecord(target, { kind: 'install_state', complete: false });
   // rig: `interrupt_after` is a test-shaped hook still shipped in production;
   // the fix pairs with the frozen oracle's `AT-INSTALL-1` case, which passes
   // this parameter directly. Replace with an injected fault hook when that
@@ -68,7 +71,7 @@ function resumeInstall(target, opts) {
   for (let i = 0; i < operations.length && attempted < limit; i += 1) {
     const op = operations[i];
     const abs = containedPath(target, op.path);
-    const desired = Buffer.from(op.content);
+    const desired = Buffer.isBuffer(op.content) ? op.content : Buffer.from(op.content);
     const desiredDigest = digestOf(desired);
     const prior = byPath.get(op.path);
     if (prior?.state === 'applied') {
@@ -111,7 +114,7 @@ function resumeInstall(target, opts) {
   }
   const records = operations.flatMap((op) => byPath.get(op.path) || []);
   const complete = records.length === operations.length && records.every((record) => record.state === 'applied');
-  if (complete) appendRecord(target, { kind: 'install_state', complete: true });
+  if (emitState && complete) appendRecord(target, { kind: 'install_state', complete: true });
   return {
     complete,
     protected: complete,
@@ -144,6 +147,7 @@ function uninstall(target, opts = {}) {
   const removed = [];
   const retainedEntries = [];
   const preservePrefixes = [];
+  const deleteTargets = [];
   let stopped = false;
   const globalLedger = containedPath(target, '.rig/global-writes.json');
   if (fs.existsSync(globalLedger)) {
@@ -183,7 +187,7 @@ function uninstall(target, opts = {}) {
       fs.writeFileSync(globalLedger, `${JSON.stringify({ ...ledger, entries: retainedEntries }, null, 2)}\n`);
     }
   }
-  if (!stopped) for (const record of records) {
+  for (const record of records) {
     if (preservePrefixes.some((prefix) => record.path === prefix || record.path.startsWith(`${prefix}/`))) {
       bestEffort.push(record.path);
       continue;
@@ -222,6 +226,7 @@ function uninstall(target, opts = {}) {
       fs.writeFileSync(abs, stripped);
       if (stripped !== body) removed.push(record.path);
     } else {
+      deleteTargets.push(record);
       const expected = record.digest || record.desired_digest || null;
       if (expected && currentDigest(abs) !== expected) {
         bestEffort.push(record.path);
@@ -229,6 +234,12 @@ function uninstall(target, opts = {}) {
       }
       fs.rmSync(abs, { recursive: true, force: true });
       removed.push(record.path);
+    }
+  }
+  const verification = verifyRemoval(target, { records: deleteTargets });
+  if (verification.status === 'best_effort') {
+    for (const file of verification.files) {
+      if (!bestEffort.includes(file)) bestEffort.push(file);
     }
   }
   const evidence = {

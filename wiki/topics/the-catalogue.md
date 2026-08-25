@@ -30,7 +30,7 @@ markdown only (`SKILL.md` plus docs), leaving per-skill code and the plumbing
 tree out unless `--with-runtime` is passed — the same `active_delivery` gate
 that already covered the runtime engine ([AD-37](../index/decisions.md)).
 
-## Why
+## Why it is this way
 
 Fixed Basic/mid/Advanced packages could not express repository-specific needs.
 The catalogue preserves individual user choice and razor-scoped dependencies,
@@ -46,7 +46,7 @@ service has actually been proven.
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 - Lean default install: [lean-install protocol](../reasoning/2026-08-23-lean-install-protocol.md)
 
-## Remaining work
+## What is still open
 
 The current packs meet the Policy authorship contract. Beta use determines
 which leaves earn repository-specific Context and rerunnable Evidence next; the

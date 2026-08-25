@@ -51,6 +51,10 @@ belong in the wiki and the diff, and are reproduced on request.
 
 ## Architecture
 
+The full code-to-concept map — every directory, the `rig/lib/` and `scripts/`
+modules, and the tests by area — is [`wiki/architecture.md`](wiki/architecture.md).
+The load-bearing points for a session:
+
 - `rig/tier-1/routing.md` is the single task router.
 - `rig/tier-1/skills/` contains Rig's curated phase owners and grafts.
 - `rig/tier-1/rules/rig.md` activates the implementation rule.

@@ -261,7 +261,11 @@ test('OpenClaw global unregister failure preserves retry state through the shipp
     });
     assert.equal(run.status, 1, run.stderr || run.stdout);
     assert.ok(fs.existsSync(server), 'runtime remains while a global OpenClaw entry still points at it');
-    assert.ok(fs.existsSync(path.join(target, '.rig/routing.md')), 'teardown stops before removing other installed files');
+    assert.equal(
+      fs.existsSync(path.join(target, '.rig/routing.md')),
+      false,
+      'unrelated installed files are still removed when one global entry cannot be unregistered',
+    );
     assert.ok(fs.existsSync(path.join(target, '.rig/global-writes.json')), 'global write ledger remains for retry');
     assert.ok(fs.existsSync(path.join(target, '.rig/install-manifest.jsonl')), 'install journal remains for retry');
     const ledger = JSON.parse(fs.readFileSync(path.join(target, '.rig/global-writes.json'), 'utf8'));
@@ -1127,5 +1131,125 @@ test('review-receipt --interim never writes the binding receipt (RIG-124)', () =
     const failing = runReviewReceipt(target, { verdict: 'fail', authorContext: 'release-attempt-2', out, extraArgs: ['--interim'] });
     assert.notEqual(failing.run.status, 0);
     assert.ok(!fs.existsSync(out));
+  });
+});
+
+test('uninstall still removes unrelated files when one OpenClaw global entry cannot be unregistered', () => {
+  withTarget((target, outside) => {
+    const runtime = path.join(target, '.rig/runtime/rig-mcp');
+    const server = path.join(runtime, 'index.js');
+    const bin = path.join(outside, 'bin');
+    fs.mkdirSync(runtime, { recursive: true });
+    fs.mkdirSync(bin);
+    fs.writeFileSync(server, 'server\n');
+    fs.writeFileSync(path.join(target, '.rig/routing.md'), 'routing\n');
+    fs.writeFileSync(path.join(bin, 'openclaw'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+    fs.writeFileSync(path.join(target, '.rig/install-manifest.jsonl'), [
+      {
+        seq: 1,
+        path: '.rig/runtime/rig-mcp/index.js',
+        state: 'applied',
+        transaction_kind: 'install',
+        digest: sha256('server\n'),
+      },
+      {
+        seq: 2,
+        path: '.rig/routing.md',
+        state: 'applied',
+        transaction_kind: 'install',
+        digest: sha256('routing\n'),
+      },
+    ].map(JSON.stringify).join('\n') + '\n');
+    fs.writeFileSync(path.join(target, '.rig/global-writes.json'), `${JSON.stringify({
+      entries: [{
+        kind: 'openclaw-mcp',
+        path: path.join(outside, 'openclaw.json'),
+        server_key: 'rig-test',
+        install_id: 'rig-test',
+        runtime: '.rig/runtime/rig-mcp',
+        state: 'applied',
+      }],
+    })}\n`);
+
+    const oldPath = process.env.PATH;
+    process.env.PATH = `${bin}${path.delimiter}${oldPath}`;
+    try {
+      const result = uninstall(target);
+      assert.equal(result.status, 'best_effort');
+      assert.ok(result.best_effort.includes('.rig/runtime/rig-mcp/index.js'));
+    } finally {
+      process.env.PATH = oldPath;
+    }
+
+    assert.ok(fs.existsSync(server), 'the referenced runtime is preserved');
+    assert.equal(fs.existsSync(path.join(target, '.rig/routing.md')), false);
+  });
+});
+
+test('preimage backups land under git-path rig and are not staged by git add -A', () => {
+  withTarget((target) => {
+    assert.equal(spawnSync('git', ['init', '-q'], { cwd: target }).status, 0);
+    const secret = 'credential-value-do-not-commit\n';
+    fs.mkdirSync(path.join(target, '.rig'), { recursive: true });
+    fs.writeFileSync(path.join(target, '.rig/routing.md'), secret);
+    runPayload(target, []);
+
+    const digest = sha256(secret);
+    const gitPathResult = spawnSync('git', ['rev-parse', '--git-path', `rig/preimages/${digest}`], {
+      cwd: target,
+      encoding: 'utf8',
+    });
+    assert.equal(gitPathResult.status, 0, gitPathResult.stderr);
+    const stored = gitPathResult.stdout.trim();
+    const abs = path.isAbsolute(stored) ? stored : path.join(target, stored);
+    assert.equal(fs.readFileSync(abs, 'utf8'), secret);
+    assert.equal(fs.existsSync(path.join(target, `.rig/preimages/${digest}`)), false);
+
+    assert.equal(spawnSync('git', ['add', '-A'], { cwd: target }).status, 0);
+    const staged = spawnSync('git', ['diff', '--cached', '--name-only'], { cwd: target, encoding: 'utf8' });
+    assert.doesNotMatch(staged.stdout, /preimages/);
+    const status = spawnSync('git', ['status', '--porcelain', '-uall'], { cwd: target, encoding: 'utf8' });
+    assert.doesNotMatch(status.stdout, /preimages/);
+  });
+});
+
+test('install writes a managed gitignore block for reports/rig and uninstall strips it', () => {
+  withTarget((target) => {
+    assert.equal(spawnSync('git', ['init', '-q'], { cwd: target }).status, 0);
+    fs.writeFileSync(path.join(target, '.gitignore'), 'user-pattern\n');
+    runPayload(target, []);
+
+    const gitignore = fs.readFileSync(path.join(target, '.gitignore'), 'utf8');
+    assert.match(gitignore, /user-pattern/);
+    assert.match(gitignore, /<!-- rig:reports:start -->[\s\S]*reports\/rig\/[\s\S]*<!-- rig:reports:end -->/);
+
+    fs.mkdirSync(path.join(target, 'reports/rig'), { recursive: true });
+    fs.writeFileSync(path.join(target, 'reports/rig/finding.json'), '{"secret":"local-only"}\n');
+    assert.equal(spawnSync('git', ['add', '-A'], { cwd: target }).status, 0);
+    const staged = spawnSync('git', ['diff', '--cached', '--name-only'], { cwd: target, encoding: 'utf8' });
+    assert.doesNotMatch(staged.stdout, /reports\/rig/);
+
+    const result = uninstall(target);
+    assert.equal(result.status, 'removed');
+    const remaining = fs.readFileSync(path.join(target, '.gitignore'), 'utf8');
+    assert.match(remaining, /user-pattern/);
+    assert.doesNotMatch(remaining, /rig:reports/);
+  });
+});
+
+test('payload resume of a pending write delegates to resumeInstall', () => {
+  withTarget((target) => {
+    fs.mkdirSync(path.join(target, '.rig'), { recursive: true });
+    fs.writeFileSync(path.join(target, '.rig/install-manifest.jsonl'), `${JSON.stringify({
+      seq: 1,
+      path: '.rig/routing.md',
+      ownership: 'create_owned',
+      operation: 'create_owned',
+      transaction_kind: 'install',
+      state: 'pending',
+      preimage_digest: null,
+      desired_digest: '0'.repeat(64),
+    })}\n`);
+    assert.throws(() => runPayload(target, []), /resumeInstall: changed pending operation/);
   });
 });

@@ -26,7 +26,7 @@ returns exact leaf/fragment failures. Catalogue apply never substitutes an
 unconditional success command: an unbound generic Policy service is a named,
 nonzero coverage gap.
 
-## Why
+## Why it is this way
 
 An earlier bulk pass produced hundreds of syntactically present placeholders.
 D24 permits broad one-pass Policy authorship for this release, but only when the
@@ -41,7 +41,7 @@ repository coverage.
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 - D23, the one-release exception D24 later retired: [intent-owner trace](../reasoning/2026-08-21-at-shape-6-one-release-exception.md)
 
-## Remaining work
+## What is still open
 
 Mechanical authorship and acceptance-evidence coverage are green. A fresh
 exact-digest semantic review remains a release operation, and post-beta

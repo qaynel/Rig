@@ -133,3 +133,24 @@ The default markdown-only bootstrap still installs neither the command nor the
 runtime. A shipping-path regression installs the runtime, selects lint-format,
 plans and applies it through the installed command, then executes its installed
 check successfully.
+
+## What is still open
+
+The printed inspect→recommend→plan→apply chain is **not** runnable as
+printed: inspect emits no verdict-bearing `review.json`, there is no producer
+for `rig.json` or `approval.json`, and the inspect line still contains a
+literal `--host <host-id>`. Independent review 2026-08-25 raised this as a
+**blocker**. Ticket: [[RIG-126]]; structural test that would have caught it:
+[[RIG-125]]. Finding map:
+[round-3 map](../reasoning/2026-08-25-rig120-round3-finding-map.md). The
+Antigravity manual MCP note still only lands on the legacy Basic path
+(126.2).
+
+**Execution packet ready (2026-08-25).** The fix is now specified on the
+ticket for a lower-reasoning implementation model: add `host-review` as the
+inspection-to-review producer, add explicit `select` as the menu-to-manifest
+producer, print those commands with automatic host detection, and prove the
+installed path through a public command roundtrip. It must pause for a real
+content-bound approval instead of generating consent, and it must not invent an
+Antigravity server when no server was selected. The ticket names the exact
+deterministic test fixtures and red/green completion commands.

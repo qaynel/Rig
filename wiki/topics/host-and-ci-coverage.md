@@ -93,8 +93,32 @@ The repository template remains empty and explanatory while upstream CLI issue
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 - Hermes first-class ruling: [intent-owner trace](../reasoning/2026-08-20-hermes-first-class.md)
 
-## Remaining work
+## What is still open
 
-No CI-provider or shared-host-contract implementation blocker from the
-production findings remains. Fresh release review still judges the final bytes
-together with the rest of the product.
+The “one MCP table drives both paths” claim is still unmet: the catalogue
+descriptor reads `REGISTRY` directly, so `mcp-hosts.js` overrides are
+invisible to it. Independent review 2026-08-25 raised this as a major.
+[[RIG-125]] (equivalence test + one table) then [[RIG-128]] (concrete
+descriptor/JSON5-clobber fixes). Citation-accuracy defects: [[RIG-129]].
+
+2026-08-26 review confirms the descriptor/writer gap is still live (`contractFor`
+in `host-capabilities.js` still bypasses `mcp-hosts.js`'s override table, still
+failing `host-contract-parity.test.js`), and surfaces a second, unowned
+instance of the same "duplicated instead of derived" pattern: `rig/mcp-runtime/`
+is an unrequested copy of the `rig-mcp/` package tree, and its copy of the
+shared instruction bundle has already diverged from the canonical one (missing
+whole sections a user is meant to see). No ticket currently owns this — see
+[[2026-08-26-review-round-code-level-findings]].
+
+Beneath both: the REGISTRY carries 19 hosts x five axes — roughly a hundred
+hand-maintained assertions about other vendors' products, each pinned to one
+citation, and per [[RIG-110]] **not one has a real first-wire verification**. No
+test can check a claim about someone else's product; a reviewer with a web tool
+can, and does — `contradiction` is the modal finding category across all seven
+review receipts. While this stays open the unverified claim surface is a standing
+supply of exactly the findings that keep failing the release review, and it grows
+with every host added. RIG-110's own recommended option (pointer-only beta
+roster) is therefore the structural fix, not merely the cheap one: it shrinks the
+claim surface down to the evidence. Pair it with [[RIG-129]]'s
+citation-to-claim check so a row cannot re-inflate the surface without proof.
+[structural root cause](../reasoning/2026-08-25-structural-nondeterminism-root-cause.md)

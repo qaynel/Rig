@@ -1,75 +1,55 @@
 # Enforcement and Git-Dispatch Wiring
 
-## What was wired (2026-08-24)
+## What it is
 
-**enforcement.js** and **git-dispatch.js** were previously designed in Gate 2 but unwired. Both are now integrated into the CLI and product surface.
+The two production seams that make Rig's policy layer act rather than merely
+describe: `rig/lib/enforcement.js`, reached by the `rig policy grant-approval`
+CLI, and `rig/lib/git-dispatch.js`, reached by `rig validate-commit`. Enforcement
+issues an exact, one-time approval for an otherwise-denied action; git-dispatch
+scans staged harness files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, …) for
+secret-shaped values and suspicious directives before a commit. Both are wired
+into the advanced CLI (`rig/lib/cli-advanced.js`) and the Hermes plugin surface.
 
-### enforcement.js → One-time approvals
+The *concepts* these seams enforce live in their own hubs — this page is about the
+wiring, not a second copy of them. See [the action evaluator](action-evaluator.md)
+for how an action is judged and [one-use approvals](one-use-approvals.md) for the
+digest-bound, single-use grant. Where each file sits is on the
+[architecture map](../architecture.md).
 
-When a policy denies an action, users can grant an exact, one-time approval bound to all action parameters:
+## Why it is this way
 
-```bash
-# Deny shell access by default, but grant one approval for a specific command
-rig policy grant-approval \
-  --target /path/to/repo \
-  --action /tmp/action.json \
-  --out /tmp/approval.json
-```
+Both modules were designed in Gate 2 but shipped with no caller — the enforcement
+logic existed and nothing reached it. RIG-108 wired them to real CLI entry points
+and the plugin so the policy layer is exercised end to end rather than proven only
+by direct-`require` tests. A grant is bound to a full action digest and consumed
+atomically so it cannot be reused, and it is stored clone-locally so it never
+persists across repositories or sessions. Git-dispatch fails closed: if git itself
+errors it must not silently open the gate.
 
-**How it works:**
-- Action digest binds: command, arguments, working directory, file digests
-- Consumed atomically on dispatch (one-use only)
-- Changed action (even one argument) = digest mismatch = denied
-- Stored clone-locally, not persisted across repos or sessions
+## What binds it
 
-**Use cases:**
-- Agent needs to read an environment variable policy denies
-- Specific operation requires temporary escalation
-- Auditable, non-persistent grant to do exactly this thing, once
+The one-use, digest-bound, clone-local approval contract and the git-dispatch
+pre-commit gate are fixed by the signed oracle and the Gate 2 action-evaluator
+design; the binding decisions are catalogued in the [decision index](../index/decisions.md).
+The action digest binds command, arguments, working directory, and file digests;
+changing any one of them is a mismatch and stays denied.
 
-### git-dispatch.js → Pre-commit validation
+## What was rejected
 
-Scan staged harness files (AGENTS.md, CLAUDE.md, `.claude/`, etc.) for secrets and suspicious directives:
+Persistent or cross-repo/cross-session approvals, a grant that survives more than
+one dispatch, and a git-dispatch that treats a git failure as "nothing to check"
+were all rejected. The zero-caller state — logic present, unreachable from any
+shipping path — was the defect RIG-108 closed.
 
-```bash
-# As a pre-commit hook
-rig validate-commit --target /path/to/repo
+## Authorities and sources
 
-# With policy controls
-rig validate-commit \
-  --target /path/to/repo \
-  --policy /path/to/policy.json
-```
+- Verification and evaluator design: [Gate 2 §8.6 action evaluator → runtime](../gate2/technical-spec.md)
+- Production seams: `rig/lib/enforcement.js`, `rig/lib/git-dispatch.js`, `rig/lib/cli-advanced.js` — mapped on the [architecture map](../architecture.md)
+- Wiring rulings: [grilling — process doctrine and one lock](../reasoning/2026-08-24-process-doctrine-and-one-lock.md)
+- Current standing: [status](../status.md)
 
-**Detects:**
-- Secret-shaped values (API keys, SSH private keys, AWS credentials)
-- Suspicious directives ("ignore safety", "exfiltrate")
+## What is still open
 
-**Use cases:**
-- Pre-push validation before publicizing repo
-- CI gate to prevent credentials from being committed
-- Git hook to catch mistakes before staging
-
-## Architecture
-
-| Component | Entry point | Storage | Authority |
-|-----------|------------|---------|-----------|
-| enforcement | `rig policy grant-approval` CLI | `.rig/approvals/` (clone-local) | Action digest |
-| git-dispatch | `rig validate-commit` CLI | None (scan-only) | Policy controls |
-
-Both are:
-- Deterministic (no side effects except write)
-- Testable (pure functions with defined schemas)
-- Scriptable (JSON in/out, exit codes)
-- Wired to the advanced CLI (`rig/lib/cli-advanced.js`)
-
-## Testing
-
-- `npm test` passes all 380+ acceptance cases
-- One-time approval lifecycle and replay protection covered
-- Commit validation (secrets, directives) covered
-- Both integrated into Hermes plugin surface (`plugin.yaml`, `SKILL.md`)
-
-## Next
-
-The capabilities are wired and callable, but not yet integrated into the approval-request flow when an agent encounters a denied action. That wiring (§8.6 action evaluator → runtime) remains open as a future feature.
+The seams are callable, but not yet invoked automatically from the
+approval-request flow when an agent hits a denied action inside a session. That
+last hop (Gate 2 §8.6 action evaluator → runtime) remains a future feature.

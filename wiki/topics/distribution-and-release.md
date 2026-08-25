@@ -53,8 +53,15 @@ assertion that never ran the installer.
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 - Lean default install: [lean-install protocol](../reasoning/2026-08-23-lean-install-protocol.md)
 
-## Remaining work
+## What is still open
 
-Cutting and publishing `v5.0.0` remains an explicit release operation after the
-fresh independent implementation review receipt passes against the final PR
-bytes.
+Cutting and publishing `v5.0.0` remains an explicit release operation after a
+passing independent receipt. The three round-2 release defects are fixed; the
+round-3 receipt failed on the already-filed RIG-125/126/127 cluster
+([round-3 receipt](../reasoning/2026-08-25-rig120-review-round3-receipt.md)).
+
+The release has no stopping rule beyond "a receipt passes", and nothing measures
+whether successive rounds are converging on one. Seven receipts, seven `fail`
+verdicts, counts that do not decay. [[RIG-130]] proposes the missing quantity —
+findings raised in already-closed classes — as that stopping rule.
+[structural root cause](../reasoning/2026-08-25-structural-nondeterminism-root-cause.md)

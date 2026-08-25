@@ -3,7 +3,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { listVendoredSkills } = require('./skills');
 const { discoverHosts, REGISTRY } = require('./host-capabilities');
-const { containedPath } = require('./path-safety');
+const { containedPath, gitPath } = require('./path-safety');
+const { resumeInstall } = require('./lifecycle');
+const { ensureManagedBlock } = require('./graft');
 
 const ROOT = path.join(__dirname, '..', '..');
 // Antigravity co-reads `.agents/skills` natively and also gets `.rig/skills` as
@@ -72,6 +74,22 @@ function ensureLine(target, to, line, writeFile = directWrite) {
   if (body.split('\n').includes(line)) return;
   const separator = body && !body.endsWith('\n') ? '\n' : '';
   writeFile(target, to, `${body}${separator}${line}\n`, undefined, 'append_managed', { managed_line: line });
+}
+
+const REPORTS_GITIGNORE = 'reports';
+
+function ensureReportsGitignore(target, writeFile) {
+  const rel = '.gitignore';
+  const file = containedPath(target, rel);
+  const body = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const next = ensureManagedBlock(body, REPORTS_GITIGNORE, 'reports/rig/');
+  if (next === body) return;
+  writeFile(target, rel, next, undefined, 'append_managed', { managed_block: REPORTS_GITIGNORE });
+}
+
+function preimageStorePath(target, digest) {
+  return gitPath(target, path.join('rig', 'preimages', digest))
+    || containedPath(target, `.rig/preimages/${digest}`);
 }
 
 // Rewrite the frontmatter `name:` line so a skill installed under
@@ -154,23 +172,20 @@ function journalWriter(target) {
     const ownership = ownershipOverride || (before ? 'replace_owned' : 'create_owned');
     let record;
     if (prior?.state === 'pending') {
-      if (prior.desired_digest !== desiredDigest) throw new Error(`rig: changed pending payload write: ${rel}`);
-      const currentDigest = before ? sha256(before) : null;
-      if (currentDigest === desiredDigest) {
-        start();
-        const applied = { ...prior, state: 'applied', digest: desiredDigest };
-        append(applied);
-        latestByPath.set(rel, applied);
-        return;
+      start();
+      const resumed = resumeInstall(target, {
+        operations: [{ path: rel, content: desired }],
+        emit_state: false,
+      });
+      for (const applied of resumed.records) {
+        if (applied && applied.path) latestByPath.set(applied.path, applied);
+        if (Number.isInteger(applied?.seq)) seq = Math.max(seq, applied.seq);
       }
-      if (currentDigest !== (prior.preimage_digest || null)) {
-        throw new Error(`rig: conflicting pending payload write: ${rel}`);
-      }
-      record = prior;
+      return;
     } else {
       const preimageDigest = before ? sha256(before) : null;
       if (before) {
-        const preimage = containedPath(target, `.rig/preimages/${preimageDigest}`);
+        const preimage = preimageStorePath(target, preimageDigest);
         fs.mkdirSync(path.dirname(preimage), { recursive: true });
         if (!fs.existsSync(preimage)) fs.writeFileSync(preimage, before, { mode: 0o600 });
       }
@@ -240,6 +255,7 @@ function runPayload(target, hosts, { releaseTag, activeDelivery = false, afterPa
     writeFile(target, '.rig/release.json', `${JSON.stringify({ tag: releaseTag }, null, 2)}\n`);
   }
   if (afterPayload) afterPayload({ writeFile });
+  ensureReportsGitignore(target, writeFile);
   writeFile.finish();
   return { hosts: hostEntries, writes: writeFile.appliedCount() - writesBefore };
 }

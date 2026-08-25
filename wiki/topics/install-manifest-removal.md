@@ -26,12 +26,21 @@ Removal walks the last record for each sequence in reverse. It deletes only
 unchanged Rig-owned output, removes recorded managed lines/blocks, preserves
 later user edits as named best-effort cases, ignores remediation transactions,
 restores a chained pre-commit hook, removes only install-ID-attributed global
-entries, and consumes both current JSONL and historical JSON manifests. The
-shipping `uninstall` command writes removal evidence. Reports and user-owned
-policy files survive ordinary removal; `--purge` lists reports/run history
-before deleting those usage artifacts and still preserves the user policy.
+entries, and consumes both current JSONL and historical JSON manifests. A
+global-write entry that cannot be unregistered (OpenClaw `mcp unset` failure,
+including when the user already ran the vendor command) keeps that entry's
+runtime path and reports best-effort; it does **not** skip the rest of the
+removal walk. The shipping `uninstall` command writes removal evidence and
+asks `verifyRemoval` to confirm the filesystem-walk half of verified-clean vs
+best-effort. Reports and user-owned policy files survive ordinary removal;
+`--purge` lists reports/run history before deleting those usage artifacts and
+still preserves the user policy.
 
-## Why
+Install writes a managed `.gitignore` block covering `reports/rig/` (stripped
+on uninstall) and stores replace-preimages under `git rev-parse --git-path
+rig/preimages/<digest>` so credential-bearing backups are not committable.
+
+## Why it is this way
 
 Removal is product behavior, not cleanup. Record-before-mutate makes every
 landed write discoverable after interruption; shared containment prevents a
@@ -45,8 +54,10 @@ beyond the selected target.
 - Original lifecycle ruling: [advanced grilling](../sources/logs/advanced-grilling.md)
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 
-## Remaining work
+## What is still open
 
-The shipping CLI, purge presentation, chained-hook restoration, JSONL removal,
-and attributed global cleanup all have integration coverage. Fresh independent
-review remains the release check on the combined lifecycle.
+The round-2 uninstall-loop, preimage-store, and resume/verify wiring are in
+the worktree. Round-3 review still flags two uninstallers, purge/manifest
+asymmetry, unjournaled linked-worktree hooks, and silent JSONL skips
+([round-3 receipt](../reasoning/2026-08-25-rig120-review-round3-receipt.md),
+[[RIG-125]], [[RIG-127]]).

@@ -1,4 +1,101 @@
-# Status - checked 2026-08-25 (updated 2026-08-25)
+# Status - checked 2026-08-26 (updated 2026-08-26)
+
+## Second review pass, code-level: same red, plus two unowned live risks (2026-08-26)
+
+Owner asked for the review again ("try again"). `npm test` reproduces
+identically to 2026-08-25 — 449/475, the same 26 titles, same five tickets
+accountable; nothing changed in the working tree between the two checks. This
+pass went one level deeper: a four-axis review (spec/scope, correctness,
+architecture, test gaps), each axis verified against actual file contents,
+not just the failing-test list. Full findings, all cross-checked against the
+tickets before being accepted: [[2026-08-26-review-round-code-level-findings]].
+
+**Net new, on top of 2026-08-25's finding:**
+- [[RIG-127]] gains two new sub-findings (127.11, 127.12): uninstall can
+  hard-crash instead of finishing cleanly if a user's global config file is
+  corrupted (no rollback evidence written), and a legacy pre-upgrade record
+  can delete an unrelated managed block it never wrote. Both v5-observable,
+  same class as the rest of the cluster.
+- **Unowned** — a duplicate copy of the shared instruction bundle
+  (`rig/mcp-runtime/`) was committed on 2026-08-24 instead of pointing at the
+  existing one, and has already fallen out of sync: OpenClaw hosts get
+  materially weaker instructions than every other host today, with no test
+  catching it. No ticket currently covers this; needs an owner call — fold
+  into an existing MCP ticket or open a new one. Logged on
+  [[host-and-ci-coverage]].
+- Everything else axis-checked (the repo-config-blanking writer, the
+  descriptor/writer parity gap, most of the onboarding/uninstall/pi-claim
+  gaps) turned out to already be named, word-for-word, in the existing ticket
+  sub-findings — re-confirmed still true by reading the code, not newly
+  discovered.
+
+**What this does not change.** Board status is still accurate — nothing here
+promotes a ticket past `APPROVED — CODING`. The recommendation from
+2026-08-25 stands: run the runbook from its first step before any of these
+move.
+
+## Gate re-verified red — pulled-branch work does not turn the pre-v5 tickets green yet (2026-08-25)
+
+Owner asked for a review of everything pulled into `qa-prod-finishing-up`,
+believing each ticket had already gone green on its own branch. It has not:
+`npm test` on the current worktree (committed + uncommitted) exits **1**, root
+suite **449/475** (26 failing), all 26 accounted for by the five `Coding`-column
+tickets and their own committed red tests — nothing unexpected, nothing outside
+the known runbook:
+[[2026-08-25-prev5-gate-runbook-and-classification]].
+
+**Failure → ticket map (26/26 accounted for):**
+- **[[RIG-126]] onboarding (7)** — `tests/runtime-onboarding.test.js`: the
+  printed staged sequence, `host-review`, `select`, the staged Antigravity
+  manual-entry render, and a clean-check confirmation are all still
+  unimplemented (`rig: unknown argument "host-review"` / `"select"`; no
+  `.rig/mcp-setup.md` written on the staged path). Runbook step 4 not started.
+- **[[RIG-127]] uninstall (6)** — `tests/install-uninstall-roundtrip.test.js`:
+  a real bootstrap→uninstall roundtrip still leaves the `.rig/routing.md`
+  managed line in `CLAUDE.md`, doesn't retain the journal for a retained
+  user-edited file, doesn't defer manifest deletion under `--purge`, doesn't
+  fail closed on a corrupted middle journal line, doesn't clean up preimages/
+  empty instruction files/empty dirs, and doesn't restore a linked-worktree's
+  pre-commit hook. One sub-case (`missing OpenClaw tooling does not stop
+  unrelated local removal`, 127.9) already passes — matches the ticket's
+  "already fixed" note. Runbook step 3 not started, though the uncommitted
+  `rig/lib/lifecycle.js`/`payload.js` changes on this branch are a genuine
+  partial start (`resumeInstall` reuse in the payload pending-write path,
+  `verifyRemoval` wired into `uninstall()`, preimages moved off the committable
+  path) — not yet enough to pass any roundtrip case.
+- **[[RIG-128]] MCP delivery (7)** — `tests/host-contract-parity.test.js` (the
+  emitted-descriptor-vs-writer equivalence test, i.e. 134.1, plus the
+  antigravity/codewhale/pi disposition cases) and
+  `tests/repo-mcp-write-safety.test.js` (128.4 OpenClaw JSON5 clobber — the
+  repo writer still `JSON.parse`s and resets to `{}` on a comment-bearing
+  file instead of failing closed; 128.5 primitive-dotted-path write safety).
+  Runbook step 2 (134.1) and step 5's writer half not started.
+- **[[RIG-129]] pi claim (2)** — `tests/pi-mcp-claim.test.js`: the shipped
+  claim still reads `unsupported`/"refused by design" instead of naming the
+  extension path. Runbook step 5's claim half not started.
+- **[[RIG-131]] Done-is-a-test (2)** — `tests/ticket-traceability.test.js`:
+  `scripts/check-ticket-traceability.js` does not exist yet. Runbook **step
+  1** — meant to land first — has not started either, so nothing after it can
+  be checked mechanically yet.
+- Plus **[[RIG-132]] pre-v5 ratchet (1, folded into the RIG-134 wrapper
+  count)** — `tests/raw-registry-allowlist.test.js`: the committed allowlist/
+  debt-inventory file doesn't exist yet. Runbook step 6 not started.
+- The 26th failure is `tests/pre-v5-gate.test.js`'s own wrapper assertion,
+  which is exactly the sum of the above — not a distinct defect.
+
+**What this does not change.** No ticket in [[Tickets]] or its ticket file
+overclaims — every affected card already reads `APPROVED — CODING` /
+`GATE-SCOPED`, not `Done` or `Ready for Commit`; [[RIG-131]] existing precisely
+so a card can't say Done without this. Nothing here needed a board correction.
+[[RIG-124]]'s separate uncommitted implementation (`review-receipt.js`,
+`rig-tdd`'s inner loop, `routing.md`'s task-weight section) is unaffected and
+carries no failing test in this run; it is still accurately `Ready for Commit`.
+
+**Recommendation.** Treat this as the runbook's starting line, not a finished
+branch: run its six steps in order (RIG-131 first, since it's what makes every
+later Done claim checkable), starting from the partial uninstall work already
+sitting in the working tree. Re-run `npm test` to reproduce; the failing titles
+are listed above per ticket.
 
 ## Implementation packets in flight for the pre-v5 release gate (2026-08-25)
 

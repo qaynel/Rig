@@ -87,7 +87,7 @@ state changes, rather than adding a second live-state mechanism.
   [implementation trace](../reasoning/2026-08-25-rig124-implementation.md),
   token-burn source: [investigation](../reasoning/2026-08-25-token-burn-investigation.md)
 
-## What's still open
+## What is still open
 
 The byte-equality check only covers the compact `AGENTS.md`-family copies.
 `CLAUDE.md`'s richer wiki-discipline section is not mechanically checked
@@ -95,3 +95,13 @@ against them, so its wording can drift out of step with the compact version
 without failing any test — a known gap, not yet worth a script for the size of
 the text. The three-minute checkpoint cadence is applied by agent discipline;
 no hook currently verifies a long task actually checkpointed on schedule.
+
+A second, larger gap named 2026-08-25: **a ticket reaches Done on the agent's own
+`**Done:**` paragraph, and nothing compares that paragraph to the repository.**
+RIG-104, RIG-105 and RIG-107 each moved to Done that way and each is unmet in
+shipped code, with the full gate green throughout. This is the convention that
+most directly regenerates work — the next independent review re-discovers the
+gap, a new ticket is filed, and the cycle repeats. The proposed fix is a
+traceability field on every acceptance bullet plus a checker in `npm test`:
+[[RIG-131]], argued in
+[structural root cause](../reasoning/2026-08-25-structural-nondeterminism-root-cause.md).

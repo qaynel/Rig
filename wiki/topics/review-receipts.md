@@ -50,9 +50,33 @@ unchanged from before RIG-124.
 - Production findings: [intent-owner trace](../reasoning/2026-08-23-production-release-blockers.md)
 - PR review binding: [owner decision](../reasoning/2026-08-23-triage-disclosure-and-pr-review.md)
 - Re-review cap / interim passes: [RIG-124](../tickets/RIG-124.md), [implementation trace](../reasoning/2026-08-25-rig124-implementation.md), token-burn source: [investigation](../reasoning/2026-08-25-token-burn-investigation.md)
+- Why the rounds do not converge: [structural root cause](../reasoning/2026-08-25-structural-nondeterminism-root-cause.md), [RIG-130](../tickets/RIG-130.md)
 
-## Remaining work
+## What is still open
 
-Historical receipts remain historical because they bind older bytes. The fresh
-independent receipt must be produced after disclosure implementation and the
-full test gate; the implementation context cannot self-issue it.
+Historical receipts remain historical because they bind older bytes. The
+round-3 independent receipt against the current worktree failed
+([round-3 receipt](../reasoning/2026-08-25-rig120-review-round3-receipt.md));
+no valid `v5.0.0` receipt is on disk. The implementation context cannot
+self-issue it.
+
+**The loop has no memory, so it cannot be shown to converge (2026-08-25).** The
+wrapper starts a fresh reviewer session with a general seven-axis adversarial
+prompt over the whole diff and the whole codebase, and carries no record of what
+earlier rounds found, which defect classes are closed, or what test guards each
+closure. Every round is therefore an independent draw from a large latent pool.
+
+The record bears that out. Seven receipts, seven `fail` verdicts, and the counts
+do not decay — round 5 is the worst round, after four rounds of fixes that were
+correctly diagnosed, correctly guarded by named regression cases in
+`tests/release-blockers.test.js`, and never reappeared. Found defects stay dead;
+the pool is never drained. The modal category across all seven is
+`contradiction` — a claim disagreeing with the code — which is precisely the
+class no test suite can express.
+
+So "the review found new bugs again" is not evidence that the code got worse or
+that the last fix was wrong. Until a finding-class ledger exists, no round is
+evidence of anything directional. RIG-124's cap bounds the *cost* of the loop;
+[[RIG-130]] is what would close it, by persisting findings with a class tag,
+feeding the closed set into the next round's prompt, and making
+findings-in-already-closed-classes the release stopping rule.

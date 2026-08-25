@@ -221,6 +221,43 @@ D23's one-release exception is retired by the approved Gate 1 amendment.
 
 ---
 
+## 2026-08-25 — the review loop is measured, and the defect space turns out to be quadratic
+
+The owner asks why every review pass surfaces new issues — *"this is the symptom
+of an unstable probabilistic system."* Three investigation passes and two
+outside architectural analyses follow. Full arc:
+[`2026-08-25-structural-investigation-session-record`](../reasoning/2026-08-25-structural-investigation-session-record.md).
+
+What changes on this day:
+
+- **The defect pool is measured and is quadratic, not static.** Every finding
+  ever received is pairwise — ~124 spec anchors ⇒ ~7,600 pairs against 2–8
+  findings per pass, so six rounds covered ~0.4%. Fixing one side of a
+  contradiction re-opens every pair that section belongs to. A clean review pass
+  stops being evidence.
+- **Single-source-of-truth is shown insufficient.** `REGISTRY` was one
+  throughout the period the two MCP paths disagreed. The goal becomes one
+  authority for the *meaning*: consumers may consume semantic results but may
+  not independently interpret semantic inputs.
+- **Generation replaces comparison as the standing answer to duplication.** The
+  two facts already generated in this repo (`build-openclaw-skills.js`,
+  `build-review-doctrine.js`) have never produced a review finding; all findings
+  come from the ten handled by guards or nothing.
+- **The signature is found to be freezing the wrong thing** — 68 enumerated
+  samples rather than properties, one of which certifies a function with no
+  production caller while the function that writes descriptors into user repos
+  carries no signed case.
+- **A release blocker is confirmed:** `contractFor`, reached from user-invoked
+  `rig apply`, writes host descriptors that contradict shipped owner decisions.
+- **The semantic-model collapse is deferred to v5.1** as Branch by Abstraction /
+  Parallel Change, behind a pre-v5 ratchet and a debt/observable classification
+  gate.
+
+Six tickets raised (RIG-130–RIG-134 and the amendments to RIG-125/128/132/133),
+and the release stopping rule is replaced: completion is the conjunction of the
+structural conditions; two clean review rounds is corroboration, never the
+definition.
+
 ## The technical design's own version history (v0.1–v0.16)
 
 Moved here from the design document itself, which now just points here — the
@@ -299,4 +336,5 @@ acceptance target and pass/fail evidence contract.
 | 2026-08-17 | Hosts are split into verified and unverified. |
 | 2026-08-19 | The case count is 48 or 52, and review requires a different model. |
 | 2026-08-21 | There are two gates, lint-format ships alone as the one release-blocking leaf, and the catalogue holds only the 115 service leaves. |
+| 2026-08-25 | A review pass finding nothing means the code is clean; duplicated facts are best handled by adding an equality guard; `materializeSelectedHosts` is a live shipped divergence. |
 | 2026-08-23 | The policy/control mechanisms, the action evaluator, one-use approvals, sanitation/remediation, and the service runner are still candidate design, not implemented — and the oracle signature is pending rather than already armed. |
