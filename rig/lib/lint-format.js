@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const { containedPath } = require('./path-safety');
 
 const ECOSYSTEM_SIGNALS = [
@@ -231,9 +231,30 @@ function planExecution(input) {
   return { ...snapshot, plan_digest, authorized: false };
 }
 
+// Durable, clone-local one-use consumption: a JS-object `.used` flag only
+// lives for the calling process's lifetime, but plan/execute normally spans
+// two agent turns in two processes. State keyed by plan_digest on disk under
+// the target repo survives that boundary, and the exclusive ('wx') create is
+// atomic against two processes racing the same approval.
+function consumePlanApproval(target, plan) {
+  const recordPath = containedPath(target, path.join('.rig/lint-format/executions', `${digest(plan.plan_digest)}.json`));
+  fs.mkdirSync(path.dirname(recordPath), { recursive: true });
+  try {
+    fs.writeFileSync(recordPath, `${JSON.stringify({ plan_digest: plan.plan_digest, executed_at: new Date().toISOString() }, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
+    return true;
+  } catch (error) {
+    if (error.code === 'EEXIST') return false;
+    throw error;
+  }
+}
+
 function executePlan(plan, approval) {
   if (!approval || approval.plan_digest !== plan.plan_digest) {
     throw new Error('executePlan: approval digest mismatch');
+  }
+  if (!plan.target) throw new Error('executePlan: plan target required for durable one-use consumption');
+  if (!consumePlanApproval(plan.target, plan)) {
+    return { status: 'not_authorized' };
   }
   for (const cmd of plan.commands || []) {
     if (cmd.source && plan.target) {
@@ -276,45 +297,121 @@ function applyCoverage(target, plan, approval) {
   return { unprotected: excluded.map((entry) => entry.component), manifest_records };
 }
 
-function runGrade({ grade, changed, commands, context, ci }) {
+// A working directory is safe only when it resolves inside the repository
+// even through symlinks (AT-LF-21/24) — the same guard runReadOnly already
+// used, now shared so runGrade cannot be the one execution path that skips it.
+function taskCwd(target, rel) {
+  if (!rel || rel === '.') return fs.realpathSync(target);
+  return containedPath(target, rel);
+}
+
+// `ps -o rss=` works unmodified on both Linux and macOS, unlike a hard kernel
+// cap (RLIMIT_AS is enforced on Linux but not meaningfully on macOS, and
+// there is no POSIX-rlimit equivalent on Windows) -- so enforcement here is a
+// polling watchdog, not a kernel guarantee: a single allocation fast enough
+// to complete inside one poll interval can still land before the kill signal
+// does. MEMORY_POLL_MS is short enough to catch normal lint/format workloads
+// well before completion without adding meaningful overhead.
+const MEMORY_POLL_MS = 15;
+
+function processRssBytes(pid) {
+  const probe = spawnSync('ps', ['-o', 'rss=', '-p', String(pid)], { encoding: 'utf8' });
+  const kb = parseInt((probe.stdout || '').trim(), 10);
+  return Number.isFinite(kb) ? kb * 1024 : 0;
+}
+
+// Shared async command runner for runGrade and runReadOnly. Async, not
+// spawnSync, because a memory ceiling requires polling the child's RSS while
+// it runs -- spawnSync blocks the event loop until the child exits, so
+// nothing could ever observe an intermediate RSS sample.
+function runCommand(argv, { cwd, timeoutMs, memoryLimitMb } = {}) {
+  return new Promise((resolve) => {
+    let settled = false;
+    let stdout = '';
+    let stderr = '';
+    let killedFor = null;
+    let timer = null;
+    let memTimer = null;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      if (memTimer) clearInterval(memTimer);
+      resolve(result);
+    };
+
+    let child;
+    try {
+      child = spawn(argv[0], argv.slice(1), { cwd, shell: false });
+    } catch {
+      finish({ exit_code: 1, status: 'command_not_found', output_digest: digest('') });
+      return;
+    }
+    child.stdout?.on('data', (chunk) => { stdout += chunk; });
+    child.stderr?.on('data', (chunk) => { stderr += chunk; });
+    child.on('error', (error) => {
+      finish({ exit_code: 1, status: error.code === 'ENOENT' ? 'command_not_found' : 'completed', output_digest: digest(`${stdout}\n${stderr}`) });
+    });
+    if (timeoutMs) {
+      timer = setTimeout(() => { killedFor = 'timeout'; child.kill('SIGKILL'); }, timeoutMs);
+    }
+    const memoryLimitBytes = memoryLimitMb ? memoryLimitMb * 1024 * 1024 : null;
+    if (memoryLimitBytes) {
+      memTimer = setInterval(() => {
+        if (!child.pid || processRssBytes(child.pid) <= memoryLimitBytes) return;
+        killedFor = 'memory_exceeded';
+        child.kill('SIGKILL');
+      }, MEMORY_POLL_MS);
+    }
+    child.on('close', (code, signal) => {
+      finish({
+        exit_code: code == null ? 1 : code,
+        status: killedFor || (signal ? 'signalled' : 'completed'),
+        output_digest: digest(`${stdout}\n${stderr}`),
+      });
+    });
+  });
+}
+
+async function runGrade({ target, grade, changed, commands, context, ci }) {
   const gradeOrder = ['Policy', 'Context', 'Evidence'];
   const map = { minimal: 1, mid: 2, maximal: 3 };
-  const target = map[grade] || 1;
-  const executed = (commands || []).map((cmd) => {
-    if (!cmd.argv) return cmd.result ? { ...cmd, result: { ...cmd.result, source: 'legacy-result' } } : {
-      ...cmd, result: { exit_code: 1, status: 'coverage_gap', output_digest: null },
-    };
-    if (!Array.isArray(cmd.argv) || !cmd.argv.length) {
-      return { ...cmd, result: { exit_code: 1, status: 'coverage_gap', output_digest: null } };
+  const gradeLevel = map[grade] || 1;
+  const executed = [];
+  for (const cmd of commands || []) {
+    if (!cmd.argv || !Array.isArray(cmd.argv) || !cmd.argv.length) {
+      executed.push(cmd.result ? { ...cmd, result: { ...cmd.result, source: 'legacy-result' } } : {
+        ...cmd, result: { exit_code: 1, status: 'coverage_gap', output_digest: null },
+      });
+      continue;
     }
-    const result = spawnSync(cmd.argv[0], cmd.argv.slice(1), {
-      cwd: cmd.cwd || process.cwd(), encoding: 'utf8', shell: false, timeout: cmd.timeout_ms || 10 * 60 * 1000,
+    let cwd;
+    try {
+      cwd = target ? taskCwd(target, cmd.cwd) : (cmd.cwd || process.cwd());
+    } catch {
+      executed.push({ ...cmd, result: { exit_code: 1, status: 'boundary_violation', output_digest: null } });
+      continue;
+    }
+    const result = await runCommand(cmd.argv, {
+      cwd, timeoutMs: cmd.timeout_ms || 10 * 60 * 1000, memoryLimitMb: cmd.memory_limit_mb,
     });
-    const output = `${result.stdout || ''}\n${result.stderr || ''}`;
-    return {
-      ...cmd,
-      result: {
-        exit_code: result.status == null ? 1 : result.status,
-        status: result.error?.code === 'ETIMEDOUT' ? 'timeout' : result.signal ? 'signalled' : result.error?.code === 'ENOENT' ? 'command_not_found' : 'completed',
-        output_digest: digest(output),
-      },
-    };
-  });
+    executed.push({ ...cmd, result });
+  }
   const anyFail = executed.some((cmd) => cmd.result.exit_code !== 0);
   // Report the highest grade actually completed. Round-4's blocker correction
   // requires cumulative-superset semantics: a mid/maximal run that failed at
   // Policy reports 'Policy'; a clean run at maximal reports 'Evidence'.
-  const highestClean = anyFail ? 1 : target;
+  const highestClean = anyFail ? 1 : gradeLevel;
   const completed_grades = gradeOrder.slice(0, highestClean);
   const steps = ['policy_checks'];
-  if (target >= 2) steps.push('context_understanding');
-  if (target >= 3) steps.push('evidence_capture');
+  if (gradeLevel >= 2) steps.push('context_understanding');
+  if (gradeLevel >= 3) steps.push('evidence_capture');
   const output_digest = executed
     .map((cmd) => cmd.result && cmd.result.output_digest)
     .filter(Boolean)[0] || null;
   const evidence = {
     output_digest,
-    input_digest: target >= 3 ? digest({ changed: changed || [], commands: executed.map(({ role, argv, cwd }) => ({ role, argv, cwd })) }) : null,
+    input_digest: gradeLevel >= 3 ? digest({ changed: changed || [], commands: executed.map(({ role, argv, cwd }) => ({ role, argv, cwd })) }) : null,
   };
   const result = {
     grade: gradeOrder[highestClean - 1],
@@ -343,12 +440,20 @@ function resolveScope({ root, changed, ignores, requested }) {
   return { kind: 'diff', cwd: root, files };
 }
 
-function runReadOnly(target, commands) {
+async function runReadOnly(target, commands) {
   const preState = snapshotDir(target);
   const changed_paths = [];
   for (const cmd of commands) {
-    const cwd = cmd.cwd ? path.join(target, cmd.cwd) : target;
-    spawnSync(cmd.argv[0], cmd.argv.slice(1), { cwd, encoding: 'utf8', shell: false });
+    let cwd;
+    try {
+      cwd = taskCwd(target, cmd.cwd);
+    } catch {
+      return { status: 'boundary_violation', changed_paths };
+    }
+    const result = await runCommand(cmd.argv, {
+      cwd, timeoutMs: cmd.timeoutMs || cmd.timeout_ms, memoryLimitMb: cmd.memory_limit_mb,
+    });
+    if (result.status === 'timeout' || result.status === 'memory_exceeded') return { status: result.status, changed_paths };
     const postState = snapshotDir(target);
     const diff = diffSnapshots(preState, postState);
     if (diff.length) {
