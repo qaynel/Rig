@@ -31,18 +31,16 @@ Supersedes the "CI is RED on head 8450ee1" entry below — that head is stale.
     AT-LF-22 guarantee it weakens; loopback-only `listen(0,'127.0.0.1')`
     silently becomes wildcard/`::`. RIG-137 is OPEN / owner-undecided. Needs
     Option B (patch → test setup) or a recorded owner waiver on [[RIG-120]].
-  - **G2 — `runGrade` has no network isolation.** `runReadOnly` wraps argv via
-    `argvWithNetworkIsolation` (`unshare`/`sandbox-exec`) and refuses when
-    unavailable; `runGrade` (`lint-format.js:588-611`) calls `runCommand` with
-    raw argv — approved repo-owned lint/format/`make` commands run with full
-    outbound network. AT-LF-22 acceptance text says "an approved command",
-    not "a read-only command". `tests/guarantee-coverage.test.js` added
-    runGrade parity for the cwd (AT-PROC-1b) and memory (AT-PROC-1c)
-    conjuncts but **not** the network conjunct — the exact merge-time
-    sharding gap AT-PROC-1 exists to catch. Latent today (`runGrade` has no
-    production caller yet) but blocks signing AT-LF-22 as implemented. Needs
-    isolation added to `runGrade` + an AT-PROC-1d parity test, OR an
-    owner-signed Gate-1 re-scope of AT-LF-22 to the read-only path.
+  - **G2 — `runGrade` has no network isolation.** Grilled and decided
+    2026-08-28: fix `runGrade` (mirror `runReadOnly`'s refuse-and-report
+    contract per command, RIG-141 shape) rather than seek an owner re-scope
+    of AT-LF-22 — the fix needs no re-sign since no frozen call site spawns
+    through the changed path. Rejected having Rig install missing sandbox
+    tooling; the CI investigation found the real failure mode is a denied
+    kernel capability, not an absent binary. Tracked as
+    [[RIG-143]] (not yet filed on GitHub); full record at
+    [[reasoning/2026-08-28-runGrade-network-isolation-grilling]]. Not yet
+    implemented — `runGrade` still calls `runCommand` with raw argv.
   - Non-gating, triage before RIG-115 is marked Done: approval record burned
     on a drift-abort (`lint-format.js:453-483`); approval records never
     cleaned up by `uninstall()`; memory ceiling fails open where `ps` is
