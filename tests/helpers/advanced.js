@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync, spawnSync } = require('node:child_process');
+require('./hermetic-git-env');
 
 const root = path.join(__dirname, '..', '..');
 const materializer = path.join(root, 'rig', 'materialize.js');
