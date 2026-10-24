@@ -1338,6 +1338,32 @@ test('review-receipt counts a killed/timed-out reviewer spawn toward the re-revi
   });
 });
 
+test('a killed/timed-out reviewer spawn is recorded but spends no authorization (RIG-124.3)', () => {
+  withTarget((target) => {
+    const out = path.join(target, 'receipt.json');
+    const attemptsPath = `${out}.attempts.json`;
+    const authorContext = 'release-attempt-rig-124-3';
+    const hangingStub = '#!/bin/sh\ncat >/dev/null\nsleep 3600\n';
+
+    runReviewReceipt(target, { verdict: 'fail', authorContext, out });
+
+    const timedOut = runReviewReceipt(target, {
+      verdict: 'fail',
+      authorContext,
+      out,
+      stub: hangingStub,
+      env: { RIG_REVIEW_RECEIPT_TIMEOUT_MS: '300' },
+    });
+    assert.notEqual(timedOut.run.status, 0);
+    assert.ok(fs.existsSync(attemptsPath), 'a killed spawn must leave attempt state on disk');
+    assert.ok(JSON.parse(fs.readFileSync(attemptsPath, 'utf8')).failures >= 1);
+
+    const capped = runReviewReceipt(target, { verdict: 'fail', authorContext, out });
+    assert.equal(capped.invocationCount, 0, 'must not spend another reviewer authorization once capped');
+    assert.match(capped.run.stderr, /re-review cap reached/);
+  });
+});
+
 test('killing a hung reviewer spawn leaves no descendant process still running (RIG-124.1)', () => {
   withTarget((target) => {
     const out = path.join(target, 'receipt.json');
