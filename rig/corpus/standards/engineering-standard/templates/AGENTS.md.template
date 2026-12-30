@@ -1,0 +1,18 @@
+# AGENTS.md
+
+The instructions for every coding agent in this repository live in `CLAUDE.md`. Read it now, in full,
+then follow it. They apply to Codex, Cursor and any other agent exactly as they apply to Claude Code.
+
+Important differences for non-Claude agents:
+
+- Claude Code runs hooks automatically (drift check at session start, read-only cloud guard and git-flow
+  guard before shell commands, an evolve reminder at stop). **You do not get those hooks.** Run the same
+  checks yourself:
+  1. At start: `<drift check command>` and read its findings.
+  2. Before any cloud CLI command: confirm it is read-only. Never deploy.
+  3. Before any git push or merge: confirm it follows the branch rules in `CLAUDE.md` → *Shipping work*.
+  4. Before finishing: run the `verify` procedure (`.claude/skills/verify/SKILL.md`) and the
+     `evolve-harness` procedure (`.claude/skills/evolve-harness/SKILL.md`).
+- Reviewer "agents" in `.claude/agents/` are prompts. If you cannot dispatch subagents, perform the review
+  yourself by following the file, and say in your report that it was a self-review.
+- The Engineering Standard at `<path>` applies wherever `CLAUDE.md` is silent.

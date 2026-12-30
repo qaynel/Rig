@@ -1,0 +1,15 @@
+---
+description: Project instructions and engineering standard for every task in this repository
+alwaysApply: true
+---
+
+Before doing anything in this repository, read `CLAUDE.md` in the repository root, in full, and follow it.
+It applies to Cursor exactly as it applies to Claude Code.
+
+Cursor does not run the project's Claude Code hooks. Run the same checks yourself:
+- At the start of a task: `<drift check command>`.
+- Never run mutating cloud commands or deployments.
+- Follow the branch → PR → merge-note workflow in `CLAUDE.md` → *Shipping work*.
+- Before reporting done: follow `.claude/skills/verify/SKILL.md`, then `.claude/skills/evolve-harness/SKILL.md`.
+
+Where `CLAUDE.md` is silent, the Engineering Standard at `<path>` applies.

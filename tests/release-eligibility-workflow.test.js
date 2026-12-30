@@ -32,7 +32,7 @@ test('release eligibility requires exact-SHA Linux/macOS clean-install E2E befor
     'health and E2E use the same resolved QA SHA');
   assert.match(finalJob, /needs:\s*\[resolve,\s*health,\s*e2e\]/);
   assert.doesNotMatch(finalJob, /^    if:/m, 'default success() semantics must gate the artifact');
-  assert.match(installJob, /os:\s*\[ubuntu-latest,\s*macos-latest\]/);
+  assert.match(installJob, /os:\s*\[ubuntu-24\.04,\s*macos-latest\]/);
   assert.match(installJob, /ref:\s*\$\{\{\s*needs\.resolve\.outputs\.sha\s*\}\}/);
   assert.match(installJob, /node scripts\/clean-install-e2e\.js --sha/);
   assert.match(e2eScript, /https:\/\/github\.com\/\$\{repo\}\/archive\/\$\{evidence\.sha\}\.tar\.gz/,

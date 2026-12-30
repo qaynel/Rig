@@ -1,0 +1,108 @@
+# Project profile — fill in once per repository.
+# Rules in the engineering standard refer to these fields as {profile.<field>}.
+# Every value must be true today; the harness drift check should verify paths and commands cited here.
+
+project:
+  name: <product name>
+  purpose: <one line: what it does and for whom>
+  implemented: <one line: what is shipped today>
+  planned: <one line: agreed but not built — never presented as shipped>
+  frozen: [<retained modules that are not on the main path; keep their tests, do not extend>]
+
+read_first:            # in order, every session
+  - docs/status.md     # local-only; check its "As of" date against git log
+  - docs/product.md
+  - docs/architecture.md
+
+branches:
+  integration: <e.g. feat/integration>
+  release: [<e.g. code-ready-aws-deployment>]
+  protected: [main, master, <release branches>, <integration branch>]
+  user_merges: [main, <release branches>]          # agents never merge into these
+
+commands:
+  install: <e.g. make install>                     # note quirks in gotchas
+  fast_check: <e.g. make check>                    # format, lint, types, invariant tests, core suites; before every commit
+  full_suite: <e.g. make test>                     # before any "done"
+  frontend_suite: <e.g. make test-frontend>
+  browser_suite: <e.g. make test-browser>          # may need credentials agents lack
+  db_tests: <e.g. make test-pg>                    # real engine; see 09 §6.4 for no-Docker fallback
+  arch_tests: <e.g. make test-arch>
+  secret_scan: <e.g. python3 scripts/secret_scan.py --all>
+  format: <e.g. make fmt>
+  local_run: [<e.g. make db-up>, <make dev-api>, <npm --prefix frontend run dev>]
+  release_simulation: <e.g. make release-simulation>
+
+layering: <router→service→repository | ports/adapters | both (say where)>
+
+registration_points:   # places where new code must be listed or it silently does nothing (06 §3)
+  - <app factory file: include_router>
+  - <task app includes>
+  - <guard allowlists>
+  - <startup tool/service assembly>
+  - <variant → table/repository mapping>
+  - <frontend routes, nav, locale files>
+
+variants:              # every mode/tenant-type/product line shared code must handle (06 §6)
+  - <e.g. air, ocean_fcl, ocean_lcl, road_ftl, road_ltl>
+variant_checklist: <path to the repo's variant checklist, e.g. docs/ai-harness/agentskills.md#skill-11>
+
+second_code_paths:     # same data entering through more than one path (08 §4.5)
+  - <e.g. workbench upload (ingestion/) and packet upload (packets/router.py)>
+
+numbers:
+  canonical_basis: <e.g. monthly NetUnblendedCost, USD>
+  reconciliation_tolerance: <e.g. 0.01 USD>
+  reconciliation_gate: <path to the code that enforces it>
+  partial_views: [<e.g. top-N usage types>]
+  estimate_sources: [<e.g. calculated token costs — never added to billed totals>]
+
+tenancy:
+  tenant_key: <e.g. tenant_id>
+  identity_source: <e.g. JWT claims from the product sign-in>
+
+invariants:            # each one MUST have a test
+  - rule: <e.g. no model-authored SQL>
+    test: <tests/architecture/test_no_model_sql.py>
+  - rule: <e.g. dashboard imports no LLM code>
+    test: <tests/architecture/test_dashboard_llm_free.py>
+  - rule: <e.g. cloud access read-only>
+    test: <tests/architecture/test_no_mutating_aws.py>
+
+reviewers:
+  verifier: verifier
+  proposals: proposal-assessor
+  data: data-reviewer
+  guardrails: guardrail-reviewer
+  ai_answers: ai-answer-evaluator
+  harness: harness-curator
+
+ai:
+  enabled: <true|false; how it is gated>
+  gateway: <path — the only code that calls a model>
+  ledger: <path>
+  budget_lines: {live_usd: <n>, testing_usd: <n>}
+  caps: {tenant_day_usd: <n>, user_day_usd: <n>, per_question_usd: <n>, max_model_calls: <n>, max_tool_calls: <n>}
+  evals: {offline: <command, no spend>, live: <command, billed>, redteam: <command, billed>}
+  kill_switch: <how to turn it off per tenant>
+
+local_only_paths:      # gitignored and untracked; enforced by the repo-hygiene test
+  - CLAUDE.md
+  - AGENTS.md
+  - .claude/
+  - .cursor/
+  - rules/
+  - docs/status.md
+  - .context/
+  - <reference apps, mockups>
+
+kit:
+  path: <e.g. ~/project-agent-kit>
+  linker: <e.g. ~/project-agent-kit/bin/link-into-workspace.sh "$PWD">
+  tests: <e.g. venv/bin/python -m pytest ~/project-agent-kit/tests -q>
+  drift_check: <e.g. python3 .claude/hooks/harness_check.py --strict>
+
+deployment:
+  who: human operator only
+  runbook: docs/deployment.md
+  environments: [<non-production>, <production>]

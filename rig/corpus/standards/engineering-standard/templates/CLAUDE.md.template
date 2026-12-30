@@ -1,0 +1,104 @@
+# Agent orientation — <PRODUCT>
+
+<One paragraph: what is implemented today, what is planned (and must not be presented as shipped), and
+what is frozen compatibility code. Read docs/product.md and docs/architecture.md for the contract.>
+
+This repository follows the Engineering Standard at `<path to engineering-standard/>`. Where this file is
+more specific, this file wins; where it is silent, the standard applies.
+
+## Start here (every session, any model)
+
+1. If the environment is missing, run `<install command>` (<quirk, e.g. "run it twice if the first run fails">).
+2. Read any **HARNESS DRIFT** lines that SessionStart printed. Fix the ones in areas you touch.
+3. Read `rules/` (or the Engineering Standard). They bind every agent, not only Claude.
+4. Find your task in the *Task router* below. If it has a recipe, follow the `task-recipes` skill literally.
+5. Work in small, green commits and ship with the `ship-pr` skill. Never commit to the integration branch directly.
+6. Before finishing, run the `verify` skill, then `evolve-harness`. The Stop hook asks for this.
+
+Before anything substantive, read in this order:
+1. `docs/status.md` — where the project is right now (check its *As of* date against `git log`).
+2. `docs/product.md` — the contract and the target experience.
+3. `docs/architecture.md` — canonical design. Code and templates win over any doc; a disagreeing doc is the bug.
+
+## Layout
+
+| Path | What lives there |
+|---|---|
+| `<dir>/` | <one line> |
+| `<dir>/<sub>/` | <one line> |
+| `tests/architecture/` | Invariants: <list> |
+| `docs/` | Product docs only |
+
+## Task router
+
+| Task | Read first | Change, together |
+|---|---|---|
+| <common task> | <doc → section; skill> | <every file that must move as a set, incl. tests> |
+| New collector / metric | architecture; Engineering Standard 08 | source contract, collector, mapping, storage, API/UI, completeness/parity tests |
+| Auth / access | architecture → *Security* | <security module>, handlers, frontend auth |
+| IAM / template | architecture → *IAM* | <template>, IAM tests, conformance manifest |
+| Live failure in logs | `triage-live-logs` skill | Diagnose with evidence first; never fix by weakening a control |
+
+## Guardrails (non-negotiable)
+
+- <Invariant 1> (`<proving test>`).
+- <Invariant 2> (`<proving test>`).
+- Cloud access is read-only. Humans deploy. Hooks are best-effort, not a security boundary.
+- One number basis: <basis>. Parts reconcile within <tolerance>; partial lists are labelled.
+- Never commit real account IDs, ARNs, bucket names, emails, credentials or tokens. The secret scan runs pre-commit and in CI.
+- Production fails rather than falling back to fixtures.
+- <Register> and <manifest> change together.
+
+## How to work here
+
+- **Communicate for a decision-maker**: outcome first, terms explained with an example, one recommendation
+  and its tradeoff, one decision at a time.
+- **Challenge before building**: assess suggestions with `proposal-assessor`; "no change needed" is valid.
+- **Be specific**: every claim cites `path:line` or a command you ran.
+- **Label evidence**: *code*, *local run*, *live*. Fixture success is never live evidence.
+- **Re-verify before reporting**: `<fast check>` and `<full suite>` ran and passed; diff re-read; `verifier`
+  dispatched for non-trivial changes (plus `data-reviewer` / `guardrail-reviewer` where relevant); final
+  message states what was **not** verified.
+
+## Shipping work
+
+Branch → small green commit → PR → merge note → merge commit (`ship-pr` skill; Engineering Standard 14).
+Integration branch: `<branch>`. The final PR into `<release branch>` is opened last and **merged by the user**.
+
+## Local-only material (never reaches the remote)
+
+<list>. Verify with `git check-ignore` and `git ls-files` (`tests/architecture/test_repo_hygiene.py`).
+
+## Project agents and skills
+
+| Name | Kind | Use it to |
+|---|---|---|
+| `verifier` | agent | Independently re-run checks and try to break a claimed result |
+| `proposal-assessor` | agent | Decide whether a suggestion is worth doing (read-only) |
+| `data-reviewer` | agent | Review number semantics, basis, periods, reconciliation |
+| `guardrail-reviewer` | agent | Map a diff to invariants and the tests that prove them |
+| `ai-answer-evaluator` | agent | Grade AI answers or prompt changes against the rubric |
+| `harness-curator` | agent | Review harness edits |
+| `verify` | skill | Area → command matrix and evidence report format |
+| `ship-pr` | skill | Branch → PR → merge note → merge |
+| `task-recipes` | skill | Exact files, first test and commands per change type |
+| `triage-live-logs` | skill | Logs → evidence-backed findings mapped to code |
+| `evolve-harness` | skill | End-of-session loop that keeps this harness true |
+| `<domain>` | skill | Domain facts agents get wrong |
+
+## Commands
+
+`<install>` · `<fast check>` · `<full suite>` · `<frontend suite>` · `<db tests>` · `<local run steps>`.
+Deploying is a human runbook (`docs/deployment.md`). Agents do not deploy.
+
+## Gotchas (graduated from `.claude/learnings.md`)
+
+- <symptom → cause → what to do (evidence)>
+
+## Harness
+
+- **Where:** `<kit path>`, a local git repo, never pushed; linked into each workspace by `<linker>`.
+- **Discovery:** Claude reads `CLAUDE.md`; Codex reads `AGENTS.md`; Cursor reads `.cursor/rules/<name>.mdc`.
+  Hooks run only in Claude Code; other tools must run the same checks explicitly.
+- **Hooks:** drift check (SessionStart), read-only cloud guard and git-flow guard (PreToolUse), evolve reminder (Stop).
+- **Kit tests:** `<command>`.

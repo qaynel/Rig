@@ -4,6 +4,48 @@ Take an item from intent to delivery with observable evidence. Completion means
 the fix has a passing proving test, docs match behavior, trackers reflect the
 actual delivered state, and an independent reviewer checked the candidate.
 
+## Working practice — effective immediately
+
+Every new change, including repairs, follows these rules:
+
+1. Declare the scope before editing: affected callers, indirect references,
+   configuration, registration points, variants, tests and documentation.
+   Keep unrelated features out of a repair.
+2. Use meaningful tests for promised behavior and failure cases. Reproduce a
+   defect on its exact baseline before selecting a repair; historical failure
+   counts are not a fresh diagnosis. Fix the shared cause in a bounded change.
+3. Retain evidence from commands actually run: candidate identity, environment,
+   command, outcome and output. Distinguish source inspection, local execution
+   and live evidence. Name skipped, failing, unavailable and unrun checks.
+4. Update affected documentation in the same change. Restore authoritative
+   design records before dependent work; a partial summary is not authority.
+5. Obtain independent review where required, using the existing review process.
+   A self-review is not independent; do not claim an unperformed review.
+6. Never disable checks or weaken assertions to pass a gate. Preserve signed
+   acceptance artifacts; an incorrect frozen assertion needs the existing
+   owner-applied amendment and signature procedure.
+7. Never present partial verification as completion. Report existing failures
+   honestly. A trustworthy green integration point covers existing promises,
+   safety, installation and release checks; unrelated planned capabilities may
+   remain in the backlog.
+
+For each adopted requirement, record applicability (applicable, adapted or
+inapplicable, with a reason), existing rule and runnable check, the specific
+missing task, and an observable acceptance test. Reuse existing controls;
+add missing checks with the relevant repair or feature rather than creating
+parallel routing, review, approval or evidence systems.
+
+These are working rules now. Automated enforcement applies only to checks
+that are installed, tested and actually run. Instruction presence, a hook for
+another tool, or a proposed control does not establish enforcement.
+
+The complete supplied reference is in `engineering-standard/README.md` beside
+this file. Classify its requirements against the actual project before
+applying them. Reuse the repository's existing routing, review, approval and
+evidence controls. Reference templates and reviewer definitions are not a
+second active workflow; their presence does not install hooks or authorise
+cloud writes, releases, schema changes or new product infrastructure.
+
 ## Enforced when the check ships
 
 - **A proving test actually runs and passes.** Use the shipped

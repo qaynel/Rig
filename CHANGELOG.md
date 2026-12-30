@@ -14,6 +14,11 @@
 
 ## [6.0.1] - Unreleased
 
+- Make scoped changes, meaningful tests, actual command evidence, current docs
+  and required independent review explicit working practice in source and
+  installed standards. New automated enforcement is claimed only after its
+  checks are installed, tested and run.
+
 - Harden AI-SDLC phase transitions against escaping `.rig` and required-artifact
   symlinks; reconcile exact visible run-record bytes after a post-rename error
   and report uncertain durability without refusing an already-applied phase.

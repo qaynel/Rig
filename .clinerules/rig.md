@@ -37,6 +37,14 @@ skill inside Rig's broader workflow. Do not treat every task as only a
 
 ## Working Rules
 
+- Apply `rig/corpus/standards/ai-sdlc.md` to every new change, including
+  repairs. Declare scope, use meaningful tests, retain evidence from commands
+  actually run, update affected documentation, and obtain independent review
+  where required. Report existing failures and incomplete verification honestly.
+  Never disable checks, weaken assertions or present partial verification as
+  completion. The standard is working practice now; automated enforcement is
+  effective only when its checks are installed, tested and actually run.
+
 - Route through `rig/corpus/routing.md` first; do not substitute a nearby skill
   for the named owner.
 - Preserve Gate 1 acceptance artifacts unless the task is explicitly routed back

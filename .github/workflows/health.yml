@@ -31,7 +31,7 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   health:
     needs: resolve
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       issues: read
@@ -54,6 +54,7 @@ jobs:
           sudo apt-get install --yes bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           unshare --user --map-root-user --net -- true
+          node -e "require('./rig/lib/sandbox').detectSandbox().then(result => { console.log(JSON.stringify(result)); if (result.available !== true) process.exitCode = 1; }).catch(error => { console.error(error.message); process.exitCode = 1; });"
       - name: Restore local wiki
         run: |
           node scripts/ensure-wiki.js

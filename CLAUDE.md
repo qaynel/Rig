@@ -237,6 +237,17 @@ Before any scope, design, test, or support question, check it against this list.
     `wiki/reasoning/2026-10-27-ceo-review-composition-profile-owner.md`,
     `wiki/reasoning/2026-10-27-ceo-review-coordinator-test-strength-owner.md`.
 
+34. **Engineering standards apply immediately; stabilization is next.** Every
+    new change, including repairs, needs scope, meaningful tests, actual command
+    evidence, current docs and required independent review. Never weaken checks
+    or claim partial verification as completion. New automated enforcement is
+    effective only when installed, tested and run. Reproduce exact QA/rebuild
+    baselines, restore authoritative design before dependent work, and repair
+    shared causes in bounded changes before branch closeout. Reuse existing
+    controls and record applicability, gaps and observable proof per requirement.
+    `docs/engineering-standard/README.md` owns the milestone scope;
+    `rig/corpus/standards/ai-sdlc.md` owns the working rule.
+
 When the owner states a product decision, add it here in the same change.
 
 Rig installs a curated agent workflow into other repositories from one central corpus.

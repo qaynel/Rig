@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,6 +72,7 @@ jobs:
           sudo apt-get install --yes bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           unshare --user --map-root-user --net -- true
+          node -e "require('./rig/lib/sandbox').detectSandbox().then(result => { console.log(JSON.stringify(result)); if (result.available !== true) process.exitCode = 1; }).catch(error => { console.error(error.message); process.exitCode = 1; });"
       # Candidate transport integrity only; this is not authenticated publication evidence.
       - uses: actions/download-artifact@v4
         with:
