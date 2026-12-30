@@ -1,0 +1,149 @@
+✖ test.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.756667ms)
+✖ health.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.157292ms)
+✖ release-eligibility.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.113167ms)
+✖ ai-sdlc.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.097708ms)
+✖ e2e.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.102375ms)
+✖ CI readiness refuses an actually unavailable sandbox with a named non-pass (0.50175ms)
+✖ CI readiness accepts only an actually verified sandbox (0.301292ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.030625
+
+✖ failing tests:
+
+test at tests/ci-sandbox-readiness.test.js:36:3
+✖ test.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.756667ms)
+  AssertionError [ERR_ASSERTION]: test must use the declared Linux reference runner
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:40:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "  test:\n    runs-on: ubuntu-latest\n    # check-coherence compares the declared tracker transitions against the\n    # live issue list and refuses to skip that comparison in CI.\n    permissions:\n      contents: read\n      issues: read\n    steps:\n      # Full history: the v5 migration tests read the v5.0.0 installer commit.\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n\n      # Ubuntu 24.04 restricts rootless user namespaces through AppArmor.\n      # Rig's ungranted-task network boundary uses a rootless network namespace,\n      # so enable the native runner capability and verify it before the suite.\n      - name: Prepare task sandbox\n        run: |\n          sudo apt-get update\n          sudo apt-get install --yes bubblewrap\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n          unshare --user --map-root-user --net -- true\n\n      - name: Restore local wiki\n        run: |\n          node scripts/ensure-wiki.js\n          node scripts/build-wiki-index.js\n\n      # Runs on its own, before everything else. `npm test` chains with `&&`, so\n      # a failure in an unrelated check would otherwise stop the secret guard\n      # from ever executing. A leaked credential is the one failure here that\n      # cannot be undone by fixing it and re-running — it can only be rotated —\n      # so it does not queue behind version and rule-copy checks.\n      - name: Secret hygiene (no credentials tracked or publishable)\n        run: npm run test:secrets\n\n      # The suite asserts local-mode output, not the CI-projected aggregate JSON\n      # or ::warning annotations that CI=true selects, so the runner's CI markers\n      # are hidden from it. Tests that cover CI mode set them explicitly.\n      - name: Run tests\n        run: env -u CI -u GITHUB_ACTIONS npm test\n        env:\n          GITHUB_TOKEN: ${{ github.token }}\n\n  # One catalogue file cannot be split by Node's file-level --test-shard:\n  # four of five jobs would run zero tests and exit 0. CATALOGUE_SHARD slices\n  # the 115 service tests inside the file. Unset, the same file runs them all.\n",
+    expected: /\bubuntu-24\.04\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:36:3
+✖ health.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.157292ms)
+  AssertionError [ERR_ASSERTION]: health must use the declared Linux reference runner
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:40:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '  health:\n    needs: resolve\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      issues: read\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ needs.resolve.outputs.sha }}\n          persist-credentials: false\n          fetch-depth: 0\n      - uses: actions/setup-node@v4\n        with:\n          node-version: \'22\'\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \'3.12\'\n      # Match the full-gate runner capability used by test.yml.\n      - name: Prepare task sandbox\n        run: |\n          sudo apt-get update\n          sudo apt-get install --yes bubblewrap\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n          unshare --user --map-root-user --net -- true\n      - name: Restore local wiki\n        run: |\n          node scripts/ensure-wiki.js\n          node scripts/build-wiki-index.js\n      - name: Full repository gate\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: env -u CI -u GITHUB_ACTIONS npm test\n      - name: Exact-SHA clean-install E2E\n        env:\n          HEALTH_SHA: ${{ needs.resolve.outputs.sha }}\n        run: node scripts/clean-install-e2e.js --sha "$HEALTH_SHA" --out "$RUNNER_TEMP/e2e-evidence.json"\n      # Root and pi-extension use Node built-ins; both MCP dependency trees ship.\n      - name: Dependency audit\n        run: |\n          npm --prefix rig-mcp audit --omit=dev --audit-level=high\n          npm --prefix rig/mcp-runtime audit --omit=dev --audit-level=high\n      - name: Lockfile dry runs\n        run: |\n          npm ci --prefix rig-mcp --dry-run --ignore-scripts\n          npm ci --prefix rig/mcp-runtime --dry-run --ignore-scripts\n      - name: Wiki budget\n        run: node --test tests/wiki-budget.test.js\n',
+    expected: /\bubuntu-24\.04\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:36:3
+✖ release-eligibility.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.113167ms)
+  AssertionError [ERR_ASSERTION]: eligibility must use the declared Linux reference runner
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:40:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '  eligibility:\n    needs: [resolve, health, e2e]\n    runs-on: ubuntu-latest\n    # check-coherence compares declared tracker transitions against live issues\n    # and refuses to skip that comparison in CI.\n    permissions:\n      contents: read\n      issues: read\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: qa-prod\n          persist-credentials: false\n          fetch-depth: 0\n      - name: Reject stale QA evidence\n        env:\n          PROVED_SHA: ${{ needs.resolve.outputs.sha }}\n        run: |\n          test "$PROVED_SHA" = "$(git rev-parse HEAD)"\n      - uses: actions/setup-node@v4\n        with:\n          node-version: \'22\'\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \'3.12\'\n      # Match the full-gate runner capability used by test.yml.\n      - name: Prepare task sandbox\n        run: |\n          sudo apt-get update\n          sudo apt-get install --yes bubblewrap\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n          unshare --user --map-root-user --net -- true\n      - name: Require a changelog entry for the release version\n        run: |\n          version=$(node -p "require(\'./package.json\').version")\n          grep -Eq "^## \\\\[${version}\\\\]([[:space:]]|$)" CHANGELOG.md\n      - name: Prove the change-management sequence in order\n        env:\n          # The receipt is written on the authoring box and passed in here. It\n          # cannot live in the repository: the implementation digest it binds\n          # hashes every publishable file, so committing it would change them.\n          RECEIPT_JSON: ${{ inputs.receipt }}\n          GITHUB_TOKEN: ${{ github.token }}\n        run: |\n          printf \'%s\' "$RECEIPT_JSON" > "$RUNNER_TEMP/review-receipt.json"\n          node scripts/check-deployment-gate.js --receipt "$RUNNER_TEMP/review-receipt.json"\n\n      - name: Record exact-SHA health and clean-install evidence\n        env:\n          PROVED_SHA: ${{ needs.resolve.outputs.sha }}\n        run: |\n          printf \'{"schema_version":1,"sha":"%s","status":"pass","run_id":"%s","health_and_clean_install":"pass"}\\n\' "$PROVED_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/release-eligibility.json"\n      - uses: actions/upload-artifact@v4\n        with:\n          name: release-eligibility-${{ needs.resolve.outputs.sha }}\n          path: ${{ runner.temp }}/release-eligibility.json\n          if-no-files-found: error\n',
+    expected: /\bubuntu-24\.04\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:36:3
+✖ ai-sdlc.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.097708ms)
+  AssertionError [ERR_ASSERTION]: acceptance must use the declared Linux reference runner
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:40:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '  acceptance:\n    if: github.event_name != \'release\'\n    name: AI-SDLC advisory (${{ matrix.os }})\n    needs: archive\n    runs-on: ${{ matrix.os }}\n    # PT-017 verifies the enrolled owner key on a developer machine; shared\n    # runners hold no such key, so in CI this test instead proves the\n    # sign/verify mechanism works with a throwaway key generated and\n    # discarded inside the job. That is a real pass, not owner approval.\n    continue-on-error: true\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, macos-latest, windows-latest]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: \'22\'\n      # Match the verified task sandbox used by the ordinary Linux test job.\n      - name: Prepare task sandbox\n        if: runner.os == \'Linux\'\n        run: |\n          sudo apt-get update\n          sudo apt-get install --yes bubblewrap\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n          unshare --user --map-root-user --net -- true\n      # Candidate transport integrity only; this is not authenticated publication evidence.\n      - uses: actions/download-artifact@v4\n        with:\n          name: rig-public-${{ github.sha }}\n          path: .context/downloaded\n      - uses: actions/download-artifact@v4\n        with:\n          name: ai-sdlc-contract-${{ github.sha }}\n          path: wiki/specs/ai-sdlc-harness\n      - name: Select downloaded archive\n        shell: bash\n        run: |\n          node -e \'const fs=require("node:fs"),path=require("node:path");const dir=path.resolve(".context/downloaded");const files=fs.readdirSync(dir).filter(f=>f.endsWith(".tar.gz"));if(files.length!==1)throw new Error("Expected one downloaded public archive");fs.appendFileSync(process.env.GITHUB_ENV,`RIG_PUBLIC_ARCHIVE=${path.join(dir,files[0])}\\n`);\'\n      - name: Run candidate acceptance lane (provisional archive)\n        id: acceptance\n        run: node scripts/run-ai-sdlc.js\n      - name: Record step outcome\n        if: always()\n        shell: bash\n        env:\n          ACCEPTANCE_OUTCOME: ${{ steps.acceptance.outcome }}\n        run: |\n          node -e \'require("node:fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,`\\nAcceptance step outcome: **${process.env.ACCEPTANCE_OUTCOME}**. Artifact download is CI transport evidence, not a published-release download.\\n`);\'\n      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n          name: ai-sdlc-results-${{ matrix.os }}-${{ github.sha }}\n          path: .context/ai-sdlc/\n          if-no-files-found: warn\n          include-hidden-files: true\n          retention-days: 14\n\n  # PT-068/PT-077 run only after a stable release is publicly published. This\n  # cannot gate the publication that triggers it. Candidate sidecars above are\n  # transport integrity only; this lane requires the admin-configured digest.\n',
+    expected: /\bubuntu-24\.04\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:36:3
+✖ e2e.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.102375ms)
+  AssertionError [ERR_ASSERTION]: install must use the declared Linux reference runner
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:40:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '  install:\n    needs: resolve\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, macos-latest]\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ needs.resolve.outputs.sha }}\n          persist-credentials: false\n      - uses: actions/setup-node@v4\n        with:\n          node-version: \'22\'\n      - name: Prepare Linux task sandbox\n        if: runner.os == \'Linux\'\n        run: |\n          sudo apt-get update\n          sudo apt-get install --yes bubblewrap\n          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\n          unshare --user --map-root-user --net -- true\n      - name: Verify exact commit with fresh dependency downloads\n        env:\n          CANDIDATE_SHA: ${{ needs.resolve.outputs.sha }}\n        run: node scripts/clean-install-e2e.js --sha "$CANDIDATE_SHA" --out "$RUNNER_TEMP/e2e-evidence.json"\n      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n          name: clean-install-${{ needs.resolve.outputs.sha }}-${{ matrix.os }}\n          path: ${{ runner.temp }}/e2e-evidence.json\n          if-no-files-found: error\n',
+    expected: /\bubuntu-24\.04\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:56:1
+✖ CI readiness refuses an actually unavailable sandbox with a named non-pass (0.50175ms)
+  AssertionError [ERR_ASSERTION]: every setup must invoke the real readiness command
+  
+  true !== false
+  
+      at readiness (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:51:10)
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:57:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ci-sandbox-readiness.test.js:64:1
+✖ CI readiness accepts only an actually verified sandbox (0.301292ms)
+  AssertionError [ERR_ASSERTION]: every setup must invoke the real readiness command
+  
+  true !== false
+  
+      at readiness (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:51:10)
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ci-sandbox-readiness.test.js:67:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

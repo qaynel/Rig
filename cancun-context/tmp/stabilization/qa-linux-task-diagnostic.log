@@ -1,0 +1,11 @@
+{
+  available: false,
+  code: 'sandbox-probe-failed',
+  reason: 'the bwrap probe could not run (status 1); isolation cannot be shown'
+}
+{
+  status: 1,
+  stdout: '',
+  stderr: 'the bwrap probe could not run (status 1); isolation cannot be shown',
+  unavailable: 'sandbox-probe-failed'
+}

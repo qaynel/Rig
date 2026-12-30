@@ -1,0 +1,163 @@
+v22.23.4
+Python 3.12.3
+{ available: true, kind: 'bwrap' }
+TAP version 13
+# Subtest: lint-format is a fully authored executable component leaf
+ok 1 - lint-format is a fully authored executable component leaf
+  ---
+  duration_ms: 10.867417
+  type: 'test'
+  ...
+# Subtest: minimal installs a real read-only formatter verifier
+ok 2 - minimal installs a real read-only formatter verifier
+  ---
+  duration_ms: 7064.066587
+  type: 'test'
+  ...
+# Subtest: mid cumulatively adds the repository linter
+ok 3 - mid cumulatively adds the repository linter
+  ---
+  duration_ms: 3786.062335
+  type: 'test'
+  ...
+# Subtest: maximal local review and Evidence replay work without CI; autofix stays separate
+ok 4 - maximal local review and Evidence replay work without CI; autofix stays separate
+  ---
+  duration_ms: 11173.854756
+  type: 'test'
+  ...
+# Subtest: maximal local Evidence gap is the same with absent or approved CI
+ok 5 - maximal local Evidence gap is the same with absent or approved CI
+  ---
+  duration_ms: 69.201541
+  type: 'test'
+  ...
+# Subtest: target-aware lint-format CI planning delegates to the shared approved adapter
+ok 6 - target-aware lint-format CI planning delegates to the shared approved adapter
+  ---
+  duration_ms: 15.412458
+  type: 'test'
+  ...
+# Subtest: missing repository formatter is a loud coverage gap
+ok 7 - missing repository formatter is a loud coverage gap
+  ---
+  duration_ms: 4841.590794
+  type: 'test'
+  ...
+# Subtest: an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+ok 8 - an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+  ---
+  duration_ms: 6338.274586
+  type: 'test'
+  ...
+# Subtest: source check command dispatches the same real installed binding
+ok 9 - source check command dispatches the same real installed binding
+  ---
+  duration_ms: 5664.447836
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves timeout
+ok 10 - Evidence replay preserves timeout
+  ---
+  duration_ms: 58.579166
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves timeout together with mutation evidence
+ok 11 - Evidence replay preserves timeout together with mutation evidence
+  ---
+  duration_ms: 10.974083
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled
+ok 12 - Evidence replay preserves cancelled
+  ---
+  duration_ms: 11.101542
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled together with mutation evidence
+ok 13 - Evidence replay preserves cancelled together with mutation evidence
+  ---
+  duration_ms: 10.516791
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency
+ok 14 - Evidence replay preserves missing_dependency
+  ---
+  duration_ms: 10.545458
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency together with mutation evidence
+ok 15 - Evidence replay preserves missing_dependency together with mutation evidence
+  ---
+  duration_ms: 8.26275
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found
+ok 16 - Evidence replay preserves command_not_found
+  ---
+  duration_ms: 11.291875
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found together with mutation evidence
+ok 17 - Evidence replay preserves command_not_found together with mutation evidence
+  ---
+  duration_ms: 9.158667
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled
+ok 18 - Evidence replay preserves signalled
+  ---
+  duration_ms: 8.56525
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled together with mutation evidence
+ok 19 - Evidence replay preserves signalled together with mutation evidence
+  ---
+  duration_ms: 11.198541
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output
+ok 20 - Evidence replay preserves partial_output
+  ---
+  duration_ms: 10.74425
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output together with mutation evidence
+ok 21 - Evidence replay preserves partial_output together with mutation evidence
+  ---
+  duration_ms: 11.590208
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed
+ok 22 - Evidence replay preserves failed
+  ---
+  duration_ms: 11.980041
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed together with mutation evidence
+ok 23 - Evidence replay preserves failed together with mutation evidence
+  ---
+  duration_ms: 15.437291
+  type: 'test'
+  ...
+# Subtest: source entrypoint preserves a real timeout during Evidence replay
+ok 24 - source entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 1644.739793
+  type: 'test'
+  ...
+# Subtest: installed entrypoint preserves a real timeout during Evidence replay
+ok 25 - installed entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 1611.656543
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39085.595767

@@ -1,0 +1,22 @@
+✔ candidate acceptance stays provisional and public archive evidence runs only after stable publication (0.626042ms)
+✔ Linux candidate acceptance prepares and verifies the replay sandbox before tests run (0.125292ms)
+✔ release event metadata selects only the matching canonical public asset (127.826125ms)
+✔ test.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.729125ms)
+✔ health.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.169042ms)
+✔ release-eligibility.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.104125ms)
+✔ ai-sdlc.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.409792ms)
+✔ e2e.yml sandbox jobs pin the reference runner and prove isolation after preparation (0.146375ms)
+✔ CI readiness refuses an actually unavailable sandbox with a named non-pass (29.412167ms)
+✔ CI readiness accepts only an actually verified sandbox (67.708875ms)
+✔ health reports create once then update the issue for the same SHA (0.6785ms)
+✔ health reports ignore issues for another SHA and pull requests (0.080958ms)
+✔ the reporter leaves success alone and updates an existing issue through its public entrypoint (2.7575ms)
+✔ release eligibility requires exact-SHA Linux/macOS clean-install E2E before artifact (0.87ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.856833

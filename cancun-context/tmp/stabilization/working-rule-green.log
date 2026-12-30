@@ -1,0 +1,53 @@
+✔ actual test evidence rejects comments skipped failing and stale test titles (396.636292ms)
+✔ standards graft preserves existing instructions and offers only shipped checks as enforced (5.58875ms)
+✔ installed runtime ships standards and its checker and grafts existing docs (4096.749417ms)
+✔ a title imported from another file cannot prove a comment-only reference (81.237208ms)
+✔ the slot is validated: paths, sizes, reserved targets and digests (1.742625ms)
+✔ a host with no projector gets a proposal with an agent-script slot, recorded with its digest (3891.180959ms)
+✖ proposals without a script keep their v5 body: no projection_script key (123627.426208ms)
+✔ apply without a valid approval never executes the script (1501.671417ms)
+✔ with no verified sandbox, apply refuses before executing anything and names the reason (1180.6325ms)
+✔ every platform without an enforcing mechanism is a named refusal (0.180667ms)
+✔ an approved script applies its approved artifacts through the journal and passes check (1529.940833ms)
+✔ an adversarial script cannot write outside the output directory, read secrets, spawn out, or reach the network (1546.280209ms)
+✔ an unapproved extra file refuses the whole apply (artifact-unapproved-path) and leaves the repository untouched (1201.140459ms)
+✔ an unapproved path outside the approved list refuses the whole apply (artifact-unapproved-path) and leaves the repository untouched (1224.176834ms)
+✔ a symlink escaping the output directory refuses the whole apply (artifact-not-regular) and leaves the repository untouched (1239.76675ms)
+✔ a symlinked directory refuses the whole apply (artifact-not-regular) and leaves the repository untouched (1262.719834ms)
+✔ an oversize artifact refuses the whole apply (artifact-too-large) and leaves the repository untouched (1253.56125ms)
+✔ a missing approved artifact refuses the whole apply (artifact-missing) and leaves the repository untouched (1228.510917ms)
+✔ a script that fails refuses the whole apply (script-failed) and leaves the repository untouched (1208.230417ms)
+✔ a script that never finishes refuses the whole apply (script-timeout) and leaves the repository untouched (1998.005542ms)
+✔ an approved content digest rejects output that differs from what was approved (1239.926666ms)
+✔ a pre-existing target file that changed since approval is a stale preimage, not an overwrite (1117.618791ms)
+✔ substituting the approved script bytes fails before anything runs (1071.52375ms)
+✔ a slot that targets Rig-owned or git paths is rejected at propose time (1099.462791ms)
+✔ the agent instructions ship in the corpus, install with it, and name every refusal (1099.955417ms)
+✔ an interrupted apply is journaled and a retry resumes it without overwriting anything else (4052.504959ms)
+✔ reserved paths are matched case-insensitively and trailing dot/space aliases are rejected (0.436ms)
+✔ apply refuses an output whose parent resolves into .rig or .git even through an alias or symlink (1764.775333ms)
+✔ a symlinked approved parent into .git is refused at apply before any write (2217.320542ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157714.0635
+
+✖ failing tests:
+
+test at tests/projection-script.test.js:121:1
+✖ proposals without a script keep their v5 body: no projection_script key (123627.426208ms)
+  Error: rig: upstream fetch refused (upstream-unavailable): https://codeload.github.com/garrytan/gstack/tar.gz/7c9df1c568a9ea745508f679a329332b2c338063: The operation was aborted due to timeout
+      at fail (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:43:9)
+      at optionalProjectionSource (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:293:35)
+      at planSkillProjections (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:383:19)
+      at skillBindings (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:424:23)
+      at /Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:644:21
+      at canonicalProposal (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding-state.js:229:21)
+      at /Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:642:20
+      at withOnboardingLock (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:88:12)
+      at propose (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:618:10)
+      at handleOnboarding (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/rig/lib/onboarding.js:1219:44)

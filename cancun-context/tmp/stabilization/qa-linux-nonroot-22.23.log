@@ -1,0 +1,308 @@
+uid=501 gid=20(dialout) groups=20(dialout)
+v22.23.4
+{ available: true, kind: 'bwrap' }
+TAP version 13
+# Subtest: lint-format is a fully authored executable component leaf
+ok 1 - lint-format is a fully authored executable component leaf
+  ---
+  duration_ms: 14.134833
+  type: 'test'
+  ...
+# Subtest: minimal installs a real read-only formatter verifier
+not ok 2 - minimal installs a real read-only formatter verifier
+  ---
+  duration_ms: 345.643916
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:154:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-3dXMXc/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    installLintFormat (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:64:19)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:157:21
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+# Subtest: mid cumulatively adds the repository linter
+not ok 3 - mid cumulatively adds the repository linter
+  ---
+  duration_ms: 446.955708
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:173:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-BXfGCm/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    installLintFormat (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:64:19)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:176:21
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+# Subtest: maximal local review and Evidence replay work without CI; autofix stays separate
+not ok 4 - maximal local review and Evidence replay work without CI; autofix stays separate
+  ---
+  duration_ms: 290.781666
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:192:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-dgBxlV/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    installLintFormat (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:64:19)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:195:21
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+# Subtest: maximal local Evidence gap is the same with absent or approved CI
+ok 5 - maximal local Evidence gap is the same with absent or approved CI
+  ---
+  duration_ms: 56.305875
+  type: 'test'
+  ...
+# Subtest: target-aware lint-format CI planning delegates to the shared approved adapter
+ok 6 - target-aware lint-format CI planning delegates to the shared approved adapter
+  ---
+  duration_ms: 14.165125
+  type: 'test'
+  ...
+# Subtest: missing repository formatter is a loud coverage gap
+not ok 7 - missing repository formatter is a loud coverage gap
+  ---
+  duration_ms: 292.190208
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:276:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-gBr6Zt/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    installLintFormat (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:64:19)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:284:5
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+# Subtest: an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+not ok 8 - an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+  ---
+  duration_ms: 322.268792
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:292:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-IMJiru/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:305:25
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:293:3)
+  ...
+# Subtest: source check command dispatches the same real installed binding
+not ok 9 - source check command dispatches the same real installed binding
+  ---
+  duration_ms: 327.787459
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:347:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ssh-keygen -t ed25519 -N  -C test@rig -f /tmp/rig-approval-key-Tlw9hN/id: No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:21:11)
+    signApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/path-b-approval.js:41:5)
+    Object.writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced-signed.js:12:20)
+    writePlanApproval (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:167:39)
+    apply (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:142:54)
+    installLintFormat (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:64:19)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:350:5
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+# Subtest: Evidence replay preserves timeout
+ok 10 - Evidence replay preserves timeout
+  ---
+  duration_ms: 29.33925
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves timeout together with mutation evidence
+ok 11 - Evidence replay preserves timeout together with mutation evidence
+  ---
+  duration_ms: 24.345958
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled
+ok 12 - Evidence replay preserves cancelled
+  ---
+  duration_ms: 14.983917
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled together with mutation evidence
+ok 13 - Evidence replay preserves cancelled together with mutation evidence
+  ---
+  duration_ms: 10.840334
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency
+ok 14 - Evidence replay preserves missing_dependency
+  ---
+  duration_ms: 17.136625
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency together with mutation evidence
+ok 15 - Evidence replay preserves missing_dependency together with mutation evidence
+  ---
+  duration_ms: 13.144959
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found
+ok 16 - Evidence replay preserves command_not_found
+  ---
+  duration_ms: 11.285583
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found together with mutation evidence
+ok 17 - Evidence replay preserves command_not_found together with mutation evidence
+  ---
+  duration_ms: 16.384667
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled
+ok 18 - Evidence replay preserves signalled
+  ---
+  duration_ms: 14.049459
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled together with mutation evidence
+ok 19 - Evidence replay preserves signalled together with mutation evidence
+  ---
+  duration_ms: 13.03275
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output
+ok 20 - Evidence replay preserves partial_output
+  ---
+  duration_ms: 13.874791
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output together with mutation evidence
+ok 21 - Evidence replay preserves partial_output together with mutation evidence
+  ---
+  duration_ms: 10.988292
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed
+ok 22 - Evidence replay preserves failed
+  ---
+  duration_ms: 29.772791
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed together with mutation evidence
+ok 23 - Evidence replay preserves failed together with mutation evidence
+  ---
+  duration_ms: 14.700875
+  type: 'test'
+  ...
+# No user exists for uid 501
+# Subtest: source entrypoint preserves a real timeout during Evidence replay
+not ok 24 - source entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 365.2895
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":"boundary_violation","verdict":"fail","completed_grades":[]}
+    + actual - expected
+    
+    + 'boundary_violation'
+    - 'timeout'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'timeout'
+  actual: 'boundary_violation'
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:56:16
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:46:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# No user exists for uid 501
+# Subtest: installed entrypoint preserves a real timeout during Evidence replay
+not ok 25 - installed entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 133.129
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /usr/bin/ssh-keygen -q -t ed25519 -N  -f /tmp/rig-fixture-signer-mNmUSy/task-key
+    No user exists for uid 501
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    sign (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/task-approval.js:13:28)
+    Object.approved (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/task-approval.js:27:28)
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:68:57
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 17
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2230.730501

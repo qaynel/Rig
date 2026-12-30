@@ -1,0 +1,7 @@
+{
+  status: 1,
+  signal: null,
+  stdout: '',
+  stderr: "bwrap: Can't mount proc on /newroot/proc: Operation not permitted\n",
+  timedOut: false
+}

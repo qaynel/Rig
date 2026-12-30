@@ -1,0 +1,22 @@
+Collecting pandas<3,>=2 (from -r requirements-dev.txt (line 1))
+  Downloading pandas-2.3.3-cp312-cp312-macosx_11_0_arm64.whl.metadata (91 kB)
+Collecting numpy>=1.26.0 (from pandas<3,>=2->-r requirements-dev.txt (line 1))
+  Using cached numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas<3,>=2->-r requirements-dev.txt (line 1))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas<3,>=2->-r requirements-dev.txt (line 1))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas<3,>=2->-r requirements-dev.txt (line 1))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading pandas-2.3.3-cp312-cp312-macosx_11_0_arm64.whl (10.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 361.3 kB/s  0:00:31
+Using cached numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, tzdata, numpy, python-dateutil, pandas
+
+Successfully installed numpy-2.5.5 pandas-2.3.3 python-dateutil-4.0.0 pytz-2026.6 tzdata-2026.6
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/.venv/bin/python -m pip install --upgrade pip

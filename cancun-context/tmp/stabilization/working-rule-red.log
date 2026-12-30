@@ -1,0 +1,32 @@
+✔ actual test evidence rejects comments skipped failing and stale test titles (415.028833ms)
+✔ standards graft preserves existing instructions and offers only shipped checks as enforced (9.787958ms)
+✖ installed runtime ships standards and its checker and grafts existing docs (5720.939833ms)
+✔ a title imported from another file cannot prove a comment-only reference (83.395ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6282.250458
+
+✖ failing tests:
+
+test at tests/ai-sdlc-standards.test.js:27:1
+✖ installed runtime ships standards and its checker and grafts existing docs (5720.939833ms)
+  AssertionError [ERR_ASSERTION]: installed standard is missing: Every new change, including repairs
+      at TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/tests/ai-sdlc-standards.test.js:49:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

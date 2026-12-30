@@ -1,0 +1,275 @@
+{
+  "version": "2.0",
+  "files": [
+    {
+      "path": "00-principles.md",
+      "bytes": 7438,
+      "sha256": "716b522e906a1a7573b34dcdc1a5b039170d2c10bbc67810f37a76f8352f7d32"
+    },
+    {
+      "path": "01-agent-operating-protocol.md",
+      "bytes": 6530,
+      "sha256": "7d3895ff9314670f2a6643035171f271ea7bfe03e91e51dc680764e3fe43b114"
+    },
+    {
+      "path": "02-communication-and-reporting.md",
+      "bytes": 6224,
+      "sha256": "2d90e86f11052c7954d4e68473fc97b6f5e133a3781339a32f3d2523df068892"
+    },
+    {
+      "path": "03-challenge-before-building.md",
+      "bytes": 4716,
+      "sha256": "882cbdb992e4a20d38010d6895277bcec6f95403b9e2ea5fd372dc9f0963fa84"
+    },
+    {
+      "path": "04-planning-and-scoping.md",
+      "bytes": 7159,
+      "sha256": "62f675862ef56d7f829e04bed1a888e0d005a01399bbb05c1510bc73cde5e634"
+    },
+    {
+      "path": "05-code-quality.md",
+      "bytes": 8720,
+      "sha256": "dd2166dad35e7afc3963f700ca5afaacccc1db50c54f447745e57c076137f05e"
+    },
+    {
+      "path": "06-architecture-and-boundaries.md",
+      "bytes": 9400,
+      "sha256": "77c89ab266471738d5b1828f9c6a50594fe9efc8986bf6da2e2c147c48afc549"
+    },
+    {
+      "path": "07-configuration-and-secrets.md",
+      "bytes": 5944,
+      "sha256": "b0117ca4d28d554629df51087fe5087ccaad1b3928a1c061f6d7c0df1c0a305b"
+    },
+    {
+      "path": "08-data-quality.md",
+      "bytes": 10689,
+      "sha256": "5ea64959dc1336f8b3aa51f3e2c9545dd36f4e8ed63b45d3377275f2ff66319d"
+    },
+    {
+      "path": "09-databases-migrations-data-operations.md",
+      "bytes": 8703,
+      "sha256": "995b18c4280ced3c920b582beaa71e9c96f94dbbd6e03ae16b5b7cb6035f345b"
+    },
+    {
+      "path": "10-testing.md",
+      "bytes": 12147,
+      "sha256": "3118ca0edaa450771005ca37c3ba60436163ca103acefd963e0174389beffc37"
+    },
+    {
+      "path": "11-verification-and-review.md",
+      "bytes": 7273,
+      "sha256": "ebb5c808b32dbe82dc3fc89602fe7e927a9e7c6d48b433ab1381af471af387e2"
+    },
+    {
+      "path": "12-security.md",
+      "bytes": 10099,
+      "sha256": "af276e3349c0f88e5806cb954a3af6483aa9598907230e637c0aa61e93ffc093"
+    },
+    {
+      "path": "13-ai-and-agent-features.md",
+      "bytes": 9255,
+      "sha256": "ef11c28f4bb59a68803f97ac93134d5a61f958efa852e8a33ce46e63b46171c9"
+    },
+    {
+      "path": "14-git-branches-and-pull-requests.md",
+      "bytes": 7434,
+      "sha256": "1b87e4e799c38539836a4071f873cc6c68e72ad5279d531157ca8fd69d9ddd14"
+    },
+    {
+      "path": "15-documentation.md",
+      "bytes": 6334,
+      "sha256": "93e456fe009677824743e0bbddc2bef30bdb7bd2fe8dc3e6432fc46ffa3a1b77"
+    },
+    {
+      "path": "16-deployment-release-operations.md",
+      "bytes": 7441,
+      "sha256": "bb0febe2b0c231487bc8478f93f7e961310b43555a30ce01429f12c68c128f60"
+    },
+    {
+      "path": "17-frontend-and-ui.md",
+      "bytes": 4566,
+      "sha256": "ab21d28aa15e9657dc49bb17488877eec1d4b327c1f6e510b66a04df03cb19cd"
+    },
+    {
+      "path": "18-agent-harness.md",
+      "bytes": 12458,
+      "sha256": "9507f4605a0ae42c2bc920de7a85fd30e92c01efcec92f33c9b5cd7d4595b0e8"
+    },
+    {
+      "path": "19-definition-of-done.md",
+      "bytes": 4498,
+      "sha256": "0024f0437b6821047393c4635a86ea394e7ff982e32e1b45c6e2ab55d991f827"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 6433,
+      "sha256": "e2ea49353464a536871cc21802db9822bd3a0209c71e376a1dd011c3f79d48a9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8172,
+      "sha256": "a718359e156e7b84baf4971b2814c066e198c290b122033a93ba312a9710e494"
+    },
+    {
+      "path": "agents/ai-answer-evaluator.md",
+      "bytes": 2894,
+      "sha256": "9365ab0edb6746317c88dae7231f6d4e3d0601790f42f84cbe20e047aa2c7277"
+    },
+    {
+      "path": "agents/data-reviewer.md",
+      "bytes": 3715,
+      "sha256": "a1738336d555c7e126d62e9305b50c27b56683211796faabef353fb4746ae324"
+    },
+    {
+      "path": "agents/guardrail-reviewer.md",
+      "bytes": 3677,
+      "sha256": "9fe13a479138b80bb7c7bc7ef57a4e4ad61aee1d418c84c58ddc9b70ab6eb51d"
+    },
+    {
+      "path": "agents/harness-curator.md",
+      "bytes": 2247,
+      "sha256": "eafc5c815900d5f1948c8ab9f1030416e69ac0a632320ff13747eabad1ace284"
+    },
+    {
+      "path": "agents/proposal-assessor.md",
+      "bytes": 2306,
+      "sha256": "8c7109d628e6022aecd669155eadf6cb6b8b5dec45b2c73f6a27fd598c03e5ea"
+    },
+    {
+      "path": "agents/verifier.md",
+      "bytes": 2923,
+      "sha256": "501a6ce5023ea9aac61e915b49d7bb9ca1275a8ab1e0c515783841dcb0461847"
+    },
+    {
+      "path": "catalog/pitfalls-from-production.md",
+      "bytes": 9256,
+      "sha256": "2cf0e4902553eb319b025ae8478d4970357879f01c965796669e69cb9c71fb43"
+    },
+    {
+      "path": "checklists/new-ai-tool.md",
+      "bytes": 1743,
+      "sha256": "b6a88c252c6864eac012a072e14af3af0e6050344fcc082c834f2461655ad1fe"
+    },
+    {
+      "path": "checklists/new-metric-or-collector.md",
+      "bytes": 2524,
+      "sha256": "056cfc5771812121fcac7f58be3bff1846e9b2f38ac095ad1f744e04493c80d9"
+    },
+    {
+      "path": "checklists/new-module-or-endpoint.md",
+      "bytes": 1811,
+      "sha256": "9aacec1fd0c63cf3382b14462da9e975f73bf3243d8a0dfafefd0530643d7f59"
+    },
+    {
+      "path": "checklists/pre-merge.md",
+      "bytes": 1167,
+      "sha256": "70fd61282cf96d2b018b62432d7b6472e387dfc17dc5f80578a3a9e8beafeede"
+    },
+    {
+      "path": "checklists/schema-change.md",
+      "bytes": 1486,
+      "sha256": "39153340d4a4b0c1cea53ab621600641953576e59846009d7c9ba573ac90d837"
+    },
+    {
+      "path": "checklists/security-review.md",
+      "bytes": 2777,
+      "sha256": "606a9ca8e28b092d7a216b7fbbfb0775bdd90d696f68f3853ce9ea560a0146db"
+    },
+    {
+      "path": "checklists/ui-change.md",
+      "bytes": 1150,
+      "sha256": "c9128523687e4e56d2eceaf8d9fff126032fa6b74a55fd9fca399535a42a80c5"
+    },
+    {
+      "path": "checklists/variant-awareness.md",
+      "bytes": 2757,
+      "sha256": "56babe290830730dc78666057ce4029b152f316bf37006958dcb79f0acf8ec17"
+    },
+    {
+      "path": "skills/evolve-harness/SKILL.md",
+      "bytes": 3799,
+      "sha256": "9864312bfd25122aa00e3fb074f4b102fc28f4b1b445c92e65b8eeb212ecfce0"
+    },
+    {
+      "path": "skills/ship-pr/SKILL.md",
+      "bytes": 4479,
+      "sha256": "2605675bdff13576591ab22e02567ee6fcddb5589d0d6c005925b74578efa8c6"
+    },
+    {
+      "path": "skills/task-recipes/SKILL.md",
+      "bytes": 6522,
+      "sha256": "7e6a221fad7651734a9eaf8b9b92e8962eb56bcdd3a749847d7a247fccb553ad"
+    },
+    {
+      "path": "skills/triage-live-logs/SKILL.md",
+      "bytes": 3506,
+      "sha256": "ce4fa591162632d296e813fad908018f5867b232f65abe1105f8aa0493a04da9"
+    },
+    {
+      "path": "skills/verify/SKILL.md",
+      "bytes": 4581,
+      "sha256": "97b7ed1aa3f86c3eec0c1627ef7d12ed44c7a4767e5b07b2ca94e930934bd345"
+    },
+    {
+      "path": "templates/AGENTS.md.template",
+      "bytes": 1175,
+      "sha256": "fee588e10a7ae99aef13f260e267b9163441bdc70f24a75ece8c4fe4ba31bd33"
+    },
+    {
+      "path": "templates/CLAUDE.md.template",
+      "bytes": 5591,
+      "sha256": "4973b02efc0c5438aa1e81ee20db800eb663cffc691e4a0e017fbdf34d3dded2"
+    },
+    {
+      "path": "templates/build-status.md",
+      "bytes": 1033,
+      "sha256": "46398154c4a3d4fa7dbb73043e57d8f77a1855c260ddd93c3021da13af71de11"
+    },
+    {
+      "path": "templates/cursor-rule.mdc.template",
+      "bytes": 749,
+      "sha256": "0993baed119278ed0112032fbf4794da233c609548df319b0713cabcbdc33fe6"
+    },
+    {
+      "path": "templates/decision-record.md",
+      "bytes": 827,
+      "sha256": "c69023de525408daf12838609059252d26fa97d7a4847717a5834c692d8151c7"
+    },
+    {
+      "path": "templates/eval-case.json",
+      "bytes": 2420,
+      "sha256": "e907fda32c8ab85ef180220a115180e07aab6664bcbc098f38c1ec0ebb8a147b"
+    },
+    {
+      "path": "templates/learnings.md",
+      "bytes": 1773,
+      "sha256": "7f9f91b94db94a454720744761dded06e5865da8b92d9d08efe52c90905bb093"
+    },
+    {
+      "path": "templates/metric-contract.md",
+      "bytes": 2419,
+      "sha256": "a1c31140eec203a04cdaa351786ea91e1b5c4a6cfdf595c0eaba84fd23610dd6"
+    },
+    {
+      "path": "templates/project-profile.yaml",
+      "bytes": 4460,
+      "sha256": "6b6ff74ef2a347d4ac4eba44def41c2edf9b9bd62b899c1429c88a0d69a9d7cf"
+    },
+    {
+      "path": "templates/recipe.md",
+      "bytes": 1682,
+      "sha256": "8b83d0aca89c5b11b440b0a7c71c8531c44121a59f835a87c3afd0251332682e"
+    },
+    {
+      "path": "templates/reports.md",
+      "bytes": 3540,
+      "sha256": "93f082cb0085e228a763db4e128c349027f94dbe401923f37c7a665cbf45fb7b"
+    },
+    {
+      "path": "templates/runbook.md",
+      "bytes": 2037,
+      "sha256": "0178dd5999de36b447a01baecb2bce770b1b52ee7bdbb2eb378a949519a94b51"
+    }
+  ]
+}

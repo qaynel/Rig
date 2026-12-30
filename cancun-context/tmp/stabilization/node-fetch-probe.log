@@ -1,0 +1,2 @@
+{ node: 'v24.18.0', proxyVariables: [ 'NO_PROXY', 'no_proxy' ] }
+{ status: 200 }

@@ -1,0 +1,720 @@
+Get:1 http://ports.ubuntu.com/ubuntu-ports resolute InRelease [136 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports resolute-updates InRelease [137 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports resolute-backports InRelease [137 kB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports resolute-security InRelease [137 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 Packages [1860 kB]
+Get:6 http://ports.ubuntu.com/ubuntu-ports resolute/restricted arm64 Packages [231 kB]
+Get:7 http://ports.ubuntu.com/ubuntu-ports resolute/universe arm64 Packages [19.9 MB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports resolute/multiverse arm64 Packages [298 kB]
+Get:9 http://ports.ubuntu.com/ubuntu-ports resolute-updates/multiverse arm64 Packages [59.4 kB]
+Get:10 http://ports.ubuntu.com/ubuntu-ports resolute-updates/universe arm64 Packages [989 kB]
+Get:11 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 Packages [1417 kB]
+Get:12 http://ports.ubuntu.com/ubuntu-ports resolute-updates/restricted arm64 Packages [1362 kB]
+Get:13 http://ports.ubuntu.com/ubuntu-ports resolute-backports/universe arm64 Packages [3304 B]
+Get:14 http://ports.ubuntu.com/ubuntu-ports resolute-security/universe arm64 Packages [742 kB]
+Get:15 http://ports.ubuntu.com/ubuntu-ports resolute-security/multiverse arm64 Packages [72.2 kB]
+Get:16 http://ports.ubuntu.com/ubuntu-ports resolute-security/restricted arm64 Packages [1187 kB]
+Get:17 http://ports.ubuntu.com/ubuntu-ports resolute-security/main arm64 Packages [1154 kB]
+Fetched 29.8 MB in 25s (1181 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+procps is already the newest version (2:4.0.4-9ubuntu1).
+Solving dependencies...
+The following additional packages will be installed:
+  adduser bsdutils gcc-16-base git-man libblkid1 libbpf1 libbrotli1 libcap2
+  libcap2-bin libcbor0.10 libcurl3t64-gnutls libedit2 libelf1t64 liberror-perl
+  libexpat1 libffi8 libfido2-1 libgcc-s1 libgdbm-compat4t64 libgdbm6t64
+  libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0 libk5crypto3
+  libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2 libmnl0
+  libmount1 libnettle8t64 libnghttp2-14 libp11-kit0 libperl5.40 libpsl5t64
+  librtmp1 libsasl2-2 libsasl2-modules-db libsmartcols1 libssh2-1t64
+  libssl3t64 libtasn1-6 libtirpc-common libtirpc3t64 libunistring5 libuuid1
+  libxtables12 login mount openssl openssl-provider-legacy perl perl-base
+  perl-modules-5.40
+Suggested packages:
+  liblocale-gettext-perl cron quota ecryptfs-utils gettext-base git-doc
+  git-email git-gui gitk gitweb git-cvs git-svn python3:any gdbm-l10n
+  gnutls-bin krb5-doc krb5-user keychain libpam-ssh monkeysphere ssh-askpass
+  perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl make
+  libtap-harness-archive-perl
+Recommended packages:
+  patch less libpam-cap krb5-locales publicsuffix libsasl2-modules xauth
+  netbase
+The following NEW packages will be installed:
+  adduser bubblewrap ca-certificates git git-man iproute2 libbpf1 libbrotli1
+  libcap2 libcap2-bin libcbor0.10 libcurl3t64-gnutls libedit2 libelf1t64
+  liberror-perl libexpat1 libffi8 libfido2-1 libgdbm-compat4t64 libgdbm6t64
+  libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0 libk5crypto3
+  libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2 libmnl0
+  libnettle8t64 libnghttp2-14 libp11-kit0 libperl5.40 libpsl5t64 librtmp1
+  libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6 libtirpc-common
+  libtirpc3t64 libunistring5 libxtables12 openssh-client openssl perl
+  perl-modules-5.40
+The following packages will be upgraded:
+  bsdutils gcc-16-base libblkid1 libgcc-s1 libmount1 libsmartcols1 libssl3t64
+  libstdc++6 libuuid1 login mount openssl-provider-legacy perl-base util-linux
+14 upgraded, 49 newly installed, 0 to remove and 14 not upgraded.
+Need to get 29.8 MB of archives.
+After this operation, 110 MB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 perl-base arm64 5.40.1-7ubuntu0.7 [1788 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libuuid1 arm64 2.41.3-3ubuntu2.4 [36.6 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libblkid1 arm64 2.41.3-3ubuntu2.4 [125 kB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libmount1 arm64 2.41.3-3ubuntu2.4 [157 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libsmartcols1 arm64 2.41.3-3ubuntu2.4 [84.1 kB]
+Get:6 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 util-linux arm64 2.41.3-3ubuntu2.4 [1055 kB]
+Get:7 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 mount arm64 2.41.3-3ubuntu2.4 [134 kB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 login arm64 1:4.16.0-2+really2.41.3-3ubuntu2.4 [86.1 kB]
+Get:9 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libexpat1 arm64 2.7.4-1ubuntu0.6 [94.5 kB]
+Get:10 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 gcc-16-base arm64 16-20260322-1ubuntu1.1 [38.4 kB]
+Get:11 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libstdc++6 arm64 16-20260322-1ubuntu1.1 [766 kB]
+Get:12 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libgcc-s1 arm64 16-20260322-1ubuntu1.1 [61.0 kB]
+Get:13 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 openssl-provider-legacy arm64 3.5.5-1ubuntu3.8 [38.4 kB]
+Get:14 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libssl3t64 arm64 3.5.5-1ubuntu3.8 [2771 kB]
+Get:15 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 adduser all 3.153ubuntu1 [194 kB]
+Get:16 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 bsdutils arm64 1:2.41.3-3ubuntu2.4 [83.1 kB]
+Get:17 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 openssl arm64 3.5.5-1ubuntu3.8 [1223 kB]
+Get:18 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 ca-certificates all 20261130ubuntu0.26.04.1 [131 kB]
+Get:19 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libelf1t64 arm64 0.194-4 [57.4 kB]
+Get:20 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libbpf1 arm64 1:1.6.3-1ubuntu1 [183 kB]
+Get:21 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libcap2 arm64 1:2.75-10ubuntu2 [29.7 kB]
+Get:22 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libmnl0 arm64 1.0.5-3build1 [12.4 kB]
+Get:23 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libkrb5support0 arm64 1.22.1-2ubuntu4.4 [35.1 kB]
+Get:24 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libk5crypto3 arm64 1.22.1-2ubuntu4.4 [82.2 kB]
+Get:25 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libkeyutils1 arm64 1.6.3-6ubuntu3 [10.8 kB]
+Get:26 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libkrb5-3 arm64 1.22.1-2ubuntu4.4 [357 kB]
+Get:27 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libgssapi-krb5-2 arm64 1.22.1-2ubuntu4.4 [144 kB]
+Get:28 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libtirpc-common all 1.3.7-0.1 [7114 B]
+Get:29 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libtirpc3t64 arm64 1.3.7-0.1 [80.7 kB]
+Get:30 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libxtables12 arm64 1.8.11-2ubuntu3 [36.7 kB]
+Get:31 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libcap2-bin arm64 1:2.75-10ubuntu2 [33.0 kB]
+Get:32 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 iproute2 arm64 6.19.0-1ubuntu1.1 [1192 kB]
+Get:33 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libedit2 arm64 3.1-20251016-1 [96.3 kB]
+Get:34 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libffi8 arm64 3.5.2-4 [24.4 kB]
+Get:35 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libnettle8t64 arm64 3.10.2-1 [190 kB]
+Get:36 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libhogweed6t64 arm64 3.10.2-1 [200 kB]
+Get:37 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libunistring5 arm64 1.3-2build1 [601 kB]
+Get:38 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libidn2-0 arm64 2.3.8-4build1 [68.3 kB]
+Get:39 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libp11-kit0 arm64 0.26.2-2 [306 kB]
+Get:40 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libtasn1-6 arm64 4.21.0-2 [44.4 kB]
+Get:41 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libgnutls30t64 arm64 3.8.12-2ubuntu1.1 [957 kB]
+Get:42 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libcbor0.10 arm64 0.10.2-2ubuntu3 [25.2 kB]
+Get:43 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libfido2-1 arm64 1.16.0-2build1 [83.1 kB]
+Get:44 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libgdbm6t64 arm64 1.26-1build1 [36.1 kB]
+Get:45 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libnghttp2-14 arm64 1.68.0-2ubuntu0.3 [70.8 kB]
+Get:46 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libpsl5t64 arm64 0.21.2-1.1build2 [59.7 kB]
+Get:47 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 openssh-client arm64 1:10.2p1-2ubuntu3.8 [906 kB]
+Get:48 http://ports.ubuntu.com/ubuntu-ports resolute-security/main arm64 bubblewrap arm64 0.11.1-1ubuntu0.3 [50.7 kB]
+Get:49 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libbrotli1 arm64 1.2.0-3ubuntu0.1 [345 kB]
+Get:50 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg1-9ubuntu3.1 [19.1 kB]
+Get:51 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libsasl2-2 arm64 2.1.28+dfsg1-9ubuntu3.1 [53.7 kB]
+Get:52 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libldap-common all 2.6.13+dfsg-0ubuntu0.26.04.1 [25.8 kB]
+Get:53 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libldap2 arm64 2.6.13+dfsg-0ubuntu0.26.04.1 [190 kB]
+Get:54 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-3 [58.7 kB]
+Get:55 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libssh2-1t64 arm64 1.11.1-1ubuntu0.26.04.4 [134 kB]
+Get:56 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libcurl3t64-gnutls arm64 8.18.0-1ubuntu2.9 [409 kB]
+Get:57 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 perl-modules-5.40 all 5.40.1-7ubuntu0.7 [3215 kB]
+Get:58 http://ports.ubuntu.com/ubuntu-ports resolute/main arm64 libgdbm-compat4t64 arm64 1.26-1build1 [6650 B]
+Get:59 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 libperl5.40 arm64 5.40.1-7ubuntu0.7 [4784 kB]
+Get:60 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 perl arm64 5.40.1-7ubuntu0.7 [262 kB]
+Get:61 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 liberror-perl all 0.17030-1ubuntu0.26.04.1 [23.9 kB]
+Get:62 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 git-man all 1:2.53.0-1ubuntu1.2 [1198 kB]
+Get:63 http://ports.ubuntu.com/ubuntu-ports resolute-updates/main arm64 git arm64 1:2.53.0-1ubuntu1.2 [4239 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 63.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Preconfiguring packages ...
+Fetched 29.8 MB in 17s (1707 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.40.1-7ubuntu0.7_arm64.deb ...
+Unpacking perl-base (5.40.1-7ubuntu0.7) over (5.40.1-7ubuntu0.3) ...
+Setting up perl-base (5.40.1-7ubuntu0.7) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../libuuid1_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking libuuid1:arm64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Setting up libuuid1:arm64 (2.41.3-3ubuntu2.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../libblkid1_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking libblkid1:arm64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Setting up libblkid1:arm64 (2.41.3-3ubuntu2.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../libmount1_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking libmount1:arm64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Setting up libmount1:arm64 (2.41.3-3ubuntu2.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../libsmartcols1_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking libsmartcols1:arm64 (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Setting up libsmartcols1:arm64 (2.41.3-3ubuntu2.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../util-linux_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking util-linux (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Setting up util-linux (2.41.3-3ubuntu2.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../mount_2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking mount (2.41.3-3ubuntu2.4) over (2.41.3-3ubuntu2.2) ...
+Preparing to unpack .../login_1%3a4.16.0-2+really2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking login (1:4.16.0-2+really2.41.3-3ubuntu2.4) over (1:4.16.0-2+really2.41.3-3ubuntu2.2) ...
+Selecting previously unselected package libexpat1:arm64.
+Preparing to unpack .../libexpat1_2.7.4-1ubuntu0.6_arm64.deb ...
+Unpacking libexpat1:arm64 (2.7.4-1ubuntu0.6) ...
+Preparing to unpack .../gcc-16-base_16-20260322-1ubuntu1.1_arm64.deb ...
+Unpacking gcc-16-base:arm64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up gcc-16-base:arm64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7793 files and directories currently installed.)
+Preparing to unpack .../libstdc++6_16-20260322-1ubuntu1.1_arm64.deb ...
+Unpacking libstdc++6:arm64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up libstdc++6:arm64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7793 files and directories currently installed.)
+Preparing to unpack .../libgcc-s1_16-20260322-1ubuntu1.1_arm64.deb ...
+Unpacking libgcc-s1:arm64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up libgcc-s1:arm64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7793 files and directories currently installed.)
+Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_arm64.deb ...
+Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7793 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_arm64.deb ...
+Unpacking libssl3t64:arm64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up libssl3t64:arm64 (3.5.5-1ubuntu3.8) ...
+Selecting previously unselected package adduser.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7793 files and directories currently installed.)
+Preparing to unpack .../adduser_3.153ubuntu1_all.deb ...
+Unpacking adduser (3.153ubuntu1) ...
+Setting up adduser (3.153ubuntu1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7877 files and directories currently installed.)
+Preparing to unpack .../00-bsdutils_1%3a2.41.3-3ubuntu2.4_arm64.deb ...
+Unpacking bsdutils (1:2.41.3-3ubuntu2.4) over (1:2.41.3-3ubuntu2.2) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../01-openssl_3.5.5-1ubuntu3.8_arm64.deb ...
+Unpacking openssl (3.5.5-1ubuntu3.8) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../02-ca-certificates_20261130ubuntu0.26.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.26.04.1) ...
+Selecting previously unselected package libelf1t64:arm64.
+Preparing to unpack .../03-libelf1t64_0.194-4_arm64.deb ...
+Unpacking libelf1t64:arm64 (0.194-4) ...
+Selecting previously unselected package libbpf1:arm64.
+Preparing to unpack .../04-libbpf1_1%3a1.6.3-1ubuntu1_arm64.deb ...
+Unpacking libbpf1:arm64 (1:1.6.3-1ubuntu1) ...
+Selecting previously unselected package libcap2:arm64.
+Preparing to unpack .../05-libcap2_1%3a2.75-10ubuntu2_arm64.deb ...
+Unpacking libcap2:arm64 (1:2.75-10ubuntu2) ...
+Selecting previously unselected package libmnl0:arm64.
+Preparing to unpack .../06-libmnl0_1.0.5-3build1_arm64.deb ...
+Unpacking libmnl0:arm64 (1.0.5-3build1) ...
+Selecting previously unselected package libkrb5support0:arm64.
+Preparing to unpack .../07-libkrb5support0_1.22.1-2ubuntu4.4_arm64.deb ...
+Unpacking libkrb5support0:arm64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libk5crypto3:arm64.
+Preparing to unpack .../08-libk5crypto3_1.22.1-2ubuntu4.4_arm64.deb ...
+Unpacking libk5crypto3:arm64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libkeyutils1:arm64.
+Preparing to unpack .../09-libkeyutils1_1.6.3-6ubuntu3_arm64.deb ...
+Unpacking libkeyutils1:arm64 (1.6.3-6ubuntu3) ...
+Selecting previously unselected package libkrb5-3:arm64.
+Preparing to unpack .../10-libkrb5-3_1.22.1-2ubuntu4.4_arm64.deb ...
+Unpacking libkrb5-3:arm64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libgssapi-krb5-2:arm64.
+Preparing to unpack .../11-libgssapi-krb5-2_1.22.1-2ubuntu4.4_arm64.deb ...
+Unpacking libgssapi-krb5-2:arm64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libtirpc-common.
+Preparing to unpack .../12-libtirpc-common_1.3.7-0.1_all.deb ...
+Unpacking libtirpc-common (1.3.7-0.1) ...
+Selecting previously unselected package libtirpc3t64:arm64.
+Preparing to unpack .../13-libtirpc3t64_1.3.7-0.1_arm64.deb ...
+Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3 to /lib/aarch64-linux-gnu/libtirpc.so.3.usr-is-merged by libtirpc3t64'
+Adding 'diversion of /lib/aarch64-linux-gnu/libtirpc.so.3.0.0 to /lib/aarch64-linux-gnu/libtirpc.so.3.0.0.usr-is-merged by libtirpc3t64'
+Unpacking libtirpc3t64:arm64 (1.3.7-0.1) ...
+Selecting previously unselected package libxtables12:arm64.
+Preparing to unpack .../14-libxtables12_1.8.11-2ubuntu3_arm64.deb ...
+Unpacking libxtables12:arm64 (1.8.11-2ubuntu3) ...
+Selecting previously unselected package libcap2-bin.
+Preparing to unpack .../15-libcap2-bin_1%3a2.75-10ubuntu2_arm64.deb ...
+Unpacking libcap2-bin (1:2.75-10ubuntu2) ...
+Selecting previously unselected package iproute2.
+Preparing to unpack .../16-iproute2_6.19.0-1ubuntu1.1_arm64.deb ...
+Unpacking iproute2 (6.19.0-1ubuntu1.1) ...
+Selecting previously unselected package libedit2:arm64.
+Preparing to unpack .../17-libedit2_3.1-20251016-1_arm64.deb ...
+Unpacking libedit2:arm64 (3.1-20251016-1) ...
+Selecting previously unselected package libffi8:arm64.
+Preparing to unpack .../18-libffi8_3.5.2-4_arm64.deb ...
+Unpacking libffi8:arm64 (3.5.2-4) ...
+Selecting previously unselected package libnettle8t64:arm64.
+Preparing to unpack .../19-libnettle8t64_3.10.2-1_arm64.deb ...
+Unpacking libnettle8t64:arm64 (3.10.2-1) ...
+Selecting previously unselected package libhogweed6t64:arm64.
+Preparing to unpack .../20-libhogweed6t64_3.10.2-1_arm64.deb ...
+Unpacking libhogweed6t64:arm64 (3.10.2-1) ...
+Selecting previously unselected package libunistring5:arm64.
+Preparing to unpack .../21-libunistring5_1.3-2build1_arm64.deb ...
+Unpacking libunistring5:arm64 (1.3-2build1) ...
+Selecting previously unselected package libidn2-0:arm64.
+Preparing to unpack .../22-libidn2-0_2.3.8-4build1_arm64.deb ...
+Unpacking libidn2-0:arm64 (2.3.8-4build1) ...
+Selecting previously unselected package libp11-kit0:arm64.
+Preparing to unpack .../23-libp11-kit0_0.26.2-2_arm64.deb ...
+Unpacking libp11-kit0:arm64 (0.26.2-2) ...
+Selecting previously unselected package libtasn1-6:arm64.
+Preparing to unpack .../24-libtasn1-6_4.21.0-2_arm64.deb ...
+Unpacking libtasn1-6:arm64 (4.21.0-2) ...
+Selecting previously unselected package libgnutls30t64:arm64.
+Preparing to unpack .../25-libgnutls30t64_3.8.12-2ubuntu1.1_arm64.deb ...
+Unpacking libgnutls30t64:arm64 (3.8.12-2ubuntu1.1) ...
+Selecting previously unselected package libcbor0.10:arm64.
+Preparing to unpack .../26-libcbor0.10_0.10.2-2ubuntu3_arm64.deb ...
+Unpacking libcbor0.10:arm64 (0.10.2-2ubuntu3) ...
+Selecting previously unselected package libfido2-1:arm64.
+Preparing to unpack .../27-libfido2-1_1.16.0-2build1_arm64.deb ...
+Unpacking libfido2-1:arm64 (1.16.0-2build1) ...
+Selecting previously unselected package libgdbm6t64:arm64.
+Preparing to unpack .../28-libgdbm6t64_1.26-1build1_arm64.deb ...
+Unpacking libgdbm6t64:arm64 (1.26-1build1) ...
+Selecting previously unselected package libnghttp2-14:arm64.
+Preparing to unpack .../29-libnghttp2-14_1.68.0-2ubuntu0.3_arm64.deb ...
+Unpacking libnghttp2-14:arm64 (1.68.0-2ubuntu0.3) ...
+Selecting previously unselected package libpsl5t64:arm64.
+Preparing to unpack .../30-libpsl5t64_0.21.2-1.1build2_arm64.deb ...
+Unpacking libpsl5t64:arm64 (0.21.2-1.1build2) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../31-openssh-client_1%3a10.2p1-2ubuntu3.8_arm64.deb ...
+Unpacking openssh-client (1:10.2p1-2ubuntu3.8) ...
+Selecting previously unselected package bubblewrap.
+Preparing to unpack .../32-bubblewrap_0.11.1-1ubuntu0.3_arm64.deb ...
+Unpacking bubblewrap (0.11.1-1ubuntu0.3) ...
+Selecting previously unselected package libbrotli1:arm64.
+Preparing to unpack .../33-libbrotli1_1.2.0-3ubuntu0.1_arm64.deb ...
+Unpacking libbrotli1:arm64 (1.2.0-3ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:arm64.
+Preparing to unpack .../34-libsasl2-modules-db_2.1.28+dfsg1-9ubuntu3.1_arm64.deb ...
+Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Selecting previously unselected package libsasl2-2:arm64.
+Preparing to unpack .../35-libsasl2-2_2.1.28+dfsg1-9ubuntu3.1_arm64.deb ...
+Unpacking libsasl2-2:arm64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../36-libldap-common_2.6.13+dfsg-0ubuntu0.26.04.1_all.deb ...
+Unpacking libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libldap2:arm64.
+Preparing to unpack .../37-libldap2_2.6.13+dfsg-0ubuntu0.26.04.1_arm64.deb ...
+Unpacking libldap2:arm64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Selecting previously unselected package librtmp1:arm64.
+Preparing to unpack .../38-librtmp1_2.4+20151223.gitfa8646d.1-3_arm64.deb ...
+Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-3) ...
+Selecting previously unselected package libssh2-1t64:arm64.
+Preparing to unpack .../39-libssh2-1t64_1.11.1-1ubuntu0.26.04.4_arm64.deb ...
+Unpacking libssh2-1t64:arm64 (1.11.1-1ubuntu0.26.04.4) ...
+Selecting previously unselected package libcurl3t64-gnutls:arm64.
+Preparing to unpack .../40-libcurl3t64-gnutls_8.18.0-1ubuntu2.9_arm64.deb ...
+Unpacking libcurl3t64-gnutls:arm64 (8.18.0-1ubuntu2.9) ...
+Selecting previously unselected package perl-modules-5.40.
+Preparing to unpack .../41-perl-modules-5.40_5.40.1-7ubuntu0.7_all.deb ...
+Unpacking perl-modules-5.40 (5.40.1-7ubuntu0.7) ...
+Selecting previously unselected package libgdbm-compat4t64:arm64.
+Preparing to unpack .../42-libgdbm-compat4t64_1.26-1build1_arm64.deb ...
+Unpacking libgdbm-compat4t64:arm64 (1.26-1build1) ...
+Selecting previously unselected package libperl5.40:arm64.
+Preparing to unpack .../43-libperl5.40_5.40.1-7ubuntu0.7_arm64.deb ...
+Unpacking libperl5.40:arm64 (5.40.1-7ubuntu0.7) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../44-perl_5.40.1-7ubuntu0.7_arm64.deb ...
+Unpacking perl (5.40.1-7ubuntu0.7) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../45-liberror-perl_0.17030-1ubuntu0.26.04.1_all.deb ...
+Unpacking liberror-perl (0.17030-1ubuntu0.26.04.1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../46-git-man_1%3a2.53.0-1ubuntu1.2_all.deb ...
+Unpacking git-man (1:2.53.0-1ubuntu1.2) ...
+Selecting previously unselected package git.
+Preparing to unpack .../47-git_1%3a2.53.0-1ubuntu1.2_arm64.deb ...
+Unpacking git (1:2.53.0-1ubuntu1.2) ...
+Setting up libexpat1:arm64 (2.7.4-1ubuntu0.6) ...
+Setting up libkeyutils1:arm64 (1.6.3-6ubuntu3) ...
+Setting up libgdbm6t64:arm64 (1.26-1build1) ...
+Setting up bsdutils (1:2.41.3-3ubuntu2.4) ...
+Setting up libgdbm-compat4t64:arm64 (1.26-1build1) ...
+Setting up libcbor0.10:arm64 (0.10.2-2ubuntu3) ...
+Setting up libtirpc-common (1.3.7-0.1) ...
+Setting up libbrotli1:arm64 (1.2.0-3ubuntu0.1) ...
+Setting up libedit2:arm64 (3.1-20251016-1) ...
+Setting up libnghttp2-14:arm64 (1.68.0-2ubuntu0.3) ...
+Setting up libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Setting up libcap2:arm64 (1:2.75-10ubuntu2) ...
+Setting up libelf1t64:arm64 (0.194-4) ...
+Setting up libkrb5support0:arm64 (1.22.1-2ubuntu4.4) ...
+Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Setting up libcap2-bin (1:2.75-10ubuntu2) ...
+Setting up libnettle8t64:arm64 (3.10.2-1) ...
+Setting up libunistring5:arm64 (1.3-2build1) ...
+Setting up libmnl0:arm64 (1.0.5-3build1) ...
+Setting up libk5crypto3:arm64 (1.22.1-2ubuntu4.4) ...
+Setting up libxtables12:arm64 (1.8.11-2ubuntu3) ...
+Setting up libsasl2-2:arm64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Setting up libffi8:arm64 (3.5.2-4) ...
+Setting up libhogweed6t64:arm64 (3.10.2-1) ...
+Setting up mount (2.41.3-3ubuntu2.4) ...
+Setting up perl-modules-5.40 (5.40.1-7ubuntu0.7) ...
+Setting up libtasn1-6:arm64 (4.21.0-2) ...
+Setting up git-man (1:2.53.0-1ubuntu1.2) ...
+Setting up libkrb5-3:arm64 (1.22.1-2ubuntu4.4) ...
+Setting up libssh2-1t64:arm64 (1.11.1-1ubuntu0.26.04.4) ...
+Setting up libfido2-1:arm64 (1.16.0-2build1) ...
+Setting up openssl (3.5.5-1ubuntu3.8) ...
+Setting up libldap2:arm64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Setting up libbpf1:arm64 (1:1.6.3-1ubuntu1) ...
+Setting up login (1:4.16.0-2+really2.41.3-3ubuntu2.4) ...
+Setting up bubblewrap (0.11.1-1ubuntu0.3) ...
+Setting up libidn2-0:arm64 (2.3.8-4build1) ...
+Setting up libperl5.40:arm64 (5.40.1-7ubuntu0.7) ...
+Setting up ca-certificates (20261130ubuntu0.26.04.1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Updating certificates in /etc/ssl/certs...
+112 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up perl (5.40.1-7ubuntu0.7) ...
+Setting up libp11-kit0:arm64 (0.26.2-2) ...
+Setting up libgssapi-krb5-2:arm64 (1.22.1-2ubuntu4.4) ...
+Setting up libgnutls30t64:arm64 (3.8.12-2ubuntu1.1) ...
+Setting up libtirpc3t64:arm64 (1.3.7-0.1) ...
+Setting up iproute2 (6.19.0-1ubuntu1.1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Setting up openssh-client (1:10.2p1-2ubuntu3.8) ...
+Setting up libpsl5t64:arm64 (0.21.2-1.1build2) ...
+Setting up liberror-perl (0.17030-1ubuntu0.26.04.1) ...
+Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-3) ...
+Setting up libcurl3t64-gnutls:arm64 (8.18.0-1ubuntu2.9) ...
+Setting up git (1:2.53.0-1ubuntu1.2) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
+useradd warning: rig-test's uid 501 outside of the UID_MIN 1000 and UID_MAX 60000 range.
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+bubblewrap 0.11.1
+ip utility, iproute2-6.19.0, libbpf 1.6.3
+setpriv from util-linux 2.41.3
+v22.24.0
+{
+  available: false,
+  code: 'sandbox-probe-failed',
+  reason: 'the bwrap probe produced no result'
+}
+TAP version 13
+# Subtest: lint-format is a fully authored executable component leaf
+ok 1 - lint-format is a fully authored executable component leaf
+  ---
+  duration_ms: 6.323834
+  type: 'test'
+  ...
+# Subtest: minimal installs a real read-only formatter verifier
+not ok 2 - minimal installs a real read-only formatter verifier
+  ---
+  duration_ms: 2245.709459
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:154:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:161:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:155:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: mid cumulatively adds the repository linter
+ok 3 - mid cumulatively adds the repository linter
+  ---
+  duration_ms: 1748.996084
+  type: 'test'
+  ...
+# Subtest: maximal local review and Evidence replay work without CI; autofix stays separate
+not ok 4 - maximal local review and Evidence replay work without CI; autofix stays separate
+  ---
+  duration_ms: 1697.309918
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:192:1'
+  failureType: 'testCodeFailure'
+  error: '{"status":1,"signal":null,"output":[null,"","lint-format: file scope is unavailable; initialize git with a commit and retry\\n"],"pid":2511,"stdout":"","stderr":"lint-format: file scope is unavailable; initialize git with a commit and retry\\n"}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    lint-format: file scope is unavailable; initialize git with a commit and retry
+    
+  operator: 'match'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:211:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:193:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: maximal local Evidence gap is the same with absent or approved CI
+ok 5 - maximal local Evidence gap is the same with absent or approved CI
+  ---
+  duration_ms: 214.949792
+  type: 'test'
+  ...
+# Subtest: target-aware lint-format CI planning delegates to the shared approved adapter
+ok 6 - target-aware lint-format CI planning delegates to the shared approved adapter
+  ---
+  duration_ms: 5.048291
+  type: 'test'
+  ...
+# Subtest: missing repository formatter is a loud coverage gap
+ok 7 - missing repository formatter is a loud coverage gap
+  ---
+  duration_ms: 1885.572209
+  type: 'test'
+  ...
+# Subtest: an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+ok 8 - an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+  ---
+  duration_ms: 1748.50271
+  type: 'test'
+  ...
+# Subtest: source check command dispatches the same real installed binding
+not ok 9 - source check command dispatches the same real installed binding
+  ---
+  duration_ms: 2281.693959
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:347:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /trailing whitespace|formatter|Policy command failed.*format:check/i. Input:
+    
+    'lint-format: file scope is unavailable; initialize git with a commit and retry\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    lint-format: file scope is unavailable; initialize git with a commit and retry
+    
+  operator: 'match'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:356:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:348:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Evidence replay preserves timeout
+ok 10 - Evidence replay preserves timeout
+  ---
+  duration_ms: 23.114375
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves timeout together with mutation evidence
+ok 11 - Evidence replay preserves timeout together with mutation evidence
+  ---
+  duration_ms: 5.4885
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled
+ok 12 - Evidence replay preserves cancelled
+  ---
+  duration_ms: 5.000208
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled together with mutation evidence
+ok 13 - Evidence replay preserves cancelled together with mutation evidence
+  ---
+  duration_ms: 16.927667
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency
+ok 14 - Evidence replay preserves missing_dependency
+  ---
+  duration_ms: 6.097
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency together with mutation evidence
+ok 15 - Evidence replay preserves missing_dependency together with mutation evidence
+  ---
+  duration_ms: 5.150792
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found
+ok 16 - Evidence replay preserves command_not_found
+  ---
+  duration_ms: 4.787417
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found together with mutation evidence
+ok 17 - Evidence replay preserves command_not_found together with mutation evidence
+  ---
+  duration_ms: 5.104625
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled
+ok 18 - Evidence replay preserves signalled
+  ---
+  duration_ms: 5.438
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled together with mutation evidence
+ok 19 - Evidence replay preserves signalled together with mutation evidence
+  ---
+  duration_ms: 5.341709
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output
+ok 20 - Evidence replay preserves partial_output
+  ---
+  duration_ms: 5.104875
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output together with mutation evidence
+ok 21 - Evidence replay preserves partial_output together with mutation evidence
+  ---
+  duration_ms: 5.561125
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed
+ok 22 - Evidence replay preserves failed
+  ---
+  duration_ms: 4.393666
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed together with mutation evidence
+ok 23 - Evidence replay preserves failed together with mutation evidence
+  ---
+  duration_ms: 4.784209
+  type: 'test'
+  ...
+# Subtest: source entrypoint preserves a real timeout during Evidence replay
+not ok 24 - source entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 389.56925
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"grade":null,"status":"filesystem_isolation_unavailable","verdict":"fail","files":["a.js"],"completed_grades":[],"steps":[],"executed_count":1,"commands":[{"argv":["/runtime/node_modules/node/bin/node","client.js","43483"],"source":"rules.json","network":"required","timeout_ms":1000,"result":{"exit_code":1,"status":"filesystem_isolation_unavailable","output_digest":"01e878c2d08447a116086cbada7c6abd72345f41215a53adf84b494911daccc8","cwd":"/tmp/rig-advanced-JlBXCy"}}],"evidence":{"input_digest":"1dc314d694fa495a24591dfba06b36aa1b1f678344688cdd02aab658a1788c8f","output_digest":null}}
+    + actual - expected
+    
+    + 'filesystem_isolation_unavailable'
+    - 'timeout'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'timeout'
+  actual: 'filesystem_isolation_unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:56:16
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:46:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: installed entrypoint preserves a real timeout during Evidence replay
+not ok 25 - installed entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 180.059209
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   completed_grades: [],
+    +   grade: null,
+    +   reason: 'lint-format: file scope is unavailable; initialize git with a commit and retry',
+    +   setup_guidance: 'Have the repository agent bind executable checks and an explicit supported scope in rig-lint-format.json, then approve the new proposal.',
+    +   status: 'coverage_gap',
+    +   verdict: 'fail'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    status: 'coverage_gap'
+    verdict: 'fail'
+    grade: ~
+    completed_grades:
+    reason: 'lint-format: file scope is unavailable; initialize git with a commit and retry'
+    setup_guidance: 'Have the repository agent bind executable checks and an explicit supported scope in rig-lint-format.json, then approve the new proposal.'
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:66:16
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:46:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 20
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11942.905422

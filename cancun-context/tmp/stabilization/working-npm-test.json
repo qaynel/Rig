@@ -1,0 +1,16 @@
+{
+  "sha": "d17c40b6d6856a52d2d7fb5c58949658b862d1e4",
+  "tracked_diff": " .agents/rules/rig.md                  |  8 ++++++++\n .clinerules/rig.md                    |  8 ++++++++\n .cursor/rules/rig.mdc                 |  8 ++++++++\n .github/copilot-instructions.md       |  8 ++++++++\n .kiro/steering/rig.md                 |  8 ++++++++\n .windsurf/rules/rig.md                |  8 ++++++++\n AGENTS.md                             |  8 ++++++++\n CHANGELOG.md                          |  5 +++++\n CLAUDE.md                             | 11 +++++++++++\n rig/corpus/rules/repo-instructions.md |  8 ++++++++\n rig/corpus/standards/ai-sdlc.md       | 35 +++++++++++++++++++++++++++++++++++\n tests/ai-sdlc-standards.test.js       | 14 +++++++++++++-\n 12 files changed, 128 insertions(+), 1 deletion(-)\n",
+  "platform": "Darwin",
+  "node": "v22.24.0",
+  "python": "Python 3.12.14",
+  "started_at": "2026-12-25T18:29:04.950225+00:00",
+  "command": [
+    "npm",
+    "test"
+  ],
+  "upstream_mirror": "file:///Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/gstack-shelf-source.tar.gz",
+  "mirror_verification": "upstream-verification.json",
+  "exit_code": 1,
+  "finished_at": "2026-12-25T18:53:01.356686+00:00"
+}

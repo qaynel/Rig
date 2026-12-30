@@ -1,0 +1,14 @@
+{
+  "sha": "7515f3c567d833c0b99cbdef000d6534b44d0f96",
+  "tracked_diff": "",
+  "platform": "Darwin",
+  "node": "v22.24.0",
+  "python": "Python 3.12.14",
+  "started_at": "2026-12-25T18:04:29.623038+00:00",
+  "command": [
+    "npm",
+    "test"
+  ],
+  "exit_code": 1,
+  "finished_at": "2026-12-25T19:32:14.952398+00:00"
+}

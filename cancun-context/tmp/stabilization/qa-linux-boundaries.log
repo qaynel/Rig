@@ -1,0 +1,814 @@
+TAP version 13
+# Subtest: AT-SHAPE-1 grafts and journals without clobbering user bytes
+ok 1 - AT-SHAPE-1 grafts and journals without clobbering user bytes
+  ---
+  duration_ms: 9837.582088
+  type: 'test'
+  ...
+# Subtest: AT-SHAPE-2 recommendation never prevents an explicit service choice
+ok 2 - AT-SHAPE-2 recommendation never prevents an explicit service choice
+  ---
+  duration_ms: 8339.889879
+  type: 'test'
+  ...
+# Subtest: AT-SHAPE-3 grades preserve identity and grow cumulatively
+ok 3 - AT-SHAPE-3 grades preserve identity and grow cumulatively
+  ---
+  duration_ms: 10.938416
+  type: 'test'
+  ...
+# Subtest: AT-SHAPE-4 dependency resolution pulls only named slices
+ok 4 - AT-SHAPE-4 dependency resolution pulls only named slices
+  ---
+  duration_ms: 11.850791
+  type: 'test'
+  ...
+# Subtest: AT-SHAPE-5 every selected service reports one honest disposition
+ok 5 - AT-SHAPE-5 every selected service reports one honest disposition
+  ---
+  duration_ms: 9.3685
+  type: 'test'
+  ...
+# Subtest: AT-SHAPE-6 all 115 leaves are authored at their declared grade
+ok 6 - AT-SHAPE-6 all 115 leaves are authored at their declared grade
+  ---
+  duration_ms: 8032.594671
+  type: 'test'
+  ...
+# Subtest: AT-BASE-1 sanitation precedes profiling unless exactly disabled
+ok 7 - AT-BASE-1 sanitation precedes profiling unless exactly disabled
+  ---
+  duration_ms: 0.545416
+  type: 'test'
+  ...
+# Subtest: AT-BASE-2 one policy governs shell web and MCP surfaces
+ok 8 - AT-BASE-2 one policy governs shell web and MCP surfaces
+  ---
+  duration_ms: 43.666708
+  type: 'test'
+  ...
+# Subtest: AT-BASE-3 structured active policy is authoritative and discoverable
+ok 9 - AT-BASE-3 structured active policy is authoritative and discoverable
+  ---
+  duration_ms: 34.424708
+  type: 'test'
+  ...
+# Subtest: AT-BASE-4 activation binds exact revision and current-session proposal authority
+ok 10 - AT-BASE-4 activation binds exact revision and current-session proposal authority
+  ---
+  duration_ms: 29.366792
+  type: 'test'
+  ...
+# Subtest: AT-BASE-5 disabled controls stop blocking and status says unprotected
+ok 11 - AT-BASE-5 disabled controls stop blocking and status says unprotected
+  ---
+  duration_ms: 4.418334
+  type: 'test'
+  ...
+# Subtest: AT-BASE-6 re-enable creates a fresh evidence epoch
+ok 12 - AT-BASE-6 re-enable creates a fresh evidence epoch
+  ---
+  duration_ms: 1.063333
+  type: 'test'
+  ...
+# Subtest: AT-BASE-7 policy schema cannot authorize agent self-activation
+ok 13 - AT-BASE-7 policy schema cannot authorize agent self-activation
+  ---
+  duration_ms: 1.204292
+  type: 'test'
+  ...
+# Subtest: AT-P1 no-blowout is proved by the real graft contract
+ok 14 - AT-P1 no-blowout is proved by the real graft contract
+  ---
+  duration_ms: 5627.220585
+  type: 'test'
+  ...
+# Subtest: AT-P2 safety remains user-controlled and truthfully reported
+ok 15 - AT-P2 safety remains user-controlled and truthfully reported
+  ---
+  duration_ms: 0.560458
+  type: 'test'
+  ...
+# Subtest: AT-P3 catalogue scope ownership is MECE
+ok 16 - AT-P3 catalogue scope ownership is MECE
+  ---
+  duration_ms: 3.915667
+  type: 'test'
+  ...
+# Subtest: AT-P4 host and CI coverage is the uniform detected-host contract
+ok 17 - AT-P4 host and CI coverage is the uniform detected-host contract
+  ---
+  duration_ms: 163671.792575
+  type: 'test'
+  ...
+# Subtest: AT-P5 family default is explicit and trimmable
+ok 18 - AT-P5 family default is explicit and trimmable
+  ---
+  duration_ms: 22.338166
+  type: 'test'
+  ...
+# Subtest: AT-P6 complete services reuse the real disposition and authorship evidence
+ok 19 - AT-P6 complete services reuse the real disposition and authorship evidence
+  ---
+  duration_ms: 3445.37146
+  type: 'test'
+  ...
+# Subtest: AT-B1 exact-copy drift fails
+ok 20 - AT-B1 exact-copy drift fails
+  ---
+  duration_ms: 14.687084
+  type: 'test'
+  ...
+# Subtest: AT-B2 semantic drift reports stale or deprecated context
+ok 21 - AT-B2 semantic drift reports stale or deprecated context
+  ---
+  duration_ms: 20.059958
+  type: 'test'
+  ...
+# Subtest: AT-B3 first leak-scanner enable runs real repository history
+ok 22 - AT-B3 first leak-scanner enable runs real repository history
+  ---
+  duration_ms: 32.674917
+  type: 'test'
+  ...
+# Subtest: AT-B4 pre-commit re-scans changed harness files
+ok 23 - AT-B4 pre-commit re-scans changed harness files
+  ---
+  duration_ms: 120.310167
+  type: 'test'
+  ...
+# Subtest: AT-B5 adopt-time uncertainty quarantines
+ok 24 - AT-B5 adopt-time uncertainty quarantines
+  ---
+  duration_ms: 0.858958
+  type: 'test'
+  ...
+# Subtest: AT-B6 remediation applies only the approved bounded diff and rolls back failure
+ok 25 - AT-B6 remediation applies only the approved bounded diff and rolls back failure
+  ---
+  duration_ms: 157.075958
+  type: 'test'
+  ...
+# Subtest: AT-B7 development runs diff scope and CI runs repository scope
+ok 26 - AT-B7 development runs diff scope and CI runs repository scope
+  ---
+  duration_ms: 0.576084
+  type: 'test'
+  ...
+# Subtest: AT-HOST-1 every emitted axis has a complete contract
+ok 27 - AT-HOST-1 every emitted axis has a complete contract
+  ---
+  duration_ms: 170955.725744
+  type: 'test'
+  ...
+# Subtest: AT-HOST-2 evaluator denies boundaries and honors exact one-use approval once
+ok 28 - AT-HOST-2 evaluator denies boundaries and honors exact one-use approval once
+  ---
+  duration_ms: 0.513041
+  type: 'test'
+  ...
+# Subtest: AT-HOST-5 unsupported MCP emits nothing and preserves user files
+ok 29 - AT-HOST-5 unsupported MCP emits nothing and preserves user files
+  ---
+  duration_ms: 14.582084
+  type: 'test'
+  ...
+# Subtest: AT-CI-1 existing CI integration is additive and detail-free
+ok 30 - AT-CI-1 existing CI integration is additive and detail-free
+  ---
+  duration_ms: 84.907584
+  type: 'test'
+  ...
+# Subtest: AT-CI-2 absent CI requires provider choice and approval
+ok 31 - AT-CI-2 absent CI requires provider choice and approval
+  ---
+  duration_ms: 14.018083
+  type: 'test'
+  ...
+# Subtest: AT-CI-3 CI execution is safe idempotent and active-grade aware
+ok 32 - AT-CI-3 CI execution is safe idempotent and active-grade aware
+  ---
+  duration_ms: 0.382166
+  type: 'test'
+  ...
+# Subtest: AT-CI-4 unknown CI remains byte-identical and unverified until first run
+ok 33 - AT-CI-4 unknown CI remains byte-identical and unverified until first run
+  ---
+  duration_ms: 9.531917
+  type: 'test'
+  ...
+# Subtest: AT-CLAIM-1 detected hosts only, whole roster reachable
+ok 34 - AT-CLAIM-1 detected hosts only, whole roster reachable
+  ---
+  duration_ms: 13.4755
+  type: 'test'
+  ...
+# Subtest: AT-PRESENCE-1 activation refuses when no verified presence path exists
+ok 35 - AT-PRESENCE-1 activation refuses when no verified presence path exists
+  ---
+  duration_ms: 200.400542
+  type: 'test'
+  ...
+# Subtest: AT-PRESENCE-2 one trust root: only the Gate 1 key approves and no other signer mechanism exists
+ok 36 - AT-PRESENCE-2 one trust root: only the Gate 1 key approves and no other signer mechanism exists
+  ---
+  duration_ms: 116.567083
+  type: 'test'
+  ...
+# Subtest: AT-HOME-1 global writes append and disclose the exact path
+ok 37 - AT-HOME-1 global writes append and disclose the exact path
+  ---
+  duration_ms: 17.930583
+  type: 'test'
+  ...
+# Subtest: AT-HOME-1 OpenClaw MCP opt-in is explicit, installed, and reversible
+ok 38 - AT-HOME-1 OpenClaw MCP opt-in is explicit, installed, and reversible
+  ---
+  duration_ms: 24041.386136
+  type: 'test'
+  ...
+# Subtest: AT-HOME-2 global entries are attributed per repository
+ok 39 - AT-HOME-2 global entries are attributed per repository
+  ---
+  duration_ms: 88.744666
+  type: 'test'
+  ...
+# Subtest: AT-DIST-1 stranger installs complete named-tag release
+ok 40 - AT-DIST-1 stranger installs complete named-tag release
+  ---
+  duration_ms: 253.967708
+  type: 'test'
+  ...
+# Subtest: AT-INSTALL-1 interrupted installs resume without premature claims
+ok 41 - AT-INSTALL-1 interrupted installs resume without premature claims
+  ---
+  duration_ms: 97.421167
+  type: 'test'
+  ...
+# Subtest: AT-UNINSTALL-1 uninstall removes exactly manifest-owned content
+ok 42 - AT-UNINSTALL-1 uninstall removes exactly manifest-owned content
+  ---
+  duration_ms: 13029.784048
+  type: 'test'
+  ...
+# Subtest: AT-UNINSTALL-2 uninstall reports verified clean or named best effort
+ok 43 - AT-UNINSTALL-2 uninstall reports verified clean or named best effort
+  ---
+  duration_ms: 29.84625
+  type: 'test'
+  ...
+# Subtest: AT-UNINSTALL-3 reports survive uninstall unless purge is explicit
+ok 44 - AT-UNINSTALL-3 reports survive uninstall unless purge is explicit
+  ---
+  duration_ms: 13.003542
+  type: 'test'
+  ...
+# Subtest: AT-REPORT-1 finding detail stays on the producing machine
+ok 45 - AT-REPORT-1 finding detail stays on the producing machine
+  ---
+  duration_ms: 0.831834
+  type: 'test'
+  ...
+# Subtest: AT-SECRET-1 matched secret content stays out of model context by default
+ok 46 - AT-SECRET-1 matched secret content stays out of model context by default
+  ---
+  duration_ms: 112.297208
+  type: 'test'
+  ...
+# Subtest: AT-LF-1 lint-format discovery is whole-repository and open-ecosystem
+ok 47 - AT-LF-1 lint-format discovery is whole-repository and open-ecosystem
+  ---
+  duration_ms: 29.754041
+  type: 'test'
+  ...
+# Subtest: AT-LF-2 existing tools are preserved and alternatives require user choice
+ok 48 - AT-LF-2 existing tools are preserved and alternatives require user choice
+  ---
+  duration_ms: 0.789375
+  type: 'test'
+  ...
+# Subtest: AT-LF-3 command discovery is semantic and ambiguity returns to the user
+ok 49 - AT-LF-3 command discovery is semantic and ambiguity returns to the user
+  ---
+  duration_ms: 0.919542
+  type: 'test'
+  ...
+# Subtest: AT-LF-4 user component and scope choices override recommendations
+ok 50 - AT-LF-4 user component and scope choices override recommendations
+  ---
+  duration_ms: 0.559333
+  type: 'test'
+  ...
+# Subtest: AT-LF-5 selection authorizes no repository command
+ok 51 - AT-LF-5 selection authorizes no repository command
+  ---
+  duration_ms: 1.103834
+  type: 'test'
+  ...
+# Subtest: AT-LF-6 partial coverage requires exact exclusion approval and journals writes
+ok 52 - AT-LF-6 partial coverage requires exact exclusion approval and journals writes
+  ---
+  duration_ms: 45.445917
+  type: 'test'
+  ...
+# Subtest: AT-LF-7 Policy grade produces a real changed-file verdict
+ok 53 - AT-LF-7 Policy grade produces a real changed-file verdict
+  ---
+  duration_ms: 342.143084
+  type: 'test'
+  ...
+# Subtest: AT-LF-8 Context is a cumulative superset and runs after clean Policy
+ok 54 - AT-LF-8 Context is a cumulative superset and runs after clean Policy
+  ---
+  duration_ms: 444.958542
+  type: 'test'
+  ...
+# Subtest: AT-LF-9 Evidence is cumulative and verifiable without requiring a CI graft
+ok 55 - AT-LF-9 Evidence is cumulative and verifiable without requiring a CI graft
+  ---
+  duration_ms: 304.524416
+  type: 'test'
+  ...
+# Subtest: AT-LF-10 checks default to diff scope and honor component ignores and cwd
+ok 56 - AT-LF-10 checks default to diff scope and honor component ignores and cwd
+  ---
+  duration_ms: 1.451167
+  type: 'test'
+  ...
+# Subtest: AT-LF-11 a read-only check that mutates halts with preserved evidence
+ok 57 - AT-LF-11 a read-only check that mutates halts with preserved evidence
+  ---
+  duration_ms: 110.482125
+  type: 'test'
+  ...
+# Subtest: AT-LF-12 autofix is separately approved and rechecked without committing
+ok 58 - AT-LF-12 autofix is separately approved and rechecked without committing
+  ---
+  duration_ms: 331.342542
+  type: 'test'
+  ...
+# Subtest: AT-LF-13 Evidence CI is additive separately approved and grade-aware
+ok 59 - AT-LF-13 Evidence CI is additive separately approved and grade-aware
+  ---
+  duration_ms: 13.581542
+  type: 'test'
+  ...
+# Subtest: AT-LF-14 command drift stops before execution and requires a new plan
+ok 60 - AT-LF-14 command drift stops before execution and requires a new plan
+  ---
+  duration_ms: 48.475792
+  type: 'test'
+  ...
+# Subtest: AT-LF-15 reports are local redacted actionable and failure-centric
+ok 61 - AT-LF-15 reports are local redacted actionable and failure-centric
+  ---
+  duration_ms: 0.901417
+  type: 'test'
+  ...
+# Subtest: AT-LF-16 every abnormal ending is distinct and non-passing
+ok 62 - AT-LF-16 every abnormal ending is distinct and non-passing
+  ---
+  duration_ms: 0.739291
+  type: 'test'
+  ...
+# Subtest: AT-LF-17 reinstall is an idempotent resume with no premature support claim
+ok 63 - AT-LF-17 reinstall is an idempotent resume with no premature support claim
+  ---
+  duration_ms: 78.271708
+  type: 'test'
+  ...
+# Subtest: AT-LF-18 removal reverses manifest artifacts and preserves source fixes
+ok 64 - AT-LF-18 removal reverses manifest artifacts and preserves source fixes
+  ---
+  duration_ms: 44.960917
+  type: 'test'
+  ...
+# Subtest: AT-LF-19 support is evidence-backed per component and honest in aggregate
+ok 65 - AT-LF-19 support is evidence-backed per component and honest in aggregate
+  ---
+  duration_ms: 1.011542
+  type: 'test'
+  ...
+# Subtest: AT-LF-20 a plan approval authorizes exactly one execution
+ok 66 - AT-LF-20 a plan approval authorizes exactly one execution
+  ---
+  duration_ms: 254.189291
+  type: 'test'
+  ...
+# Subtest: AT-LF-21 task filesystem and environment stay isolated
+ok 67 - AT-LF-21 task filesystem and environment stay isolated
+  ---
+  duration_ms: 111.127334
+  type: 'test'
+  ...
+# Subtest: AT-LF-22 a task has no network reachability without an explicit grant
+ok 68 - AT-LF-22 a task has no network reachability without an explicit grant
+  ---
+  duration_ms: 107.998375
+  type: 'test'
+  ...
+# Subtest: AT-LF-23 a task exceeding its resource or time cap is killed and reported
+ok 69 - AT-LF-23 a task exceeding its resource or time cap is killed and reported
+  ---
+  duration_ms: 353.932208
+  type: 'test'
+  ...
+# Subtest: AT-LF-24 a repository symlink escaping the repository is refused
+ok 70 - AT-LF-24 a repository symlink escaping the repository is refused
+  ---
+  duration_ms: 20.996833
+  type: 'test'
+  ...
+# Subtest: RIG-141 granted-network task reaches a local listener
+ok 71 - RIG-141 granted-network task reaches a local listener
+  ---
+  duration_ms: 101.238292
+  type: 'test'
+  ...
+# Subtest: RIG-141 ungranted task refuses when filesystem isolation is unavailable
+ok 72 - RIG-141 ungranted task refuses when filesystem isolation is unavailable
+  ---
+  duration_ms: 58.982042
+  type: 'test'
+  ...
+# Subtest: RIG-142 spawnTask shell is false even when caller passes shell: true
+ok 73 - RIG-142 spawnTask shell is false even when caller passes shell: true
+  ---
+  duration_ms: 102.036
+  type: 'test'
+  ...
+# Subtest: RIG-142 spawnTask env isolation holds even when caller passes env: process.env
+ok 74 - RIG-142 spawnTask env isolation holds even when caller passes env: process.env
+  ---
+  duration_ms: 47.745875
+  type: 'test'
+  ...
+# Subtest: bindings execute via argv arrays with shell:false
+ok 75 - bindings execute via argv arrays with shell:false
+  ---
+  duration_ms: 5.754459
+  type: 'test'
+  ...
+# Subtest: diff scope vs whole-repo scope are distinct check modes
+ok 76 - diff scope vs whole-repo scope are distinct check modes
+  ---
+  duration_ms: 11679.652798
+  type: 'test'
+  ...
+# Subtest: ladder fail-fast marks later rungs not_run_due_to_dependency
+ok 77 - ladder fail-fast marks later rungs not_run_due_to_dependency
+  ---
+  duration_ms: 9536.18063
+  type: 'test'
+  ...
+# Subtest: workers refuse failed, unknown and stale evidence and accept current independent proof
+ok 78 - workers refuse failed, unknown and stale evidence and accept current independent proof
+  ---
+  duration_ms: 353.809375
+  type: 'test'
+  ...
+# Subtest: worker ownership covers directory descendants and canonical symlink aliases
+ok 79 - worker ownership covers directory descendants and canonical symlink aliases
+  ---
+  duration_ms: 1.524042
+  type: 'test'
+  ...
+# Subtest: worker leases serialize actual processes
+ok 80 - worker leases serialize actual processes
+  ---
+  duration_ms: 544.507876
+  type: 'test'
+  ...
+# Subtest: stale worker recovery verifies dead PID, pending journal and unchanged owned bytes
+ok 81 - stale worker recovery verifies dead PID, pending journal and unchanged owned bytes
+  ---
+  duration_ms: 37.924041
+  type: 'test'
+  ...
+# Subtest: worker context drops inherited and private state from explicit scoped context
+ok 82 - worker context drops inherited and private state from explicit scoped context
+  ---
+  duration_ms: 1.687625
+  type: 'test'
+  ...
+# Subtest: worker context recursively excludes nested secrets and private state and rejects non-JSON values
+ok 83 - worker context recursively excludes nested secrets and private state and rejects non-JSON values
+  ---
+  duration_ms: 2.452542
+  type: 'test'
+  ...
+# Subtest: worker artifacts cannot follow an outside .rig symlink
+ok 84 - worker artifacts cannot follow an outside .rig symlink
+  ---
+  duration_ms: 0.756583
+  type: 'test'
+  ...
+# Subtest: routing reserves every attempt and stops at the cap including failed attempts
+ok 85 - routing reserves every attempt and stops at the cap including failed attempts
+  ---
+  duration_ms: 27.26725
+  type: 'test'
+  ...
+# Subtest: routing reports absent inventory and rejects unbounded numeric budgets
+ok 86 - routing reports absent inventory and rejects unbounded numeric budgets
+  ---
+  duration_ms: 0.739417
+  type: 'test'
+  ...
+# Subtest: learning cannot manufacture proof from historical expected outcomes
+ok 87 - learning cannot manufacture proof from historical expected outcomes
+  ---
+  duration_ms: 29.593416
+  type: 'test'
+  ...
+# Subtest: learning executes positive and negative replay and rejects stale promotion evidence
+ok 88 - learning executes positive and negative replay and rejects stale promotion evidence
+  ---
+  duration_ms: 473.001
+  type: 'test'
+  ...
+# Subtest: upgrade removal preserves unowned and edited files and removes journal-owned files
+ok 89 - upgrade removal preserves unowned and edited files and removes journal-owned files
+  ---
+  duration_ms: 6400.414212
+  type: 'test'
+  ...
+# Subtest: efficiency ranks accepted work by logical tokens separately from cached billing
+ok 90 - efficiency ranks accepted work by logical tokens separately from cached billing
+  ---
+  duration_ms: 11.750708
+  type: 'test'
+  ...
+# Subtest: efficiency benchmark runs real local mechanisms with measured outputs and zero model calls
+ok 91 - efficiency benchmark runs real local mechanisms with measured outputs and zero model calls
+  ---
+  duration_ms: 86.663875
+  type: 'test'
+  ...
+# Subtest: efficiency promotion requires every guardrail on current candidate bytes
+ok 92 - efficiency promotion requires every guardrail on current candidate bytes
+  ---
+  duration_ms: 175.795042
+  type: 'test'
+  ...
+# Subtest: review remediation resolves only explicit evidence-backed dispositions and preserves each full batch
+ok 93 - review remediation resolves only explicit evidence-backed dispositions and preserves each full batch
+  ---
+  duration_ms: 30.415042
+  type: 'test'
+  ...
+# Subtest: review remediation requires evidence to retain findings and keeps serious new defects open
+ok 94 - review remediation requires evidence to retain findings and keeps serious new defects open
+  ---
+  duration_ms: 14.29875
+  type: 'test'
+  ...
+# Subtest: review receipt rejects a candidate changed after its comprehensive preflight
+ok 95 - review receipt rejects a candidate changed after its comprehensive preflight
+  ---
+  duration_ms: 22.018458
+  type: 'test'
+  ...
+# Subtest: learning refuses replay code outside candidate digest coverage
+ok 96 - learning refuses replay code outside candidate digest coverage
+  ---
+  duration_ms: 2.923917
+  type: 'test'
+  ...
+# Subtest: learning rejects bytes substituted only during replay fixture copying
+ok 97 - learning rejects bytes substituted only during replay fixture copying
+  ---
+  duration_ms: 166.126375
+  type: 'test'
+  ...
+# Subtest: learning sandbox prevents replay fixtures from escaping the VM to mutable repository files
+ok 98 - learning sandbox prevents replay fixtures from escaping the VM to mutable repository files
+  ---
+  duration_ms: 58.099708
+  type: 'test'
+  ...
+# Subtest: a Gate 1 release signature binds the exact mutable evidence log
+ok 99 - a Gate 1 release signature binds the exact mutable evidence log
+  ---
+  duration_ms: 61.228417
+  type: 'test'
+  ...
+# Subtest: an unavailable platform mode has a Gate 1 signed path only to stronger cryptographic mode
+ok 100 - an unavailable platform mode has a Gate 1 signed path only to stronger cryptographic mode
+  ---
+  duration_ms: 70.426625
+  type: 'test'
+  ...
+# Subtest: worker artifact bytes are part of the candidate digest used for acceptance
+ok 101 - worker artifact bytes are part of the candidate digest used for acceptance
+  ---
+  duration_ms: 181.858209
+  type: 'test'
+  ...
+# Subtest: bare read-only binding reports mutation inside a source directory named build
+ok 102 - bare read-only binding reports mutation inside a source directory named build
+  ---
+  duration_ms: 313.567959
+  type: 'test'
+  ...
+# Subtest: abnormal read-only termination keeps its status and changed-file evidence
+ok 103 - abnormal read-only termination keeps its status and changed-file evidence
+  ---
+  duration_ms: 875.765292
+  type: 'test'
+  ...
+# Subtest: replacing the resolved external executable invalidates the signed plan
+ok 104 - replacing the resolved external executable invalidates the signed plan
+  ---
+  duration_ms: 70.289792
+  type: 'test'
+  ...
+# Subtest: task permit derives cancellation and resource limits from the signed command
+ok 105 - task permit derives cancellation and resource limits from the signed command
+  ---
+  duration_ms: 86.020833
+  type: 'test'
+  ...
+# Subtest: committed execution policy alone cannot grant generic network access
+ok 106 - committed execution policy alone cannot grant generic network access
+  ---
+  duration_ms: 70.101209
+  type: 'test'
+  ...
+# Subtest: generic network dispatch requires both its committed limits and an exact signed one-use plan
+ok 107 - generic network dispatch requires both its committed limits and an exact signed one-use plan
+  ---
+  duration_ms: 397.12525
+  type: 'test'
+  ...
+# Subtest: real concurrent dispatch has one winner and survives process restart and .rig deletion
+ok 108 - real concurrent dispatch has one winner and survives process restart and .rig deletion
+  ---
+  duration_ms: 1222.548793
+  type: 'test'
+  ...
+# Subtest: caller overrides cannot widen signed timeout, dependencies, or output bound
+ok 109 - caller overrides cannot widen signed timeout, dependencies, or output bound
+  ---
+  duration_ms: 565.371583
+  type: 'test'
+  ...
+# Subtest: signed policy generation changes invalidate execution before dispatch
+ok 110 - signed policy generation changes invalidate execution before dispatch
+  ---
+  duration_ms: 131.808417
+  type: 'test'
+  ...
+# Subtest: memory termination retains source mutations and before/after evidence
+ok 111 - memory termination retains source mutations and before/after evidence
+  ---
+  duration_ms: 175.307084
+  type: 'test'
+  ...
+# Subtest: signed tasks refuse repositories without durable clone-local Git consent storage
+ok 112 - signed tasks refuse repositories without durable clone-local Git consent storage
+  ---
+  duration_ms: 38.565417
+  type: 'test'
+  ...
+# Subtest: native Git resolution preserves consent storage when a task fixture narrows PATH
+ok 113 - native Git resolution preserves consent storage when a task fixture narrows PATH
+  ---
+  duration_ms: 17.5715
+  type: 'test'
+  ...
+# Subtest: Linux task mount plan starts empty and exposes only runtime paths plus task outputs
+ok 114 - Linux task mount plan starts empty and exposes only runtime paths plus task outputs
+  ---
+  duration_ms: 8.446833
+  type: 'test'
+  ...
+# Subtest: lint tasks cannot read home credentials or write outside the repository, including from children
+ok 115 - lint tasks cannot read home credentials or write outside the repository, including from children
+  ---
+  duration_ms: 1695.978917
+  type: 'test'
+  ...
+# Subtest: task reads deny unrelated shared directories and siblings of an external executable
+ok 116 - task reads deny unrelated shared directories and siblings of an external executable
+  ---
+  duration_ms: 425.420041
+  type: 'test'
+  ...
+# Subtest: finding 1 (AT-SHAPE-5, AD-15): generic-success bindings are coverage gaps, real commands are not
+ok 117 - finding 1 (AT-SHAPE-5, AD-15): generic-success bindings are coverage gaps, real commands are not
+  ---
+  duration_ms: 1.850666
+  type: 'test'
+  ...
+# Subtest: finding 1 (AT-SHAPE-5): a convention reason must say something about the service
+ok 118 - finding 1 (AT-SHAPE-5): a convention reason must say something about the service
+  ---
+  duration_ms: 0.515583
+  type: 'test'
+  ...
+# Subtest: finding 1 (AT-SHAPE-5): the check runner reports a stub binding as a coverage gap on every binding shape
+ok 119 - finding 1 (AT-SHAPE-5): the check runner reports a stub binding as a coverage gap on every binding shape
+  ---
+  duration_ms: 318.435917
+  type: 'test'
+  ...
+# Subtest: finding 8: component read-only checks detect a permission-only mutation
+ok 120 - finding 8: component read-only checks detect a permission-only mutation
+  ---
+  duration_ms: 203.403709
+  type: 'test'
+  ...
+# Subtest: finding 15: lifecycle, install writes, and onboarding share strict journal parsing
+ok 121 - finding 15: lifecycle, install writes, and onboarding share strict journal parsing
+  ---
+  duration_ms: 0.589417
+  type: 'test'
+  ...
+# Subtest: finding 2 (AT-INSTALL-1): a process killed mid-install withholds claims and resumes without clobbering user data
+ok 122 - finding 2 (AT-INSTALL-1): a process killed mid-install withholds claims and resumes without clobbering user data
+  ---
+  duration_ms: 330.801417
+  type: 'test'
+  ...
+# Subtest: finding 2 (AT-INSTALL-1): a permission-denied write interrupts the install, and resume finishes once it is allowed
+ok 123 - finding 2 (AT-INSTALL-1): a permission-denied write interrupts the install, and resume finishes once it is allowed # SKIP POSIX directory permissions are not enforced here
+  ---
+  duration_ms: 0.203833
+  type: 'test'
+  ...
+# Subtest: finding 2 (AT-INSTALL-1): no caller-supplied flag can truncate an install
+ok 124 - finding 2 (AT-INSTALL-1): no caller-supplied flag can truncate an install
+  ---
+  duration_ms: 19.935334
+  type: 'test'
+  ...
+# Subtest: finding 3 (AT-CI-1): all six providers integrate additively and the inserted job is removable byte-for-byte
+ok 125 - finding 3 (AT-CI-1): all six providers integrate additively and the inserted job is removable byte-for-byte
+  ---
+  duration_ms: 220.550916
+  type: 'test'
+  ...
+# Subtest: finding 3 (AT-CI-1): a user edit to the merged region is never deleted, and uninstall says so
+ok 126 - finding 3 (AT-CI-1): a user edit to the merged region is never deleted, and uninstall says so
+  ---
+  duration_ms: 16.799834
+  type: 'test'
+  ...
+# Subtest: finding 3 (AT-UNINSTALL-1): one install across every surface is removed exactly, and user bytes survive
+ok 127 - finding 3 (AT-UNINSTALL-1): one install across every surface is removed exactly, and user bytes survive
+  ---
+  duration_ms: 9371.030463
+  type: 'test'
+  ...
+# Subtest: finding 3 (AT-UNINSTALL-1): an uninstall killed mid-run never leaves a hook pointing at a removed Rig file
+ok 128 - finding 3 (AT-UNINSTALL-1): an uninstall killed mid-run never leaves a hook pointing at a removed Rig file
+  ---
+  duration_ms: 9110.967879
+  type: 'test'
+  ...
+# Subtest: finding 3 (AT-UNINSTALL-1): deleting .rig/ does not let uninstall declare the repository clean
+ok 129 - finding 3 (AT-UNINSTALL-1): deleting .rig/ does not let uninstall declare the repository clean
+  ---
+  duration_ms: 6492.381336
+  type: 'test'
+  ...
+# Subtest: finding 7 (AT-PRESENCE-1): a host-native approval is refused as unavailable even when a verifier says yes
+ok 130 - finding 7 (AT-PRESENCE-1): a host-native approval is refused as unavailable even when a verifier says yes
+  ---
+  duration_ms: 64.525791
+  type: 'test'
+  ...
+# Subtest: finding 8 (AT-LF-22): network isolation is claimed only after the wrapper denies a connection
+ok 131 - finding 8 (AT-LF-22): network isolation is claimed only after the wrapper denies a connection
+  ---
+  duration_ms: 477.7705
+  type: 'test'
+  ...
+# Subtest: finding 11: pre-commit sanitation scans staged blob bytes, including filenames with newlines
+ok 132 - finding 11: pre-commit sanitation scans staged blob bytes, including filenames with newlines
+  ---
+  duration_ms: 280.693249
+  type: 'test'
+  ...
+# Subtest: finding 14: check output and its local report redact a matched credential sentinel
+ok 133 - finding 14: check output and its local report redact a matched credential sentinel
+  ---
+  duration_ms: 247.017084
+  type: 'test'
+  ...
+# Subtest: finding 6: every test file the technical design names exists, so a slice command cannot print green over nothing
+ok 134 - finding 6: every test file the technical design names exists, so a slice command cannot print green over nothing
+  ---
+  duration_ms: 55.702958
+  type: 'test'
+  ...
+1..134
+# tests 134
+# suites 0
+# pass 133
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 411680.229146

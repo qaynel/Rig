@@ -1,0 +1,8 @@
+.github/workflows/ai-sdlc.yml:87:9: shellcheck reported issue in this script: SC2016:info:1:9: Expressions don't expand in single quotes, use double quotes for that [shellcheck]
+   |
+87 |         run: |
+   |         ^~~~
+.github/workflows/ai-sdlc.yml:97:9: shellcheck reported issue in this script: SC2016:info:1:9: Expressions don't expand in single quotes, use double quotes for that [shellcheck]
+   |
+97 |         run: |
+   |         ^~~~

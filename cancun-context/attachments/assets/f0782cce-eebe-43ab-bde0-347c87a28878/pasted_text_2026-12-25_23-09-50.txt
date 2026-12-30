@@ -1,0 +1,1220 @@
+## User
+
+Give me a snapshot on the entire project as a whole and where the project is. You'd want to scrape through all the changes that have been made in the various branches, so on and so forth, and bring me up to speed on the latest progress that has been made.
+
+## Assistant
+
+I’ll read the project’s decision records, then compare the branches and recent changes to show what’s landed, what’s still in progress, and where Rig stands overall.
+
+    Bash: cat rig/corpus/routing.md; sed -n '1,150p' CLAUDE.md; cat wiki/agent-primer.md
+    ↳ # Rig Router
+      
+      Read this file before acting. Apply `.rig/rules/rig.md` to every coding task
+      and `.rig/rules/communication.md` to every message you send the user, then
+      choose the smallest set of skills whose trigger matches the work. (Working in
+      the Rig source repo, before an install has created `.rig/`? Read the originals
+      at `rig/corpus/rules/rig.md` and `rig/corpus/rules/communication.md`.) Read
+      each chosen skill completely before proceeding, except on the lightweight path
+      below.
+      
+      …
+      (256 more lines)
+
+    Bash: node scripts/ensure-wiki.js
+    ↳ Cloning into '/var/folders/y4/hs4ncwrj4q96c_ngmk1p_j2r0000gn/T/rig-wiki-rjzNmJ'...
+      
+
+    Bash:
+        cat rig/corpus/rules/communication.md; cat .agents/skills/rig-router/SKILL.md; cat '/Applications/Conductor.app/Contents/Resources/conductor-skill/skills/conductor/SKILL.md'
+    ↳ # Rig Communication Rule
+      
+      For every message to the user, follow this rule. The user is your product
+      manager: they need the least information required to decide, with the overall
+      picture intact. Semantic value first — problem, options, business cost,
+      recommendation. Code paths, file paths, wiki paths, section numbers, and
+      decision IDs are internal bookkeeping; they belong in the wiki and the diff,
+      not in the first-pass reply.
+      
+      This rule is always active. It never permits burying the choice in doc
+      …
+      (235 more lines)
+
+I’m using Rig’s routing guidance for the project snapshot and Conductor’s workspace tools to check work that may still be local. I’ll distinguish production changes from newer branch work so the snapshot reflects what’s actually delivered.
+
+    Bash: cat wiki/agent-primer.md; cat wiki/Home.md; cat wiki/status.md
+    ↳ # Agent primer
+      
+      The one page you read before touching this project. Skim it, follow the
+      handful of links it holds, and you have everything you need to route the
+      work without re-deriving context from the code.
+      
+      **Settled product decisions are listed under "North star" at the top of
+      `CLAUDE.md`. Never re-ask or contradict them** — above all: Rig is one central
+      corpus the user's agent unpacks; never scope or test per host.
+      
+      …
+      (407 more lines)
+
+    Bash:
+        git status --short; git remote -v; git branch -avv; git worktree list; cat wiki/reasoning/README.md
+    ↳ origin	https://github.com/qaynel/Rig.git (fetch)
+      origin	https://github.com/qaynel/Rig.git (push)
+        RIG-151-router-hygiene                                            f7193937 [origin/RIG-151-router-hygiene] Record CI traceability investigation for RIG-151/152 acceptance bullets.
+      + RIG-wiki-budget-gate                                              051a819c (/Users/winmore/conductor/workspaces/rig-v0.1/tianjin-v1) [origin/RIG-wiki-budget-gate: ahead 4] Merge pull request #150 from qaynel/path-b-adap
+      …
+      (208 more lines)
+
+    mcp__conductor__ListWorkspaces: {"limit":100,"sort":{"field":"createdAt","direction":"desc"}}
+    ↳ {"content":[{"type":"text","text":"{\"items\":[{\"id\":\"426d5a51-147c-46a5-ab08-bc5ea0c4d13d\",\"name\":\"Project status snapshot\",\"repositoryId\":\"72444bb0-8f51-4c3e-9456-b9971aa42ac4\",\"branch\":\"cancun/1fax4\",\"path\":\"/Users/winmore/conductor/workspaces/rig-v0.1/cancun\",\"state\":\"ready\",\"failureReason\":null,\"status\":\"in-progress\",\"statusSource\":\"derived\",\"sectionId\":null,\"createdBySessionId\":null,\"createdByTurnId\":null,\"createdByMessageId\":null,\"createdAt\":\"2
+      …
+      (truncated)
+
+    Bash:
+        git remote -v; git status --short; git for-each-ref --sort=-committerdate --format='%(refname:short)|%(objectname:short)|%(committerdate:iso8601)|%(subject)' refs/heads refs/remotes/origin
+    ↳ origin	https://github.com/qaynel/Rig.git (fetch)
+      origin	https://github.com/qaynel/Rig.git (push)
+      rebuild-wave-one-implementation|7515f3c5|2026-11-01 11:11:26 +0530|Give catalogue shards 20 minutes: the Linux container pushes them past 10.
+      origin/rebuild-wave-one-implementation|7515f3c5|2026-11-01 11:11:26 +0530|Give catalogue shards 20 minutes: the Linux container pushes them past 10.
+      vaibhav-kodiyan/oss-standards-and-issue-hygiene|970023ec|2026-11-01 09:56:45 +0530|Make task sandbox namespaces 
+      …
+      (88 more lines)
+
+    Bash:
+        cat wiki/topics/the-overhaul.md; cat wiki/topics/what-rig-is.md; cat wiki/index/quick-reference.md
+    ↳ # QA and production closeout
+      
+      The [standalone compatibility freeze](../reasoning/2026-10-23-standalone-compatibility-final-freeze.md) records the final shared-seam repair: only an actual adjacent fix/verifier pair advances inputs; standalone mutation and preceding read-only steps keep their correct semantics. Execution callers pass140 host/66 Linux, final Linux autofix/dispatch19/19 and oracle16/95. Complete verification and a fresh passing receipt on final bytes remain before push/required PR c
+      …
+      (247 more lines)
+
+    Bash:
+        git fetch origin --prune; gh pr list --state all --limit 30 --json number,title,state,baseRefName,headRefName,mergedAt,updatedAt,url; gh release list --limit 8
+    ↳ [{"baseRefName":"vaibhav-kodiyan/rebuild-application-brainstorm","headRefName":"rebuild-wave-one-implementation","mergedAt":null,"number":189,"state":"OPEN","title":"Implement rebuild Wave 1: bundled upstreams and policy checks","updatedAt":"2026-11-01T05:41:29Z","url":"https://github.com/qaynel/Rig/pull/189"},{"baseRefName":"qa-prod","headRefName":"vaibhav-kodiyan/oss-standards-and-issue-hygiene","mergedAt":null,"number":188,"state":"OPEN","title":"Document open-source contribution standards an
+      …
+      (truncated)
+
+    mcp__codex_apps__github.search_issues:
+        {"query":"repo:qaynel/Rig is:issue is:open","topn":100,"sort":"updated","order":"desc"}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"issues":[{"id":6163144429,"url":"https://github.com/qaynel/Rig/issues/190","title":"health: d17c40b6d6856a52d2d7fb5c58949658b862d1e4","issue_number":190,"body":"<!-- rig-health sha=d17c40b6d6856a52d2d7fb5c58949658b862d1e4 -->\n\nHealth workflow result: **failure**.\n\n- Commit: `d17c40b6d6856a52d2d7fb5c58949658b862d1e4`\n- Run: [50798465038](https://github.com/qaynel/Rig/actions/runs/50798465038)\n","state":"open","use
+      …
+      (truncated)
+
+    Bash:
+        git log origin/prod -8 --format='%h %ad %s' --date=short; git log origin/prod..origin/qa-prod --oneline; git log origin/qa-prod..origin/rebuild-wave-one-implementation --oneline; git log origin/qa-prod..origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene --oneline
+    ↳ ebb37eca 2026-10-24 Merge pull request #157 from qaynel/qa-prod
+      64e9a797 2026-10-24 Keep the Gate 1 oracle in git so the prod pin can read it.
+      c148a222 2026-10-24 Stop tracking the project wiki in git; keep it local and on the Wiki tab.
+      42e875df 2026-10-24 Record the QA closeout issue attachment that PR #153 could not make.
+      683fbc00 2026-10-24 Merge origin/prod into qa-prod, keeping the v6 closeout where both sides edited.
+      0256c663 2026-10-23 Merge pull request #153 from qaynel/vaibhav-kodiyan/u
+      …
+      (11 more lines)
+
+The main split is clear: v6.0.0 is the latest public release. The broader AI development harness has merged into QA, while the rebuild is still on separate review branches. I also found a QA health failure updated this month, so a past green test run doesn’t establish current release readiness.
+
+    Bash:
+        gh pr view 189 --json title,body,statusCheckRollup,mergeStateStatus,isDraft,url; gh pr view 163 --json title,body,statusCheckRollup,mergeStateStatus,isDraft,url; gh pr view 188 --json title,body,statusCheckRollup,mergeStateStatus,isDraft,url
+    ↳ {"body":"## What changed\n\nWave 1 ships a locked upstream snapshot, removes fetch-at-setup, and adds retirement tracking, baseline policy/strength checks, portable profile home support, Harbor benchmark tasks, and pinned Linux CI.\n\n## Why\n\nThe rebuild contract delivers setup from bundled bytes instead of network fetches, with checks that the snapshot, retirements, and policy traces stay reviewable.\n\n## How you checked it\n\n- [ ] `npm test`\n\n\nMade with [Cursor](https://cursor.com)","is
+      …
+      (truncated)
+
+    Bash:
+        git show origin/qa-prod:docs/vision.md; git show origin/qa-prod:CHANGELOG.md | head -85; git diff --stat origin/prod...origin/qa-prod; git diff --stat origin/vaibhav-kodiyan/rebuild-application-brainstorm...origin/rebuild-wave-one-implementation
+    ↳ # What is Rig?
+      
+      Rig is a shared engineering toolbox that gives your coding agents a consistent, safe, and governable workflow. It installs from a central library of instructions into your existing repository and lets you choose exactly the services your project needs — nothing more.
+      
+      ## The problem
+      
+      Coding agents left to their own defaults are inconsistent: every developer gets a slightly different process, safety checks vary, and there is no audit trail. As teams scale agent use, governance bec
+      …
+      (7758 more lines)
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        w=subprocess.check_output(['git','worktree','list','--porcelain'],text=True)
+        for entry in w.strip().split('\n\n'):
+         p=entry.splitlines()[0][9:]
+         s=subprocess.check_output(['git','-C',p,'status','--porcelain'],text=True)
+         if s: print(p+'\n'+s[:4500])
+        PY
+    ↳ fatal: cannot change to '/Users/winmore/conductor/workspaces/rig-v0.1/taipei-v1/.context/wiki-restore': No such file or directory
+      /Users/winmore/conductor/repos/rig-v0.1
+      ?? deepseek-harness-master/
+      
+      Traceback (most recent call last):
+        File "<stdin>", line 5, in <module>
+        File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 473, in check_output
+          return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+                 ~
+      …
+      (6 more lines)
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json,os
+        for n in [159,163,167,188,189]:
+         d=json.loads(subprocess.check_output(['gh','pr','view',str(n),'--json','body,statusCheckRollup,mergeStateStatus,url'],text=True))
+         checks=d.pop('statusCheckRollup');d['checks']={c['name']:c.get('conclusion',c.get('state')) for c in checks}
+         if n not in [159,167]:d.pop('body')
+         print(json.dumps(d))
+        for e in subprocess.check_output(['git','worktree','list','--porcelain'],text=True).strip().split('\n\n'):
+         p=e.splitlines()[
+        …
+        (3 more lines)
+    ↳ {"body": "## Summary\n\n- Implements the full AI-SDLC harness (WP01-WP10): 84 requirements, 84 acceptance criteria, 84 proving tests, 30 fixtures, 20 journeys, 11 packages \u2014 traceability graph complete\n- Adds configurable user sign-off (cryptographic / platform / acknowledgement); platform mode fails closed until a real OS mechanism is verified; a typed name is never a signature\n- Adds independent review loop, worker briefs, release-evidence lane, and bounded improvement (learning module)
+      …
+      (truncated)
+
+    Bash:
+        sed -n '1,220p' /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/agent-primer.md; sed -n '1,220p' /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/specs/rebuild/design.md; rg --files /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/specs/rebuild
+    ↳ sed: /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/agent-primer.md: No such file or directory
+      sed: /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/specs/rebuild/design.md: No such file or directory
+      rg: /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/specs/rebuild: IO error for operation on /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v2/wiki/specs/rebuild: No such file or directory (os error 2)
+      
+
+    Bash:
+        gh run list --branch qa-prod --limit 8 --json databaseId,name,conclusion,createdAt,url; gh issue list --state open --limit 100 --json number,title,url; git show origin/qa-prod:CHANGELOG.md | head -65; git diff --shortstat origin/prod...origin/qa-prod
+    ↳ [{"conclusion":"success","createdAt":"2026-10-28T09:40:25Z","databaseId":40666074417,"name":"test","url":"https://github.com/qaynel/Rig/actions/runs/40666074417"},{"conclusion":"success","createdAt":"2026-10-28T09:40:25Z","databaseId":40666074455,"name":"browse-process-cleanup","url":"https://github.com/qaynel/Rig/actions/runs/40666074455"},{"conclusion":"failure","createdAt":"2026-10-28T09:40:25Z","databaseId":40666074411,"name":"AI-SDLC acceptance (advisory)","url":"https://github.com/qaynel/R
+      …
+      (48 more lines)
+
+    Bash:
+        git ls-tree -r --name-only origin/rebuild-wave-one-implementation | rg '(^docs/|rebuild/|retirements)' | rg -v '^rig/upstreams/' | head -70; ls /Users/winmore/conductor/workspaces/rig-v0.1/victoria-v1/wiki; git show origin/rebuild-wave-one-implementation:CLAUDE.md | head -120; git show origin/qa-prod:docs/vision.md | head -110
+    ↳ docs/advanced/operator.md
+      docs/agent-portability.md
+      docs/architecture.md
+      docs/install.md
+      docs/platform-native.md
+      docs/pr-reviews/.gitkeep
+      docs/troubleshooting.md
+      docs/vision.md
+      rig/retirements.json
+      scripts/check-retirements.js
+      …
+      (184 more lines)
+
+    Bash:
+        gh run view 41277902573 --log-failed | tail -65; gh run view 50798465038 --json conclusion,createdAt,headSha,jobs,url --jq '{conclusion,createdAt,headSha,url,jobs:[.jobs[]|{name,conclusion,steps:[.steps[]|select(.conclusion=="failure")|.name]}]}'
+    ↳ test	UNKNOWN STEP	2026-11-01T06:40:42.1021344Z > node --test ./test/*.test.js
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1021560Z 
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1409986Z TAP version 13
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1711852Z # Subtest: resolveMode keeps valid intensities
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1712689Z ok 1 - resolveMode keeps valid intensities
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1713082Z   ---
+      test	UNKNOWN STEP	2026-11-01T06:40:42.1713347Z   duration_ms: 0.751013
+      test
+      …
+      (57 more lines)
+
+    Bash: date -u '+%Y-%m-%d %H:%M:%S UTC'; cat .agents/skills/wiki-maintenance/SKILL.md
+    ↳ 2026-12-25 11:59:16 UTC
+      ---
+      name: wiki-maintenance
+      description: Run after a major release (or on a schedule) to keep wiki/ synced with the branch and its context cost bounded — lifecycle sweep, hub sync, reindex, archive, and the one-time context-management infrastructure. Authoring-time only; not part of the installed payload.
+      ---
+      
+      # Wiki maintenance (post-release routine)
+      
+      Keeps the project wiki synced with the branch and its read cost bounded.
+      Steps 1–3 recur every release; steps 0 and 4–7 ar
+      …
+      (189 more lines)
+
+    Bash:
+        git show origin/rebuild-wave-one-implementation:CLAUDE.md | sed -n '120,175p'; git show origin/rebuild-wave-one-implementation:wiki/gate1/rebuild/requirements.md | head -170; git show origin/rebuild-wave-one-implementation:rig/retirements.json; git show origin/rebuild-wave-one-implementation:rig/upstreams/lock.json | head -55
+    ↳     which do not, is decision 27. The signed contract still names one
+          security-key algorithm and must be amended before that text changes.
+          `wiki/reasoning/2026-10-24-human-authentication-owner-decision.md`.
+      
+      25. **Ship the whole kit; the host agent decides what to graft.** Rig is a
+          starter pack thrown at the user's agent. Every capability ships complete
+          and advertised with a plain description of what it does and when it helps;
+          the agent on the user's side reads the repository
+      …
+      (245 more lines)
+
+    Bash:
+        gh run view 41277902573 --log-failed | rg -A 18 -B 3 'not ok|AssertionError|Error:|# fail|ERROR|failed'; gh run view 50798465038 --log-failed | rg -A 12 -B 3 'Error:|error|FAIL|failed|404|release' | tail -95
+    ↳ test	UNKNOWN STEP	2026-11-01T05:42:00.5677582Z # tests 21
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5677874Z # suites 0
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5678177Z # pass 21
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5678437Z # fail 0
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5678694Z # cancelled 0
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5678981Z # skipped 0
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5679241Z # todo 0
+      test	UNKNOWN STEP	2026-11-01T05:42:00.5679512Z # duration_ms 3212.515205
+      test	UNKNOWN STEP	2026
+      …
+      (4011 more lines)
+
+    mcp__conductor__ListSessions:
+        {"filter":{"workspaceIds":["0b8d53e4-366b-4f22-ac34-0d56f155dfa7","3b9b14e2-7232-488f-ab36-140128790bc8"]},"limit":100,"sort":{"field":"createdAt","direction":"desc"}}
+    ↳ {"content":[{"type":"text","text":"{\"items\":[{\"id\":\"a4c75875-5cf6-4662-94e6-29788c648d6d\",\"workspaceId\":\"0b8d53e4-366b-4f22-ac34-0d56f155dfa7\",\"title\":\"Untitled\",\"agent\":\"claude\",\"model\":\"opus-5-5-1m\",\"state\":\"idle\",\"archived\":false,\"createdBySessionId\":null,\"createdByTurnId\":null,\"createdByMessageId\":null,\"createdAt\":\"2026-12-04T07:53:15.346Z\",\"lastMessageAt\":\"2026-12-04T07:53:15.346Z\",\"deepLink\":\"conductor://workspace?id=0b8d53e4-366b-4f22-ac34-0d56
+      …
+      (truncated)
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        for run in ['41277902573','50798465038']:
+         s=subprocess.check_output(['gh','run','view',run,'--log-failed'],text=True)
+         print('RUN',run)
+         rows=s.splitlines()
+         for i,l in enumerate(rows):
+          if 'not ok ' in l and '    not ok' not in l: print(l.split('Z ',1)[-1])
+         for l in rows:
+          if any(x in l for x in ['# tests ','# pass ','# fail ','# skipped ']): print(l.split('Z ',1)[-1])
+        …
+        (6 more lines)
+    ↳ RUN 41277902573
+      not ok 95 - AT-P1 no-blowout is proved by the real graft contract
+      not ok 119 - AT-HOME-1 OpenClaw MCP opt-in is explicit, installed, and reversible
+      not ok 298 - AT-1 writer clean: .env.example blank, no .env, no secret in outputs
+      not ok 339 - TP-C4.1 Cursor stdio emits envFile and no manual note
+      not ok 340 - TP-C4.2 GitHub Copilot VS Code emits project mcp config with envFile and input references
+      not ok 341 - TP-C4.2b GitHub Copilot HTTP uses secure inputs without a manual load n
+      …
+      (150 more lines)
+
+The newest rebuild branch has substantial code, including bundled upstream components, setup without fetching, policy checks, and benchmark tooling. Its latest full CI run still has 26 failing tests, though all five catalogue test groups pass.
+
+The December 21 health run on the QA candidate has 96 failures. I’m keeping that separate from the rebuild failures; the causes need investigation before either candidate can be called release-ready.
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        refs=['origin/prod','origin/qa-prod','origin/vaibhav-kodiyan/rebuild-application-brainstorm','origin/rebuild-wave-one-implementation','origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene','vaibhav-kodiyan/untrack-wiki-traceability-gate1-prep','wiki-status-ticket-verification','closed-loop-ledger-tranche1']
+        for r in refs:
+         print(r,subprocess.check_output(['git','rev-list','--left-right','--count','origin/prod...'+r],text=True).strip())
+         print(subprocess.
+        …
+        (truncated)
+    ↳ origin/prod 0	0
+      
+      origin/qa-prod 1	2
+      171 files changed, 43075 insertions(+), 3567 deletions(-)
+      origin/vaibhav-kodiyan/rebuild-application-brainstorm 1	4
+      195 files changed, 47340 insertions(+), 3569 deletions(-)
+      origin/rebuild-wave-one-implementation 1	10
+      7686 files changed, 1984183 insertions(+), 4436 deletions(-)
+      origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene 1	4
+      177 files changed, 43362 insertions(+), 3576 deletions(-)
+      …
+      (203 more lines)
+
+    Bash:
+        gh release view v6.0.0 --json url,publishedAt,assets,body --jq '{url,publishedAt,assets:[.assets[]|{name,size}],body}'; git show origin/rebuild-wave-one-implementation:benchmarks/rebuild/README.md
+    ↳ {"assets":[],"body":"## Rig 6.0.0\n\nShipped 2026-10-24. This is the public install pin:\n\n```sh\ngit clone --depth 1 --branch v6.0.0 https://github.com/qaynel/Rig.git /tmp/rig-v6.0.0 \u0026\u0026 /tmp/rig-v6.0.0/install rig --version v6.0.0 --target /path/to/repository\n```\n\n### Highlights\n\n- Deliver Rig's agent workflow, catalogue services, and standards from the central corpus with adaptive onboarding.\n- Add service-specific catalogue guidance, grade limits, and named coverage checks fo
+      …
+      (truncated)
+
+    mcp__conductor__ListSessionMessages:
+        {"sessionId":"875044af-268a-48cc-a21f-f38dcdc220c5","limit":10,"sort":{"field":"index","direction":"desc"}}
+    ↳ {"content":[{"type":"text","text":"{\"items\":[{\"index\":154,\"createdAt\":\"2026-10-30T18:11:48.365Z\",\"role\":\"assistant\",\"kind\":\"text\",\"text\":\"I've written the build-out plan: a main README plus 16 stage files, each meant to become its own pull request. All 38 projects you downloaded are in place, each under a licence Rig can redistribute. Start with [the README](wiki/specs/rebuild/buildout/README.md).\\n\\n**It can't be done in one go.** Three things have to happen in order:\\n1. 
+      …
+      (truncated)
+
+    Bash:
+        python3 - <<'PY'
+        from pathlib import Path
+        p=Path('wiki/reasoning/2026-12-25-project-snapshot.md')
+        p.write_text('''---
+        date: 2026-12-25
+        source: agent
+        topics: the-overhaul
+        decisions:
+        status: current
+        supersedes:
+        …
+        (32 more lines)
+    ↳ 
+
+    Bash:
+        git branch --no-merged origin/prod; git log origin/qa-prod..vaibhav-kodiyan/untrack-wiki-traceability-gate1-prep --oneline; git diff --stat origin/qa-prod...vaibhav-kodiyan/untrack-wiki-traceability-gate1-prep; git status --short
+    ↳   RIG-151-router-hygiene
+        generated-wiki-index-and-process-doctrine
+        hermetic-git-env
+        qa-prod-finishing-up
+        qa-prod-finishing-up-v1
+        qa-prod-finishing-up-v2
+        qa-prod-finishing-up-v3
+        qa-prod-v6
+        rebuild-wave-one-implementation
+        rig-115-at-lf-20-single-use-approval
+      …
+      (53 more lines)
+
+**Rig has a released foundation, a substantial expansion merged into QA, and a newer rebuild still in review. The next release is not ready: both the QA health check and the latest rebuild’s full test run are failing.**
+
+I checked the remote branches, local workspaces, releases, open pull requests, issues, CI results, and available project records. This snapshot is current to **December 25**; the newest code commits I found are from **November 1**.
+
+**Where each part stands**
+
+| Workstream | Progress | Current standing |
+|---|---|---|
+| **Public product** | Central instruction corpus, adaptive onboarding, safety baseline, 115-service catalogue, lint/format integration, and install/removal controls | **v6.0.0 released October 23.** Still the latest public release. [Release](https://github.com/qaynel/Rig/releases/tag/v6.0.0) |
+| **Full development harness** | Memory and offline semantic search, work coordination, independent review, configurable approvals, learning, and release evidence | **Merged into QA October 28**, with 84 mapped requirements and proving tests. Not promoted to production. [Merged work](https://github.com/qaynel/Rig/pull/159) |
+| **Rebuild preparation** | Upstream inventory and an owner-authorised contract covering 127 requirements and tests | **Merged into the rebuild branch October 31**, rather than QA or production. [Completed preparation](https://github.com/qaynel/Rig/pull/167) |
+| **Rebuild implementation** | Bundled upstream components, setup without fetching, benchmark tooling, policy checks, portable profiles, and retirement tracking | **Implemented on a review branch; unmerged and failing full CI.** [Implementation](https://github.com/qaynel/Rig/pull/189) |
+| **Contribution standards** | Open-source contribution rules, issue workflow, templates, and CI portability changes | **Open against QA; checks still failing.** [Contribution work](https://github.com/qaynel/Rig/pull/188) |
+
+**The product has grown beyond the original toolbox.** The direction is now an end-to-end engineering harness: the human supplies intent and product judgement, the existing coding agent does the engineering, and Rig supplies the process, memory, checks, and evidence. It continues to adapt to the repository rather than replace working infrastructure.
+
+The rebuild adds another important change: selected open-source components are bundled and pinned ahead of installation, replacing setup-time fetching. Its snapshot lists **38 upstream projects, with material included from 32**. That is substantial source integration work, but inclusion alone does not establish that every capability is connected, validated, or better than the alternatives.
+
+**The branch structure explains why progress can look inconsistent.** There are currently three open pull requests:
+
+- The [draft rebuild integration](https://github.com/qaynel/Rig/pull/163) targets QA.
+- The [first rebuild implementation](https://github.com/qaynel/Rig/pull/189) targets that rebuild branch.
+- The [contribution standards work](https://github.com/qaynel/Rig/pull/188) separately targets QA.
+
+Consequently, merging the implementation would still leave another integration step before QA, followed by production certification and release. The many older branch names should not be counted as separate active deliverables; they include historical fixes and intermediate integration branches.
+
+**Verification is the immediate constraint.**
+
+| Evidence | Latest observed result |
+|---|---|
+| QA’s main CI when the development harness merged | Passed |
+| QA health check on December 21 | **1,366 passed, 96 failed, 24 skipped** |
+| Latest rebuild full test run | **1,340 passed, 26 failed, 1 skipped** |
+| Latest rebuild catalogue tests | All five groups passed |
+| Latest rebuild advisory acceptance checks | Failed on Linux, macOS, and Windows |
+
+The rebuild failures span onboarding, optional-skill staging, configuration rendering, profile import, and runtime wiring. The QA health failures include execution and sandbox paths. These results establish that validation is failing; I have not diagnosed their root causes. [QA health evidence](https://github.com/qaynel/Rig/actions/runs/50798465038), [rebuild test evidence](https://github.com/qaynel/Rig/actions/runs/41277902573).
+
+**What remains is more than release cleanup.** The open backlog still includes:
+
+- Completing and validating the rebuild foundations, including real baseline benchmark runs.
+- Applying Rig-specific changes to upstream components, assembling the catalogue, comparing memory approaches, and completing first-session installation.
+- Connecting the coordinator and repository adaptation/re-adaptation flow.
+- Benchmarking and tuning the complete product, publishing results, launching, releasing, and removing superseded machinery.
+
+There are **22 open issues**: 17 rebuild tasks, three Windows/language/search follow-ups, and two health reports. Some rebuild tasks already have proposed code in the implementation branch, so the issue count overstates untouched work.
+
+**The schedule and documentation need reconciliation.** The October plan targeted foundation completion by November 20 and launch by January 25. With foundations still unmerged on December 25, the project is behind that plan; I would treat January 25 as a target needing reassessment. The restored wiki also stops in October, and the referenced full rebuild design was unavailable in the inspected wiki locations.
+
+**My recommendation is to stabilise and integrate the existing foundations next.** Restore the complete rebuild decision record, resolve the failing tests on the intended integration candidate, and establish fresh benchmark evidence before extending the later stages. Rig has considerable implemented capability; the pressing work is turning that capability into one verified, deliverable product.
+
+This was a status audit. I did not change code, merge anything, or rerun the test suites.
+
+## User
+
+/compact
+
+## User
+
+@engineering-standard   Ideally, what I want is for the harness to be following these engineering standards, and as we are developing the harness, I'd also like to follow these engineering standards.
+
+What you can do is look at these engineering standards and tell me what the way forward for development is. Do I clear up the issues now and then start enforcing these standards? Or should I clear up some existing issues, then enforce the standards? Because these standards need to be effective immediately, I want to follow these standards, but I also want to follow the sort of guidelines that are there. How do you proceed? How do we move forward?
+
+## Assistant
+
+I’ll read the engineering standard and Rig’s current decision records, then recommend how to apply it immediately while working through the existing issues.
+
+    Bash: cat engineering-standard rig/corpus/routing.md CLAUDE.md wiki/agent-primer.md
+    ↳ cat: engineering-standard: Is a directory
+      # Rig Router
+      
+      Read this file before acting. Apply `.rig/rules/rig.md` to every coding task
+      and `.rig/rules/communication.md` to every message you send the user, then
+      choose the smallest set of skills whose trigger matches the work. (Working in
+      the Rig source repo, before an install has created `.rig/`? Read the originals
+      at `rig/corpus/rules/rig.md` and `rig/corpus/rules/communication.md`.) Read
+      each chosen skill completely before proceeding, except on t
+      …
+      (332 more lines)
+
+    Bash:
+        rg --files engineering-standard; cat rig/corpus/rules/communication.md .agents/skills/rig-router/SKILL.md wiki/Home.md wiki/status.md wiki/index/quick-reference.md
+    ↳ engineering-standard/19-definition-of-done.md
+      engineering-standard/18-agent-harness.md
+      engineering-standard/skills/evolve-harness/SKILL.md
+      engineering-standard/skills/triage-live-logs/SKILL.md
+      engineering-standard/17-frontend-and-ui.md
+      engineering-standard/07-configuration-and-secrets.md
+      engineering-standard/14-git-branches-and-pull-requests.md
+      engineering-standard/16-deployment-release-operations.md
+      engineering-standard/05-code-quality.md
+      engineering-standard/08-data-quality.md
+      …
+      (585 more lines)
+
+    Bash:
+        wc -l engineering-standard/*.md engineering-standard/skills/*/SKILL.md; cat engineering-standard/README.md engineering-standard/00-principles.md engineering-standard/01-agent-operating-protocol.md engineering-standard/04-planning-and-scoping.md engineering-standard/18-agent-harness.md engineering-standard/19-definition-of-done.md
+    ↳      145 engineering-standard/00-principles.md
+           121 engineering-standard/01-agent-operating-protocol.md
+           140 engineering-standard/02-communication-and-reporting.md
+           107 engineering-standard/03-challenge-before-building.md
+           145 engineering-standard/04-planning-and-scoping.md
+           158 engineering-standard/05-code-quality.md
+           169 engineering-standard/06-architecture-and-boundaries.md
+           113 engineering-standard/07-configuration-and-secrets.md
+           196 engineering-standard/08-d
+      …
+      (829 more lines)
+
+I’m using Rig’s requirements skill to frame the adoption plan. The standard already gives us an important boundary: record a failing baseline, keep unrelated repairs separate, and preserve existing controls. Its storage and deployment defaults also need adapting to Rig’s agreed rules before we make them enforceable.
+
+    Bash:
+        cat .agents/skills/rig-grilling/SKILL.md rig/corpus/rules/rig.md engineering-standard/01-agent-operating-protocol.md engineering-standard/03-challenge-before-building.md engineering-standard/14-git-branches-and-pull-requests.md
+    ↳ ---
+      name: rig-grilling
+      status: ready
+      description: Establish business intent, acceptance criteria, and the testing infrastructure that checks them, then freeze that oracle under one signature before implementation.
+      family: requirements
+      tool: host-agent
+      capability: requirements.intent-discovery
+      guarantees:
+        - Establishes business intent and acceptance criteria before any code is written.
+        - Freezes the agreed oracle under one signature.
+      …
+      (466 more lines)
+
+    Bash:
+        cat engineering-standard/02-communication-and-reporting.md engineering-standard/04-planning-and-scoping.md engineering-standard/05-code-quality.md engineering-standard/06-architecture-and-boundaries.md engineering-standard/07-configuration-and-secrets.md
+    ↳ # 02 · Communication and reporting
+      
+      Agents report to people who make decisions: founders, executives, product owners, tech leads. They read
+      the last message, often on a phone, often between meetings. Every report is written for that reader.
+      
+      ---
+      
+      ## 1. Write for a decision-maker
+      
+      ### 1.1 Lead with the outcome
+      …
+      (716 more lines)
+
+    Bash:
+        cat engineering-standard/08-data-quality.md engineering-standard/09-databases-migrations-data-operations.md engineering-standard/10-testing.md engineering-standard/11-verification-and-review.md
+    ↳ # 08 · Data quality and data correctness
+      
+      The products this standard comes from exist to put numbers in front of people who act on them:
+      executives reading AWS spend, pricers quoting freight rates. A wrong number is worse than no number. This
+      document is the contract for every number the system produces.
+      
+      ---
+      
+      ## 1. Every metric has a written contract
+      
+      …
+      (671 more lines)
+
+    Bash:
+        cat engineering-standard/12-security.md engineering-standard/13-ai-and-agent-features.md engineering-standard/15-documentation.md engineering-standard/16-deployment-release-operations.md engineering-standard/17-frontend-and-ui.md
+    ↳ # 12 · Security
+      
+      Security rules for systems built by agents, and for agents themselves. Two threat models apply at once:
+      the product's normal attackers (other tenants, the internet, malicious files), and the agent's own
+      mistakes (misunderstood instructions, hallucinated commands, prompt injection through data).
+      
+      ---
+      
+      ## 1. Agents and the cloud
+      
+      …
+      (672 more lines)
+
+    Bash:
+        cat wiki/topics/agent-working-conventions.md wiki/topics/the-two-gates.md wiki/reasoning/2026-12-25-project-snapshot.md engineering-standard/templates/project-profile.yaml engineering-standard/checklists/pre-merge.md wiki/reasoning/README.md .agents/skills/wiki-maintenance/SKILL.md; wc -l rig/corpus/standards/ai-sdlc.md rig/corpus/standards/delivery-sop.md; git status --short
+    ↳ # Agent working conventions
+      
+      Rig's workflow lives in one canonical corpus. The installed repository's host
+      agent reads the onboarding instructions, inspects the repository, and proposes
+      the smallest useful set of capabilities to graft onto existing infrastructure.
+      Rig code does not infer which capabilities the repository needs.
+      [Product direction](../reasoning/2026-08-31-path-b-product-direction.md) ·
+      [onboarding flow](onboarding-flow.md)
+      
+      ## What it is
+      …
+      (645 more lines)
+
+My recommendation is to apply the standard to development now and make stabilization the next workstream. Before feature work resumes, we should reproduce the failing baseline, restore the missing design record, and establish a green integration point. The harness can then adopt the same rules in small, tested changes, reusing Rig’s existing checks where they fit.
+
+    Bash:
+        cat rig/corpus/standards/ai-sdlc.md rig/corpus/standards/delivery-sop.md; rg -n '"(test|check|lint|format)[^" ]*"|harness|drift|standard|rule-cop|secret' package.json scripts/check-rule-copies.js scripts/check-standards.js; git log -1 --format='%h %ad %s' --date=iso-strict; git diff --stat
+    ↳ # AI development standards
+      
+      Take an item from intent to delivery with observable evidence. Completion means
+      the fix has a passing proving test, docs match behavior, trackers reflect the
+      actual delivered state, and an independent reviewer checked the candidate.
+      
+      ## Enforced when the check ships
+      
+      - **A proving test actually runs and passes.** Use the shipped
+        `verifyTestEvidence(target, {file, title})` checker in
+      …
+      (107 more lines)
+
+    Bash: node scripts/check-wiki-budget.js
+    ↳ wiki budget: within caps and waivers
+      
+
+    Bash:
+        head -12 wiki/index/decisions.md; test -e wiki/reasoning/2026-12-25-engineering-standard-owner-request.md && echo trace-exists
+    ↳ # Decision index
+      
+      Rulings across four ID schemes.
+      
+      | Scheme | Count | What it is | Defined in |
+      |---|---|---|---|
+      | `G#` | 16 | Foundational grilling — what Rig is and how it is built. | [`sources/logs/grill-decisions.md`](../sources/logs/grill-decisions.md) |
+      | `GA-#` | 87 | Advanced grilling — the business intent behind Gate 1. | [`sources/logs/advanced-grilling.md`](../sources/logs/advanced-grilling.md), later intent-owner traces |
+      | `D#` | 28 | Gate 1 revisions — rulings that changed owner-a
+      …
+      (3 more lines)
+
+    Edit: /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+
+    Write:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-engineering-standard-owner-request.md
+    ↳ add /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-engineering-standard-owner-request.md
+
+    Edit:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+
+    Bash: node scripts/build-wiki-index.js
+    ↳ 
+
+    Bash: node scripts/check-wiki-budget.js; git status --short
+    ↳   waiver-exceeded index-rows wiki/index/decisions.md: 320 (limit 315)
+      
+      1 wiki budget failure(s). See wiki/budget.json for the caps.
+      ?? engineering-standard/
+      
+
+    Edit: /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+
+    Bash: node scripts/build-wiki-index.js
+    ↳ 
+
+    Bash: node scripts/check-wiki-budget.js
+    ↳ wiki budget: within caps and waivers
+      
+
+**Apply the standards immediately, and use them to guide the cleanup.** Clearing every issue first would postpone the discipline you want. Trying to retrofit the entire project at once would create another large, difficult change.
+
+I recommend this sequence.
+
+1. **Make the standard the working rule now.**
+
+   Every new change—including repairs—must have a clear scope, meaningful tests, evidence from commands actually run, updated documentation, and independent review where required. Existing failures must be reported honestly. No disabling checks, weakening assertions, or presenting partial verification as completion.
+
+   This takes effect as a development practice immediately. Automated enforcement becomes effective only when its checks are installed, tested, and actually run.
+
+2. **Make stabilization the next development milestone.**
+
+   The earlier snapshot found failing checks in both QA and the rebuild candidate, plus an incomplete local design record. Reproduce those failures on the exact relevant commits before deciding what needs fixing; historical failure counts are not a fresh diagnosis.
+
+   Then group failures by shared cause and repair them in bounded changes. Restore the authoritative design record before further work depends on it. Keep unrelated features out of these repairs.
+
+   **The milestone is a trustworthy, green integration point—not closing every open issue.** Planned capabilities can remain in the backlog. Failures affecting existing promises, safety, installation, or release checks must be resolved before delivery.
+
+3. **Turn the standard into tested harness behavior in small increments.**
+
+   For each requirement, record:
+
+   | Question | Required answer |
+   |---|---|
+   | Does it apply to Rig? | Applicable, adapted, or inapplicable—with a reason |
+   | Does Rig already cover it? | The existing rule and runnable check |
+   | What is missing? | A specific implementation task |
+   | What proves compliance? | An observable acceptance test |
+
+   Reuse existing controls. Add missing checks alongside the relevant repair or feature. Avoid duplicating Rig’s routing, review, approval, and evidence machinery.
+
+4. **Resume feature expansion once that foundation is dependable.**
+
+   New work then proceeds under the standard, with known gaps explicitly tracked. Passing focused tests supports development; the full required gate must still pass before pushing or delivery.
+
+There are several adaptations we should make explicitly:
+
+- **Rig’s shipped harness stays version-controlled.** The standard’s local-only agent-kit default suits ordinary product repositories; Rig’s central corpus is itself the product.
+- **Code shows actual behavior; the approved contract defines required behavior.** A disagreement can reveal a code defect. It does not authorize an agent to rewrite protected acceptance tests.
+- **Keep the agreed automated release checks and human approval boundaries.** Do not add a separate manual installation gate.
+- **Apply relevant requirements without importing unrelated infrastructure.** Database, cloud, dashboard, or model-gateway templates should not cause us to build systems Rig does not need.
+
+This gives you two connected outcomes: **Rig development follows the standard now; the delivered harness gains demonstrable compliance through reviewed, tested changes.**
+
+The next concrete deliverable should be a Rig-specific adoption map and an ordered stabilization plan, with a test and completion condition for each task. I’ve recorded your immediate-adoption requirement. This was an advisory pass; I have not installed enforcement or rerun the failing suites.
+
+## User
+
+/compact
+
+## Assistant
+
+[System: Compacted from 93,706 to 24,723 tokens]
+
+## User
+
+Next, I want you to figure out which branch we should be working on from all the branches, and the step-by-step procedure for me on how I proceed.
+For now, I think, from what I understand, it is:
+1. Make the standard working rule now.
+2. Make stabilization the next development milestone turn.
+3. Turn the standard into a tested harness behavior in small increments.
+Till point number 3, I want to implement now. On what branch do I work now? Where does that point it, and how do we get that to QA/prod so that that is the standard? From QA/prod, we can start making out feature branches.
+
+## Assistant
+
+I’ll check the branch relationships and current gates, then recommend where to put the standards work and how to move it through QA to production. I’ll distinguish that work from the unfinished rebuild so the promotion path is clear.
+
+    Bash:
+        pwd; cat rig/corpus/routing.md; sed -n '1,210p' CLAUDE.md; cat wiki/agent-primer.md
+    ↳ /Users/winmore/conductor/workspaces/rig-v0.1/cancun
+      # Rig Router
+      
+      Read this file before acting. Apply `.rig/rules/rig.md` to every coding task
+      and `.rig/rules/communication.md` to every message you send the user, then
+      choose the smallest set of skills whose trigger matches the work. (Working in
+      the Rig source repo, before an install has created `.rig/`? Read the originals
+      at `rig/corpus/rules/rig.md` and `rig/corpus/rules/communication.md`.) Read
+      each chosen skill completely before proceeding, e
+      …
+      (332 more lines)
+
+    Bash:
+        cat .agents/skills/rig-router/SKILL.md .agents/skills/rig-grilling/SKILL.md; cat rig/corpus/rules/communication.md; cat wiki/Home.md wiki/status.md wiki/index/quick-reference.md; cat wiki/topics/the-overhaul.md wiki/topics/agent-working-conventions.md wiki/topics/the-two-gates.md; cat wiki/reasoning/README.md
+    ↳ ---
+      name: rig-router
+      status: ready
+      description: Route Rig requests to the smallest matching Rig skill.
+      family: implementation-and-orchestration
+      tool: host-agent
+      capability: implementation-and-orchestration.workflow-routing
+      guarantees:
+        - Routes a task to a named skill listed in the repository's Rig routing table.
+        - Preserves the repository's settled product decisions and task boundaries.
+      …
+      (949 more lines)
+
+The branch choice affects how much unfinished work this milestone inherits. I’m checking whether standards and stabilization can go directly into QA, while keeping the larger rebuild as a separate follow-up.
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":188}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/188","number":188,"state":"open","merged":false,"mergeable":true,"draft":false,"body":"## Summary\n- Add `docs/open-source-standards.md` as the contribution policy: MIT grant, licence screen, source-level inheritance, and project governance.\n- Expand `CONTRIBUTING.md` with the required path for every issue: take a branch from `qa-prod`, merge it back into `qa-prod`, then resolv
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":163}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/163","number":163,"state":"open","merged":false,"mergeable":true,"draft":true,"body":"## What changed\n\n`CLAUDE.md` now treats the rebuild as governed by `wiki/specs/rebuild/design.md` (north star 29) and drops the superseded 90-day audience / fork-dont-invent / composition bullets. `.gitignore` excludes `fork/` so unzipped vendor harnesses stay local.\n\n## Why\n\nThe rebuild 
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":189}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/189","number":189,"state":"open","merged":false,"mergeable":true,"draft":false,"body":"## What changed\n\nWave 1 ships a locked upstream snapshot, removes fetch-at-setup, and adds retirement tracking, baseline policy/strength checks, portable profile home support, Harbor benchmark tasks, and pinned Linux CI.\n\n## Why\n\nThe rebuild contract delivers setup from bundled bytes ins
+      …
+      (truncated)
+
+    Bash:
+        cat rig/corpus/standards/change-management.md; cat wiki/topics/distribution-and-release.md; cat engineering-standard/14-git-and-collaboration.md
+    ↳ # Change management — the deployment policy
+      
+      One fixed sequence takes a change from a green test run to a published
+      release. The steps are ordered, no step may be skipped or reordered, and
+      evidence from one set of bytes never counts for another. This is the policy the
+      owner should never have to restate: if a release is in motion, this document is
+      the checklist.
+      
+      It sits on top of the delivery SOP (`delivery-sop.md`, how the work gets done)
+      and the AI development standards (`ai-sdlc.md`, what cou
+      …
+      (271 more lines)
+
+    Bash:
+        git fetch origin --prune; git status --short --branch; git for-each-ref --format='%(refname:short) %(objectname:short) %(committerdate:iso8601)' refs/remotes/origin; git worktree list
+    ↳ ## cancun/1fax4
+      ?? engineering-standard/
+      origin ebb37eca 2026-10-24 01:12:52 +0530
+      origin/RIG-151-router-hygiene f7193937 2026-08-31 07:37:54 +0530
+      origin/RIG-wiki-budget-gate 87b59ed2 2026-09-06 14:06:47 +0530
+      origin/generated-wiki-index-and-process-doctrine e0378cba 2026-08-30 13:57:00 +0530
+      origin/prod ebb37eca 2026-10-24 01:12:52 +0530
+      origin/qa-prod d17c40b6 2026-10-28 15:10:22 +0530
+      origin/qa-prod-finishing-up e0563b98 2026-08-30 15:56:07 +0530
+      origin/rebuild-wave-one-implementation 7515f3
+      …
+      (24 more lines)
+
+    mcp__codex_apps__github.fetch_commit_workflow_runs:
+        {"repo_full_name":"qaynel/Rig","commit_sha":"970023ec82724e60b001cbb7471607addf52bf88"}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"workflow_runs":[{"id":41273134817,"name":"AI-SDLC acceptance (advisory)","status":"completed","conclusion":"failure","run_number":55,"jobs_url":"https://api.github.com/repos/qaynel/Rig/actions/runs/41273134817/jobs","logs_url":"https://api.github.com/repos/qaynel/Rig/actions/runs/41273134817/logs","workflow_id":395074512},{"id":41273134814,"name":"browse-process-cleanup","status":"completed","conclusion":"success","run
+      …
+      (truncated)
+
+    mcp__codex_apps__github.fetch_commit_workflow_runs:
+        {"repo_full_name":"qaynel/Rig","commit_sha":"7515f3c567d833c0b99cbdef000d6534b44d0f96"}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"workflow_runs":[{"id":41277906347,"name":"browse-process-cleanup","status":"completed","conclusion":"success","run_number":105,"jobs_url":"https://api.github.com/repos/qaynel/Rig/actions/runs/41277906347/jobs","logs_url":"https://api.github.com/repos/qaynel/Rig/actions/runs/41277906347/logs","workflow_id":387169101},{"id":41277906358,"name":"AI-SDLC acceptance (advisory)","status":"completed","conclusion":"success","ru
+      …
+      (truncated)
+
+    mcp__codex_apps__github.fetch_issue: {"repository_full_name":"qaynel/Rig","issue_number":190}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"issue":{"id":6163144429,"url":"https://github.com/qaynel/Rig/issues/190","title":"health: d17c40b6d6856a52d2d7fb5c58949658b862d1e4","issue_number":190,"body":"<!-- rig-health sha=d17c40b6d6856a52d2d7fb5c58949658b862d1e4 -->\n\nHealth workflow result: **failure**.\n\n- Commit: `d17c40b6d6856a52d2d7fb5c58949658b862d1e4`\n- Run: [50798465038](https://github.com/qaynel/Rig/actions/runs/50798465038)\n","state":"open","user"
+      …
+      (truncated)
+
+    Bash:
+        cat .github/workflows/release-eligibility.yml; cat rig/corpus/standards/delivery-sop.md; cat .agents/skills/rig-product-design/SKILL.md
+    ↳ name: exact-qa-release-eligibility
+      on:
+        workflow_dispatch:
+          inputs:
+            sha:
+              description: 'Exact QA commit to prove (must equal current qa-prod head)'
+              required: true
+              type: string
+            receipt:
+              description: 'Review receipt JSON for this exact commit (contents of the file review-receipt.js wrote)'
+      …
+      (228 more lines)
+
+    Bash:
+        git log --graph --oneline --decorate --all -45; git log --oneline origin/qa-prod..origin/rebuild-wave-one-implementation; git rev-list --left-right --count origin/qa-prod...origin/prod; git log -4 --oneline closed-loop-ledger-tranche1; rg --files engineering-standard | head -40; cat wiki/reasoning/2026-12-25-engineering-standard-owner-request.md; cat wiki/reasoning/README.md
+    ↳ * 12551ba5 checkpoint:session-091e84d1-dd92-41db-8fb5-c4ec5e672ac2-turn-026e668e-5451-4ecf-ab36-060316a2915e-start head ebb37eca9215560d29e4fde18aa0a2f66ad0096e index-tree d549c74bb7d9dab14b20e36f6be47c046d2103d3 worktree-tree c3d03383fc06f16e8e3c927c7092fcf966c67549 created 2026-12-25T13:36:10Z
+      * f3693313 checkpoint:session-091e84d1-dd92-41db-8fb5-c4ec5e672ac2-turn-a39e3dbc-a8ca-4cea-9323-d47f5a8b6df2-end head ebb37eca9215560d29e4fde18aa0a2f66ad0096e index-tree d549c74bb7d9dab14b20e36f6be47c046
+      …
+      (212 more lines)
+
+    Bash:
+        cat engineering-standard/14-git-branches-and-pull-requests.md; cat engineering-standard/01-agent-operating-protocol.md; cat engineering-standard/18-agent-harness.md; cat .agents/skills/wiki-maintenance/SKILL.md; git log --oneline --branches --remotes --max-count=18; git rev-list --left-right --count origin/prod...origin/qa-prod; git merge-base origin/qa-prod closed-loop-ledger-tranche1; git log --format='%h %cs %s' -1 closed-loop-ledger-tranche1; sed -n '1,155p' wiki/topics/agent-working-convent
+        …
+        (truncated)
+    ↳ # 14 · Git, branches and pull requests
+      
+      The shipping workflow is fixed so that every change is reviewable, revertible and traceable to a goal.
+      Agents follow it literally; the git-flow hook blocks the common ways to break it.
+      
+      ---
+      
+      ## 1. Branch shape
+      
+      ```
+      …
+      (807 more lines)
+
+    Bash:
+        git log --graph --oneline --decorate origin/prod origin/qa-prod origin/vaibhav-kodiyan/rebuild-application-brainstorm origin/rebuild-wave-one-implementation origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene -22; git log --left-right --oneline origin/prod...origin/qa-prod; git diff --stat origin/prod origin/qa-prod; git show origin/qa-prod:.github/workflows/release-eligibility.yml; git show origin/qa-prod:CONTRIBUTING.md | head -95; git show origin/vaibhav-kodiyan/oss-standards-and-issue-hyg
+        …
+        (truncated)
+    ↳ * 7515f3c5 (origin/rebuild-wave-one-implementation, rebuild-wave-one-implementation) Give catalogue shards 20 minutes: the Linux container pushes them past 10.
+      * 23cc1078 Fix CI test job: keep safe.directory under hermetic git env; copy secret-placeholders into publisher fixture.
+      * 5039de02 Include secret placeholders in the policy implementation digest.
+      * 174e62d4 Tighten PIT class targeting and pin installed placeholder secret checks.
+      * 69fb9083 Ship rebuild Wave 1: pin bundled upstreams and d
+      …
+      (414 more lines)
+
+I recommend starting from `origin/qa-prod`. It contains the latest merged harness work, but its health check is failing, so baseline repair comes first. The rebuild and open-source-policy branches can stay separate until reviewed changes are ready to join QA.
+
+That gives this milestone a clear route: restore a green baseline, add tested standards behavior, merge into QA, then promote the exact QA candidate using the existing release checks.
+
+    Read:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.agents/skills/wiki-maintenance/SKILL.md
+    ↳ ---
+      name: wiki-maintenance
+      description: Run after a major release (or on a schedule) to keep wiki/ synced with the branch and its context cost bounded — lifecycle sweep, hub sync, reindex, archive, and the one-time context-management infrastructure. Authoring-time only; not part of the installed payload.
+      ---
+      
+      # Wiki maintenance (post-release routine)
+      
+      Keeps the project wiki synced with the branch and its read cost bounded.
+      Steps 1–3 recur every release; steps 0 and 4–7 are one-time infrastructur
+      …
+      (188 more lines)
+
+    Bash:
+        sed -n '1,100p' .github/workflows/test.yml; git show origin/qa-prod:rig/corpus/standards/change-management.md | sed -n '88,175p'; git diff --quiet 64e9a797 origin/prod; git status --short --branch
+    ↳ name: test
+      
+      # Runs on every branch deliberately. This repository is public, and the secret
+      # hygiene guard in `npm test` is only a guard on the branches it actually runs
+      # on. The previous filter named `main`, a branch that does not exist here — the
+      # default is `prod` — so pushing any working branch ran no checks at all.
+      on:
+        push:
+          branches: ['**']
+          tags: ['v*']
+      …
+      (134 more lines)
+
+    Edit: /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/index/decisions.md
+
+    Write:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-engineering-standard-branch-route.md
+    ↳ add /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-engineering-standard-branch-route.md
+
+    Edit:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+
+    Bash:
+        node scripts/build-wiki-index.js; node scripts/check-wiki-budget.js; git status --short --branch
+    ↳ wiki budget: within caps and waivers
+      ## cancun/1fax4
+      ?? engineering-standard/
+      
+
+**Start a new `feat/engineering-standard` branch from `origin/qa-prod`.** Use it to deliver your three steps, then merge it into QA and promote the verified QA candidate to production.
+
+`qa-prod` is the integration branch; `prod` is the released branch.
+
+| Existing branch | Role now |
+|---|---|
+| `qa-prod` | Starting point: contains the latest merged harness work, but needs stabilization. |
+| `prod` | Keep as the released baseline until QA passes promotion checks. |
+| Rebuild branches | Preserve separately. Their unfinished changes would make standards adoption much larger. |
+| Open-source-policy branch | Review useful overlap with the standard without importing the whole branch automatically. |
+
+Your current `cancun/1fax4` branch starts from production, so I would leave it unchanged and create the new branch:
+
+```sh
+git fetch origin --prune
+git switch -c feat/engineering-standard origin/qa-prod
+```
+
+The procedure I recommend is:
+
+1. **Make the standard the working rule immediately.**  
+   Prepare a Rig-specific adoption map: each requirement, whether it applies, what already satisfies it, what needs adaptation, and how compliance will be demonstrated. Preserve Rig’s central corpus, protected acceptance tests and existing release policy. Written rules take effect immediately; automated enforcement is claimed only after it is tested.
+
+2. **Make baseline repair the first implementation change.**  
+   Reproduce QA’s [reported health failure](https://github.com/qaynel/Rig/issues/190) against its exact commit and supported environment. Separate code defects from runner or dependency problems, then fix root causes in bounded changes. Keep this repair distinct from new standards behavior. Complete the necessary repairs locally before pushing; do not merge or push known-red intermediate work.
+
+3. **Agree the acceptance checks and technical plan for harness adoption.**  
+   Define what the harness must actually do, including what it must reject. Prepare any required acceptance-contract amendment for your signature before implementing the new behavior. Existing protected tests remain intact.
+
+4. **Implement the standard in small, tested increments.**  
+   Create a work branch from `feat/engineering-standard` for each coherent change, and merge it back after verification. Suggested order:
+   
+   - Accurate startup instructions, project commands and task routing.
+   - Verification and evidence reporting using existing checks.
+   - Missing deterministic guards, with tests proving they catch violations.
+   - Installation and upgrade behavior that carries the standard into user repositories while preserving their instructions.
+
+   Each increment includes its tests and documentation. Human review obligations and unavailable hook capabilities remain explicitly identified.
+
+5. **Merge the completed milestone into `qa-prod`.**  
+   Require the full `npm test` gate, independent review and green required checks on the final candidate. Completion means the applicable standard has a clear, verified disposition—not merely that its documents have been copied.
+
+6. **Promote QA to production through the existing release process.**  
+   Freeze the resulting QA commit. Obtain fresh review evidence, automated health results and real-download clean-install results for that exact candidate. You control the final production merge. Any candidate change requires renewed evidence; publication then gets its separate tagged-download verification.
+
+The branch flow is:
+
+```text
+origin/qa-prod
+    └─ feat/engineering-standard
+           └─ small work branches → reviewed merges back
+    ← completed standards milestone
+    → exact-candidate release checks
+    → prod
+```
+
+**After this ships, create future feature branches from updated `origin/qa-prod`.** Bring that updated QA baseline into the existing rebuild branches through reviewed merges and rerun their checks. Their work stays preserved.
+
+I verified the branch relationships and recorded this procedure. No branches have been switched, and no new harness enforcement has been implemented yet.
+
+## User
+
+/compact
+
+## Assistant
+
+[System: Compacted from 84,957 to 25,983 tokens]
+
+## User
+
+Didn't we? Wasn't there already a bunch of feature branches that existed where work is still in progress? What about those branches? Can you tell me about those branches? How do I manage those branches, which are actively stale and have been merged into QA/prod?
+
+## Assistant
+
+I’ll check which branches still have work outside QA and prod, which are already integrated, and how to handle each alongside the standards milestone.
+
+    Bash:
+        "cat rig/corpus/routing.md
+        sed -n '1,170p' CLAUDE.md
+        cat wiki/agent-primer.md"
+    ↳ # Rig Router
+      
+      Read this file before acting. Apply `.rig/rules/rig.md` to every coding task
+      and `.rig/rules/communication.md` to every message you send the user, then
+      choose the smallest set of skills whose trigger matches the work. (Working in
+      the Rig source repo, before an install has created `.rig/`? Read the originals
+      at `rig/corpus/rules/rig.md` and `rig/corpus/rules/communication.md`.) Read
+      each chosen skill completely before proceeding, except on the lightweight path
+      below.
+      
+      …
+      (331 more lines)
+
+    Bash:
+        'cat .agents/skills/rig-router/SKILL.md
+        cat rig/corpus/rules/communication.md
+        cat wiki/Home.md
+        cat wiki/status.md
+        cat wiki/index/quick-reference.md
+        cat wiki/topics/agent-working-conventions.md
+        cat wiki/reasoning/2026-12-25-engineering-standard-branch-route.md'
+    ↳ ---
+      name: rig-router
+      status: ready
+      description: Route Rig requests to the smallest matching Rig skill.
+      family: implementation-and-orchestration
+      tool: host-agent
+      capability: implementation-and-orchestration.workflow-routing
+      guarantees:
+        - Routes a task to a named skill listed in the repository's Rig routing table.
+        - Preserves the repository's settled product decisions and task boundaries.
+      …
+      (676 more lines)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":189}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/189","number":189,"state":"open","merged":false,"mergeable":true,"draft":false,"body":"## What changed\n\nWave 1 ships a locked upstream snapshot, removes fetch-at-setup, and adds retirement tracking, baseline policy/strength checks, portable profile home support, Harbor benchmark tasks, and pinned Linux CI.\n\n## Why\n\nThe rebuild contract delivers setup from bundled bytes ins
+      …
+      (truncated)
+
+    Bash:
+        git fetch origin --prune
+         git for-each-ref --sort=-committerdate --format='%(refname:short)|%(objectname:short)|%(committerdate:iso8601)|%(upstream:short)' refs/heads refs/remotes/origin
+         git status --short --branch
+    ↳ rebuild-wave-one-implementation|7515f3c5|2026-11-01 11:11:26 +0530|origin/rebuild-wave-one-implementation
+      origin/rebuild-wave-one-implementation|7515f3c5|2026-11-01 11:11:26 +0530|
+      vaibhav-kodiyan/oss-standards-and-issue-hygiene|970023ec|2026-11-01 09:56:45 +0530|origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene
+      origin/vaibhav-kodiyan/oss-standards-and-issue-hygiene|970023ec|2026-11-01 09:56:45 +0530|
+      origin/vaibhav-kodiyan/rebuild-application-brainstorm|8720def2|2026-10-31 22:58:42 +0530|
+      
+      …
+      (88 more lines)
+
+    mcp__codex_apps__github.search_prs: {"query":"repo:qaynel/Rig is:pr is:open","per_page":100}
+    ↳ {"content":[{"type":"text","text":"InvalidActionArgumentsError: Invalid action arguments"}],"structuredContent":{"error":"InvalidActionArgumentsError: Invalid action arguments","error_code":"INVALID_ARGUMENT","error_data":{"type":"invalid_action_arguments","code":"invalid_action_arguments","reason":"argument_binding","failure_stage":"argument_binding"}},"meta":null}
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        
+        def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+        def ancestor(a,b): return subprocess.run(['git','merge-base','--is-ancestor',a,b],capture_output=True).returncode==0
+        refs=git('for-each-ref','--format=%(refname:short)','refs/heads','refs/remotes/origin').splitlines()
+        rows=[]
+        for ref in refs:
+         if ref=='origin': continue
+         rows.append({'branch':ref,'qa_ancestor':ancestor(ref,'origin/qa-prod'),'prod_ancestor':ancestor(ref,'origin
+        …
+        (2 more lines)
+    ↳ [
+        {
+          "branch": "RIG-151-router-hygiene",
+          "qa_ancestor": false,
+          "prod_ancestor": false,
+          "qa_unique": 3,
+          "prod_unique": 3
+        },
+        {
+          "branch": "RIG-wiki-budget-gate",
+      …
+      (651 more lines)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":158}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/158","number":158,"state":"closed","merged":true,"mergeable":false,"draft":false,"body":"## Summary\n- Brings `wiki-status-ticket-verification` (ticket-board sweep and GitHub issue sync recorded in `wiki/status.md`) into `vaibhav-kodiyan/untrack-wiki-traceability-gate1-prep`.\n- Intended as a merge step before landing the untrack-wiki + AI-SDLC traceability / Gate 1 preparation 
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":159}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/159","number":159,"state":"closed","merged":true,"mergeable":false,"draft":false,"body":"## Summary\n\n- Implements the full AI-SDLC harness (WP01-WP10): 84 requirements, 84 acceptance criteria, 84 proving tests, 30 fixtures, 20 journeys, 11 packages — traceability graph complete\n- Adds configurable user sign-off (cryptographic / platform / acknowledgement); platform mode fails
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":157}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/157","number":157,"state":"closed","merged":true,"mergeable":false,"draft":false,"body":"## Summary\n\nPromotes the v6.0.0 QA closeout from `qa-prod` onto `prod`.\n\n- QA merge is `0256c663` (PR #153). This branch then merges `prod` at `683fbc00` and records the issue attachment at `42e875df`.\n- `prod` and `qa-prod` diverged by three commits. The Gate 1 fingerprint pin was alre
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":167}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/167","number":167,"state":"closed","merged":true,"mergeable":false,"draft":false,"body":"## Tracking\n\nResolves #170. Stage 0 / Wave 0 is complete; this merged pull request is the close-out.\n\n## Summary\n- Lands rebuild Wave 0: deterministic upstream inventory, an isolated evaluation lane, and an owner-authorised 127-row requirement/criterion/proving-test contract. Signed 6.0
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":163}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/163","number":163,"state":"open","merged":false,"mergeable":true,"draft":true,"body":"## What changed\n\n`CLAUDE.md` now treats the rebuild as governed by `wiki/specs/rebuild/design.md` (north star 29) and drops the superseded 90-day audience / fork-dont-invent / composition bullets. `.gitignore` excludes `fork/` so unzipped vendor harnesses stay local.\n\n## Why\n\nThe rebuild 
+      …
+      (truncated)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":188}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/188","number":188,"state":"open","merged":false,"mergeable":true,"draft":false,"body":"## Summary\n- Add `docs/open-source-standards.md` as the contribution policy: MIT grant, licence screen, source-level inheritance, and project governance.\n- Expand `CONTRIBUTING.md` with the required path for every issue: take a branch from `qa-prod`, merge it back into `qa-prod`, then resolv
+      …
+      (truncated)
+
+    Bash:
+        gh pr list --repo qaynel/Rig --state all --limit 250 --json number,title,state,isDraft,headRefName,baseRefName,mergedAt,url,updatedAt
+    ↳ [{"baseRefName":"vaibhav-kodiyan/rebuild-application-brainstorm","headRefName":"rebuild-wave-one-implementation","isDraft":false,"mergedAt":null,"number":189,"state":"OPEN","title":"Implement rebuild Wave 1: bundled upstreams and policy checks","updatedAt":"2026-11-01T05:41:29Z","url":"https://github.com/qaynel/Rig/pull/189"},{"baseRefName":"qa-prod","headRefName":"vaibhav-kodiyan/oss-standards-and-issue-hygiene","isDraft":false,"mergedAt":null,"number":188,"state":"OPEN","title":"Document open-
+      …
+      (truncated)
+
+Yes—there are three open development PRs, including a rebuild branch stacked on another rebuild branch. There are also many older branches whose PRs were merged. Some used squash merges, so Git can still show “unmerged” commits even though the work landed. I’m checking those cases before recommending cleanup.
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        
+        def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+        prs=json.loads(subprocess.check_output(['gh','pr','list','--repo','qaynel/Rig','--state','all','--limit','250','--json','number,title,state,headRefName,baseRefName,url,mergedAt'],text=True))
+        refs=git('for-each-ref','--format=%(refname:short)','refs/remotes/origin').splitlines()
+        for ref in refs:
+         if ref in ['origin','origin/prod','origin/qa-prod']: continue
+         name=ref.removepref
+        …
+        (7 more lines)
+    ↳ RIG-151-router-hygiene | 135 MERGED -> qa-prod
+      RIG-wiki-budget-gate | 149 MERGED -> path-b-adaptive-onboarding-oracle; 148 MERGED -> qa-prod; 147 CLOSED -> prod
+      generated-wiki-index-and-process-doctrine | 118 MERGED -> qa-prod
+      qa-prod-finishing-up | 120 MERGED -> qa-prod; 27 MERGED -> qa-prod
+      rebuild-wave-one-implementation | 189 OPEN -> vaibhav-kodiyan/rebuild-application-brainstorm
+      rig-148-gitignore-ensure-line | 137 MERGED -> qa-prod
+      rig-149-native-router-name | 132 MERGED -> qa-prod
+      rig-150-
+      …
+      (64 more lines)
+
+    Bash:
+        'cat wiki/reasoning/README.md
+        cat .agents/skills/wiki-maintenance/SKILL.md
+        cat wiki/topics/agent-working-conventions.md'
+    ↳ # Reasoning traces
+      
+      Where new thinking lands. This is the intake for everything the project reasons
+      out from here on: grilling answers, design arguments, review responses, decisions
+      made in chat, notes written on the way to a decision.
+      
+      Before you file one, you have already read `wiki/agent-primer.md` — that page
+      is the single mandated read that points at `Home.md`, `status.md`, and the
+      hubs and indexes the task's routing decision needs, in the order to read
+      them.
+      …
+      (397 more lines)
+
+    mcp__codex_apps__github.get_pr_info: {"repository_full_name":"qaynel/Rig","pr_number":140}
+    ↳ {"content":[{"type":"text","text":"Action completed."}],"structuredContent":{"url":"https://github.com/qaynel/Rig/pull/140","number":140,"state":"closed","merged":true,"mergeable":false,"draft":false,"body":"AT-HOME-1 needs rig-mcp/node_modules before the oracle runs; move the CI-only npm ci into package.json pretest and lock the guard structurally so the hidden ambient dependency cannot return.","title":"Bootstrap rig-mcp deps in root pretest so fresh-checkout npm test passes (RIG-154)","base":
+      …
+      (truncated)
+
+    Bash:
+        git diff --stat origin/qa-prod...vaibhav-kodiyan/untrack-wiki-traceability-gate1-prep
+         git diff --name-only origin/qa-prod...wiki-status-ticket-verification
+         git cherry origin/qa-prod origin/rig-154-fresh-checkout-bootstrap
+         git diff --stat origin/qa-prod origin/vaibhav-kodiyan/rebuild-application-brainstorm
+         git worktree list --porcelain
+    ↳  .github/workflows/test.yml     | 10 ++++++----
+       tests/release-blockers.test.js | 26 ++++++++++++++++++++++++++
+       2 files changed, 32 insertions(+), 4 deletions(-)
+      .agents/rules/rig.md
+      .clinerules/rig.md
+      .cursor/rules/rig.mdc
+      .github/copilot-instructions.md
+      .github/workflows/gate1-pin.yml
+      .github/workflows/health.yml
+      .github/workflows/test.yml
+      …
+      (684 more lines)
+
+    Bash:
+        mkdir -p .context/tmp
+        python3 - <<'PY'
+        import subprocess,json,csv,pathlib
+        
+        def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+        def ancestor(a,b): return subprocess.run(['git','merge-base','--is-ancestor',a,b],capture_output=True).returncode==0
+        prs=json.loads(subprocess.check_output(['gh','pr','list','--repo','qaynel/Rig','--state','all','--limit','250','--json','number,title,state,headRefName,baseRefName,url,mergedAt'],text=True))
+        refs=git('for-each-ref','--format=%(r
+        …
+        (17 more lines)
+    ↳ {
+        "local_branches": 71,
+        "remote_branches": 23,
+        "open_prs": [
+          {
+            "number": 189,
+            "headRefName": "rebuild-wave-one-implementation",
+            "baseRefName": "vaibhav-kodiyan/rebuild-application-brainstorm",
+            "url": "https://github.com/qaynel/Rig/pull/189"
+          },
+      …
+      (16 more lines)
+
+Two cases are now confirmed: the old AI-SDLC branch has exactly the same files as current QA, while the completed rebuild contract matches its rebuild parent but has never reached QA. The unfinished rebuild work should stay together; it doesn’t need to be merged into the standards milestone.
+
+    Bash:
+        python3 - <<'PY'
+        import subprocess,json
+        for n in [163,188,189]:
+         p=subprocess.run(['gh','pr','checks',str(n),'--repo','qaynel/Rig','--json','name,state,bucket,link'],capture_output=True,text=True)
+         try:
+          checks=json.loads(p.stdout)
+          print(json.dumps({'pr':n,'failed':[x for x in checks if x['bucket']=='fail'],'pending':[x for x in checks if x['bucket']=='pending'],'total':len(checks)}))
+         except ValueError:print(n,p.stderr)
+        PY
+    ↳ {"pr": 163, "failed": [{"bucket": "fail", "link": "https://github.com/qaynel/Rig/actions/runs/41224718818/job/124606373033", "name": "catalogue-tests (5)", "state": "FAILURE"}, {"bucket": "fail", "link": "https://github.com/qaynel/Rig/actions/runs/41224718818/job/124606372916", "name": "test", "state": "FAILURE"}, {"bucket": "fail", "link": "https://github.com/qaynel/Rig/actions/runs/41224718767/job/124606372565", "name": "archive", "state": "FAILURE"}, {"bucket": "fail", "link": "https://github
+      …
+      (truncated)
+
+    Bash:
+        test -f wiki/reasoning/2026-12-25-existing-branch-disposition.md && wc -l wiki/reasoning/2026-12-25-existing-branch-disposition.md
+    ↳ 
+
+    Write:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-existing-branch-disposition.md
+    ↳ add /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/reasoning/2026-12-25-existing-branch-disposition.md
+
+    Edit:
+        /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+    ↳ update /Users/winmore/conductor/workspaces/rig-v0.1/cancun/wiki/topics/agent-working-conventions.md
+
+    Bash:
+        node scripts/build-wiki-index.js
+        node scripts/check-wiki-budget.js
+        git status --short --branch
+    ↳ wiki budget: within caps and waivers
+      ## cancun/1fax4
+      ?? engineering-standard/
+      
+
+Yes. **The existing feature branches still matter.** My earlier recommendation should have explained how they fit around the standards milestone.
+
+I checked **71 local branches, 23 remote branches and all PR history**. There are three open development PRs; many other branches are historical leftovers.
+
+| Branch | Where its work stands | Recommended handling |
+|---|---|---|
+| `vaibhav-kodiyan/rebuild-application-brainstorm` | Rebuild planning and contract work. [Draft PR](https://github.com/qaynel/Rig/pull/163) targets QA. | Keep as the rebuild’s integration branch. |
+| `rebuild-wave-one-implementation` | Bundled upstreams, benchmark foundations and policy checks. [Open PR](https://github.com/qaynel/Rig/pull/189) targets the rebuild branch above. | Keep this dependency. Finish and verify it against its parent. |
+| `vaibhav-kodiyan/oss-standards-and-issue-hygiene` | Contribution policy and QA workflow. [Open PR](https://github.com/qaynel/Rig/pull/188) targets QA. | Keep; reconcile overlapping policy wording with the engineering standard. |
+| `vaibhav-kodiyan/ai-sdlc-harness` | [Merged into QA](https://github.com/qaynel/Rig/pull/159). Its files exactly match current QA. **Not promoted to prod.** | Stop developing on this completed branch; retire after checking for local files. Fix its behavior through new QA-based branches. |
+| `vaibhav-kodiyan/rebuild-wave-0-contract` | [Merged into the rebuild parent](https://github.com/qaynel/Rig/pull/167). Its files exactly match that parent. **Not in QA or prod.** | Completed child branch; retirement candidate. Preserve the parent. |
+
+**All three open PRs currently have failing checks.** Being conflict-free does not make them ready to merge.
+
+There are also older branches:
+
+- `universal-issues-closure`, `RIG-wiki-budget-gate`, `wiki-2026-09-04-overhaul-and-maintenance`, and `closed-loop-ledger-tranche1` already have their history included in **both QA and prod**. They are cleanup candidates.
+- Older routing, bootstrap, adaptation and release-preparation branches have merged PRs. Check for subsequent commits before retiring them.
+- `untrack-wiki-traceability-gate1-prep` and `wiki-status-ticket-verification` need a residual-work check. Their nested [merge](https://github.com/qaynel/Rig/pull/158) does not establish that everything reached QA.
+
+A key complication: **some work was squash-merged.** Git can report unique or “unmerged” commits even when the work landed. The AI-SDLC branch is a confirmed example. Don’t bulk-delete branches using only `git branch --merged`.
+
+The procedure I recommend is:
+
+1. **Preserve unfinished branches and retire verified completed ones.** Before deletion, check uncommitted work, local wiki files and commits added after the original PR.
+2. **Apply the engineering standard immediately to every branch’s next change.** Existing branches do not need to be recreated simply to adopt it.
+3. **Complete standards adoption and QA stabilization on the new QA-based milestone branch.** Keep the unfinished rebuild outside that release scope.
+4. **Merge that completed milestone into QA**, then perform the required candidate checks and production promotion.
+5. **Bring updated QA into continuing feature branches.** For the rebuild, update its integration branch first, then bring that updated parent into the Wave One branch. Resolve conflicts and renew tests and review.
+6. **Finish the rebuild through its existing chain:** Wave One → rebuild integration → QA → prod. New independent features start from updated QA.
+
+This preserves the work already done while establishing the standard before further feature integration.
+
+I haven’t changed or deleted any branches. The [full branch inventory](/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/branch-inventory.csv) records each branch’s integration evidence and recommended disposition.

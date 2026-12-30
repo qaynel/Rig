@@ -1,0 +1,11 @@
+{ kind: 'availability', result: { available: true, kind: 'bwrap' } }
+{
+  kind: 'launch-only diagnostic, not containment proof',
+  result: {
+    status: 0,
+    signal: null,
+    stdout: '42\n',
+    stderr: '',
+    timedOut: false
+  }
+}

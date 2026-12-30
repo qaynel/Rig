@@ -1,0 +1,30 @@
+✔ Evidence replay preserves timeout (53.780375ms)
+✔ Evidence replay preserves timeout together with mutation evidence (51.87025ms)
+✔ Evidence replay preserves cancelled (44.33975ms)
+✔ Evidence replay preserves cancelled together with mutation evidence (49.239583ms)
+✔ Evidence replay preserves missing_dependency (48.409292ms)
+✔ Evidence replay preserves missing_dependency together with mutation evidence (55.729667ms)
+✔ Evidence replay preserves command_not_found (50.911083ms)
+✔ Evidence replay preserves command_not_found together with mutation evidence (48.507666ms)
+✔ Evidence replay preserves signalled (56.329958ms)
+✔ Evidence replay preserves signalled together with mutation evidence (49.939208ms)
+✔ Evidence replay preserves partial_output (44.815583ms)
+✔ Evidence replay preserves partial_output together with mutation evidence (45.5115ms)
+✔ Evidence replay preserves failed (48.791875ms)
+✔ Evidence replay preserves failed together with mutation evidence (55.606042ms)
+✔ source entrypoint preserves a real timeout during Evidence replay (1471.100416ms)
+✔ installed entrypoint preserves a real timeout during Evidence replay (1583.15375ms)
+✔ scoped evidence cleanup restores preexisting reports and keeps unrelated ignored files (7.931083ms)
+✔ scoped cleanup retains edited evidence and refuses a symlink before mutation (2.667625ms)
+✔ public generated-only purge preserves preexisting reports and removes owned evidence (34626.11975ms)
+✔ public broad purge still deletes the complete reports scope (38699.287834ms)
+✔ generated-only purge preserves edited evidence and its ownership ledger for retry (39249.5015ms)
+✔ generated-only purge refuses symlinked or hard-linked evidence (45044.8665ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157682.198667

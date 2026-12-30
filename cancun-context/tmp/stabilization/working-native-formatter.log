@@ -1,0 +1,17 @@
+✔ lint-format is a fully authored executable component leaf (3.384125ms)
+✔ minimal installs a real read-only formatter verifier (2654.628917ms)
+✔ mid cumulatively adds the repository linter (2145.032458ms)
+✔ maximal local review and Evidence replay work without CI; autofix stays separate (8340.24075ms)
+✔ maximal local Evidence gap is the same with absent or approved CI (94.056625ms)
+✔ target-aware lint-format CI planning delegates to the shared approved adapter (35.744916ms)
+✔ missing repository formatter is a loud coverage gap (1278.004791ms)
+✔ an interrupted apply resumes instead of rolling back (AT-INSTALL-1) (1288.593625ms)
+✔ source check command dispatches the same real installed binding (1835.069917ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17726.329458

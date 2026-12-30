@@ -1,0 +1,13 @@
+✔ actual test evidence rejects comments skipped failing and stale test titles (345.472958ms)
+✔ standards graft preserves existing instructions and offers only shipped checks as enforced (3.984709ms)
+✔ installed runtime ships standards and its checker and grafts existing docs (1193.289542ms)
+✔ a title imported from another file cannot prove a comment-only reference (66.710083ms)
+✔ default install carries the complete reference standard without activating duplicate skills (672.996417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2324.121542

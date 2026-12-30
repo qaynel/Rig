@@ -1,0 +1,275 @@
+TAP version 13
+# Subtest: lint-format is a fully authored executable component leaf
+ok 1 - lint-format is a fully authored executable component leaf
+  ---
+  duration_ms: 4.403375
+  type: 'test'
+  ...
+# Subtest: minimal installs a real read-only formatter verifier
+not ok 2 - minimal installs a real read-only formatter verifier
+  ---
+  duration_ms: 1699.634042
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:154:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:161:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:155:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: mid cumulatively adds the repository linter
+ok 3 - mid cumulatively adds the repository linter
+  ---
+  duration_ms: 1420.366251
+  type: 'test'
+  ...
+# Subtest: maximal local review and Evidence replay work without CI; autofix stays separate
+not ok 4 - maximal local review and Evidence replay work without CI; autofix stays separate
+  ---
+  duration_ms: 1466.937793
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:192:1'
+  failureType: 'testCodeFailure'
+  error: '{"status":1,"signal":null,"output":[null,"","lint-format grade did not pass\\n"],"pid":266,"stdout":"","stderr":"lint-format grade did not pass\\n"}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    lint-format grade did not pass
+    
+  operator: 'match'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:211:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:193:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: maximal local Evidence gap is the same with absent or approved CI
+ok 5 - maximal local Evidence gap is the same with absent or approved CI
+  ---
+  duration_ms: 31.371417
+  type: 'test'
+  ...
+# Subtest: target-aware lint-format CI planning delegates to the shared approved adapter
+ok 6 - target-aware lint-format CI planning delegates to the shared approved adapter
+  ---
+  duration_ms: 4.970625
+  type: 'test'
+  ...
+# Subtest: missing repository formatter is a loud coverage gap
+ok 7 - missing repository formatter is a loud coverage gap
+  ---
+  duration_ms: 1389.486666
+  type: 'test'
+  ...
+# Subtest: an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+ok 8 - an interrupted apply resumes instead of rolling back (AT-INSTALL-1)
+  ---
+  duration_ms: 1499.086126
+  type: 'test'
+  ...
+# Subtest: source check command dispatches the same real installed binding
+not ok 9 - source check command dispatches the same real installed binding
+  ---
+  duration_ms: 1522.89575
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:347:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /trailing whitespace|formatter|Policy command failed.*format:check/i. Input:
+    
+    'lint-format grade did not pass\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    lint-format grade did not pass
+    
+  operator: 'match'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:356:12
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/advanced-lint-format.test.js:348:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Evidence replay preserves timeout
+ok 10 - Evidence replay preserves timeout
+  ---
+  duration_ms: 26.025917
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves timeout together with mutation evidence
+ok 11 - Evidence replay preserves timeout together with mutation evidence
+  ---
+  duration_ms: 6.951584
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled
+ok 12 - Evidence replay preserves cancelled
+  ---
+  duration_ms: 5.340625
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves cancelled together with mutation evidence
+ok 13 - Evidence replay preserves cancelled together with mutation evidence
+  ---
+  duration_ms: 6.931625
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency
+ok 14 - Evidence replay preserves missing_dependency
+  ---
+  duration_ms: 6.088459
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves missing_dependency together with mutation evidence
+ok 15 - Evidence replay preserves missing_dependency together with mutation evidence
+  ---
+  duration_ms: 5.471666
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found
+ok 16 - Evidence replay preserves command_not_found
+  ---
+  duration_ms: 6.782833
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves command_not_found together with mutation evidence
+ok 17 - Evidence replay preserves command_not_found together with mutation evidence
+  ---
+  duration_ms: 4.813958
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled
+ok 18 - Evidence replay preserves signalled
+  ---
+  duration_ms: 5.089333
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves signalled together with mutation evidence
+ok 19 - Evidence replay preserves signalled together with mutation evidence
+  ---
+  duration_ms: 5.47625
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output
+ok 20 - Evidence replay preserves partial_output
+  ---
+  duration_ms: 5.310125
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves partial_output together with mutation evidence
+ok 21 - Evidence replay preserves partial_output together with mutation evidence
+  ---
+  duration_ms: 5.374083
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed
+ok 22 - Evidence replay preserves failed
+  ---
+  duration_ms: 5.093166
+  type: 'test'
+  ...
+# Subtest: Evidence replay preserves failed together with mutation evidence
+ok 23 - Evidence replay preserves failed together with mutation evidence
+  ---
+  duration_ms: 6.025375
+  type: 'test'
+  ...
+# Subtest: source entrypoint preserves a real timeout during Evidence replay
+not ok 24 - source entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 221.701875
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"grade":null,"status":"filesystem_isolation_unavailable","verdict":"fail","files":["a.js"],"completed_grades":[],"steps":[],"executed_count":1,"commands":[{"argv":["/usr/bin/node","client.js","43121"],"source":"rules.json","network":"required","timeout_ms":1000,"result":{"exit_code":1,"status":"filesystem_isolation_unavailable","output_digest":"8da1957b4fe46e7eecad9587d647da1ab7ad8deaf92ddf68c253af1409fba29d","cwd":"/tmp/rig-advanced-8rsypx"}}],"evidence":{"input_digest":"0fb64a0bb35d74b3e73a6a26b391bfe1af5ab7eee54b6fef0922d5b4101d684e","output_digest":null}}
+    + actual - expected
+    
+    + 'filesystem_isolation_unavailable'
+    - 'timeout'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'timeout'
+  actual: 'filesystem_isolation_unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:56:16
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:46:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: installed entrypoint preserves a real timeout during Evidence replay
+not ok 25 - installed entrypoint preserves a real timeout during Evidence replay
+  ---
+  duration_ms: 150.672875
+  type: 'test'
+  location: '/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:37:46'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":1,"kind":"filesystem_isolation_unavailable","checkId":"lint-format-grade","stdout":"","stderr":"lint-format grade did not pass\n","commands":[{"argv":["/usr/bin/node","client.js","35135"],"source":"rules.json","network":"required","timeout_ms":1000,"cwd":".","scoped_files":["a.js"],"skip":false,"result":{"exit_code":1,"status":"filesystem_isolation_unavailable","output_digest":"01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"}}],"executed_count":1}
+    + actual - expected
+    
+    + 'filesystem_isolation_unavailable'
+    - 'timeout'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'timeout'
+  actual: 'filesystem_isolation_unavailable'
+  operator: 'strictEqual'
+  stack: |-
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:71:16
+    /Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:62:12
+    withTempDir (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:53:12)
+    withRepo (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/helpers/advanced.js:60:10)
+    TestContext.<anonymous> (/Users/winmore/conductor/workspaces/rig-v0.1/cancun/.context/tmp/stabilization/qa-baseline/tests/lint-grade-replay.test.js:46:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 20
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9125.098337
